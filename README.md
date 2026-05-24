@@ -1,11 +1,11 @@
-<!-- ================= CYBER GLASS SYSTEM README ================= -->
-
 <p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,25:203a43,50:2c5364,75:1f4068,100:0f2027&height=220&section=header&text=Mulky%20Malikul%20Dhaher&fontSize=38&fontColor=00FFD1&animation=fadeIn&fontAlignY=35&desc=Structured%20Systems%20Builder&descAlignY=55&descAlign=50"/>
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=0:0f2027,25:203a43,50:2c5364,75:1f4068,100:0f2027&height=220&section=header&text=Mulky%20Malikul%20Dhaher&fontSize=38&fontColor=00FFD1&animation=fadeIn&fontAlignY=35&desc=Full-Stack%20Developer%20%7C%20AI%20Engineer%20%7C%20Open%20Source%20Enthusiast&descAlignY=55&descAlign=50"/>
 </p>
 
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=700&size=20&duration=2500&pause=700&color=00FFCC&center=true&vCenter=true&width=900&lines=Building+Structured+AI+Systems;Quant+Decision+Intelligence;Process+Driven+Execution;Risk-Aware+Development;Solo+Builder+Mode+Activated;Compounding+Infrastructure+Over+Hype"/>
+  <a href="https://github.com/mulkymalikuldhrs">
+    <img src="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&weight=700&size=22&duration=3000&pause=1000&color=00FFCC&center=true&vCenter=true&width=900&lines=Full-Stack+Developer;AI+Engineer;Open+Source+Enthusiast"/>
+  </a>
 </p>
 
 <p align="center">
@@ -14,79 +14,86 @@
 
 ---
 
-## 🧠 SYSTEM PROFILE
+## 🌐 About Me | Tentang Saya | 关于我
+
+<table>
+<tr>
+<td>
+
+### 🇬🇧 English
+Hi, I'm **Mulky Malikul Dhaher** — a Full-Stack Developer and AI Engineer from Indonesia 🇮🇩. I build structured AI systems, payment platforms, and automation tools. Passionate about open source, clean architecture, and pushing the boundaries of what's possible with code.
+
+</td>
+</tr>
+<tr>
+<td>
+
+### 🇮🇩 Bahasa Indonesia
+Halo, saya **Mulky Malikul Dhaher** — Full-Stack Developer dan AI Engineer dari Indonesia 🇮🇩. Saya membangun sistem AI terstruktur, platform pembayaran, dan alat otomasi. Bersemangat tentang open source, arsitektur bersih, dan mendorong batas kemungkinan dengan kode.
+
+</td>
+</tr>
+<tr>
+<td>
+
+### 🇨🇳 中文
+你好，我是 **Mulky Malikul Dhaher** —— 来自印度尼西亚 🇮🇩 的全栈开发者和AI工程师。我构建结构化AI系统、支付平台和自动化工具。热爱开源、整洁架构，以及用代码推动可能性的边界。
+
+</td>
+</tr>
+</table>
+
+---
+
+## 🛠️ Tech Stack
 
 <p align="center">
-  <img src="https://img.shields.io/badge/FOCUS-Web%20Systems%20%7C%20AI%20Agents%20%7C%20Quant-111827?style=for-the-badge&logo=code&logoColor=00FFD1"/>
-  <img src="https://img.shields.io/badge/MODE-Solo%20Builder-111827?style=for-the-badge&logo=ghost&logoColor=00FFD1"/>
-  <img src="https://img.shields.io/badge/PHILOSOPHY-Structure%20%3E%20Noise-111827?style=for-the-badge&logo=abstract&logoColor=00FFD1"/>
-  <img src="https://img.shields.io/badge/STRATEGY-Risk%20Managed-111827?style=for-the-badge&logo=shield&logoColor=00FFD1"/>
-  <img src="https://img.shields.io/badge/STATUS-Compounding-111827?style=for-the-badge&logo=trending-up&logoColor=00FFD1"/>
+  <img src="https://skillicons.dev/icons?i=python,js,ts,react,nextjs,nodejs,tailwind,postgres,docker,linux,git,firebase,supabase,flask,fastapi,vercel&theme=dark" />
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Node.js-339933?style=for-the-badge&logo=node.js&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white"/>
+  <img src="https://img.shields.io/badge/React-61DAFB?style=for-the-badge&logo=react&logoColor=black"/>
+  <img src="https://img.shields.io/badge/Next.js-000000?style=for-the-badge&logo=next.js&logoColor=white"/>
+  <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Tailwind_CSS-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white"/>
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Docker-2496ED?style=for-the-badge&logo=docker&logoColor=white"/>
+  <img src="https://img.shields.io/badge/Supabase-3ECF8E?style=for-the-badge&logo=supabase&logoColor=black"/>
+  <img src="https://img.shields.io/badge/Firebase-FFCA28?style=for-the-badge&logo=firebase&logoColor=black"/>
+  <img src="https://img.shields.io/badge/Flask-000000?style=for-the-badge&logo=flask&logoColor=white"/>
+  <img src="https://img.shields.io/badge/FastAPI-009688?style=for-the-badge&logo=fastapi&logoColor=white"/>
 </p>
 
 ---
 
-## ⚙️ CORE STACK
+## 📊 GitHub Stats
 
 <p align="center">
-  <img src="https://skillicons.dev/icons?i=python,js,react,nodejs,postgres,docker,linux,git&theme=dark" />
-</p>
-
-<p align="center">
-  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:1f4068,100:0f2027&height=2"/>
+  <img src="https://github-readme-stats.vercel.app/api?username=mulkymalikuldhrs&show_icons=true&theme=radical&hide_border=true&bg_color=0d1117&title_color=00FFD1&icon_color=00FFD1&text_color=c9d1d9" alt="GitHub Stats" height="180"/>
+  <img src="https://github-readme-stats.vercel.app/api/top-langs/?username=mulkymalikuldhrs&layout=compact&theme=radical&hide_border=true&bg_color=0d1117&title_color=00FFD1&text_color=c9d1d9" alt="Top Languages" height="180"/>
 </p>
 
 ---
 
-## 🚀 ACTIVE BUILD DIRECTION
+## 🔥 GitHub Streak
 
 <p align="center">
-  <img src="https://img.shields.io/badge/AI-Multi%20Agent%20Orchestration-0D1117?style=for-the-badge&logo=openai&logoColor=00FFD1"/>
-  <img src="https://img.shields.io/badge/QUANT-Decision%20Engine-0D1117?style=for-the-badge&logo=databricks&logoColor=00FFD1"/>
-  <img src="https://img.shields.io/badge/DASHBOARD-Control%20Panel-0D1117?style=for-the-badge&logo=react&logoColor=00FFD1"/>
+  <img src="https://github-readme-streak-stats.herokuapp.com/?user=mulkymalikuldhrs&theme=tokyonight&hide_border=true&background=0d1117&stroke=30363d&ring=00FFD1&fire=FF6B6B&currStreakLabel=00FFD1" alt="GitHub Streak"/>
 </p>
 
 ---
 
-## 🛰 LIVE TERMINAL FEED
+## 📈 Activity Graph
 
 <p align="center">
-  <img src="https://readme-typing-svg.herokuapp.com?font=JetBrains+Mono&size=18&duration=2500&pause=600&color=00FFD1&center=true&vCenter=true&width=800&lines=System+Online...;Initializing+Agents...;Risk+Engine+Loaded...;Monitoring+Execution+Layer...;All+Systems+Operational."/>
+  <img src="https://github-readme-activity-graph.vercel.app/graph?username=mulkymalikuldhrs&theme=react-dark&hide_border=true&line=00FFD1&point=00FFD1&area=true"/>
 </p>
 
 ---
 
-## 👁️‍🗨️ Random Q/A
-
-<p align="center">
-  <img src="https://readme-jokes.vercel.app/api?theme=tokyonight&hideBorder=true"/>
-</p>
-
----
-
-## 💬 RANDOM DEV QUOTE
-
-<p align="center">
-  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=dark"/>
-</p>
-
----
-
-## 👁 PROFILE SIGNAL
-
-<p align="center">
-  <img src="https://komarev.com/ghpvc/?username=mulkymalikuldhrs&label=Visitors&color=00FFD1&style=for-the-badge"/>
-</p>
-
-## 📈 ACTIVITY GRAPH
-
-<p align="center">
-  <img src="https://github-readme-activity-graph.vercel.app/graph?username=mulkymalikuldhrs&theme=react-dark&hide_border=true&line=00FFD1&point=00FFD1"/>
-</p>
-
----
-
-## 🐍 CONTRIBUTION FLOW
+## 🐍 Contribution Snake
 
 <p align="center">
   <img src="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/output/github-contribution-grid-snake-dark.svg"/>
@@ -94,15 +101,35 @@
 
 ---
 
-## 🔥 STREAK MODE
+## 🚀 Featured Projects
+
+| Project | Description | Tech |
+|---------|-------------|------|
+| [**QIRO.AI**](https://github.com/mulkymalikuldhrs/qiro-ai-powered-qris) | Universal Smart QR Payment Ecosystem | React, Supabase, AI |
+| [**Agentic AI System**](https://github.com/mulkymalikuldhrs/Agentic-AI-System_OLD) | Multi-Agent Intelligence Platform | Python, Flask, AI |
+| [**WifiToolX**](https://github.com/mulkymalikuldhrs/WifiToolX) | WiFi Pentest Daemon Tool | Next.js, Python, AI |
+| [**Auto TikTok Affiliate**](https://github.com/mulkymalikuldhrs/Auto-Tiktok-Affiliate-AI) | Autonomous AI Marketing Engine | Next.js, Drizzle, AI |
+| [**WIRDA**](https://github.com/mulkymalikuldhrs/wirda) | Hybrid AI-Driven Commerce Platform | React, Supabase, Gemini |
+
+---
+
+## 👁 Profile Views
 
 <p align="center">
-  <img src="https://nirzak-streak-stats.vercel.app/?user=mulkymalikuldhrs&theme=tokyonight&hide_border=true"/>
+  <img src="https://komarev.com/ghpvc/?username=mulkymalikuldhrs&label=Visitors&color=00FFD1&style=for-the-badge"/>
 </p>
 
 ---
 
-## 🌐 CONNECT
+## 💬 Random Dev Quote
+
+<p align="center">
+  <img src="https://quotes-github-readme.vercel.app/api?type=horizontal&theme=dark"/>
+</p>
+
+---
+
+## 🌐 Connect
 
 <p align="center">
   <a href="https://facebook.com/mulkymalikuldhr">
@@ -111,10 +138,29 @@
   <a href="https://instagram.com/mulkymalikuldhr">
     <img src="https://img.shields.io/badge/Instagram-111827?style=for-the-badge&logo=instagram&logoColor=00FFD1"/>
   </a>
-  <a href="mailto:mulkymalikuldaher@email.com">
+  <a href="mailto:mulkymalikuldhaher@email.com">
     <img src="https://img.shields.io/badge/Email-111827?style=for-the-badge&logo=gmail&logoColor=00FFD1"/>
   </a>
+  <a href="https://github.com/mulkymalikuldhrs">
+    <img src="https://img.shields.io/badge/GitHub-111827?style=for-the-badge&logo=github&logoColor=00FFD1"/>
+  </a>
 </p>
+
+---
+
+## 📬 Contact
+
+**Mulky Malikul Dhaher** — [mulkymalikuldhaher@email.com](mailto:mulkymalikuldhaher@email.com)
+
+---
+
+## ⚠️ Disclaimer
+
+**For Education Purpose Only.** All content, code, and documentation in this profile and repositories are intended solely for educational and research purposes. The author assumes no responsibility or liability for any losses, damages, or consequences arising from the use of this software or information provided.
+
+**仅用于教育目的。** 本资料和所有代码库中的内容仅供教育和研究目的。作者对因使用本软件或信息而造成的任何损失、损害或后果不承担任何责任。
+
+**Hanya untuk Tujuan Pendidikan.** Semua konten, kode, dan dokumentasi dalam profil dan repositori ini hanya ditujukan untuk tujuan pendidikan dan penelitian. Penulis tidak bertanggung jawab atas risiko atau kerugian apa pun.
 
 ---
 
