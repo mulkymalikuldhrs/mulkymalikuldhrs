@@ -2,12 +2,15 @@ name: Generate Snake Animation
 
 on:
   schedule:
-    - cron: "0 0 * * *"    # runs daily at midnight UTC
-  workflow_dispatch:         # allow manual trigger
+    - cron: "0 0 * * *"
+  workflow_dispatch:
   push:
     branches: [main]
     paths-ignore:
       - "output/**"
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -22,8 +25,6 @@ jobs:
           outputs: |
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
-            dist/github-contribution-grid-snake.gif?palette=github-dark&snaky2=true
-            dist/github-contribution-grid-snake-dark.gif?palette=github-dark
 
       - name: Push to output branch
         uses: crazy-max/ghaction-github-pages@v4
