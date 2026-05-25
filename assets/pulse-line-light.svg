@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="40" viewBox="0 0 900 40">
+  <defs>
+    <linearGradient id="pulseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#E8EAED;stop-opacity:0"/>
+      <stop offset="20%" style="stop-color:#00D1C7;stop-opacity:0.5"/>
+      <stop offset="50%" style="stop-color:#00D1C7;stop-opacity:1"/>
+      <stop offset="80%" style="stop-color:#00D1C7;stop-opacity:0.5"/>
+      <stop offset="100%" style="stop-color:#E8EAED;stop-opacity:0"/>
+    </linearGradient>
+    <filter id="pulseGlow">
+      <feGaussianBlur stdDeviation="3" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect y="18" width="900" height="4" fill="#F0F2F5" rx="2"/>
+  <rect y="18" width="900" height="4" fill="url(#pulseGrad)" rx="2" filter="url(#pulseGlow)">
+    <animate attributeName="opacity" values="0.2;1;0.2" dur="2.5s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
+  </rect>
+  <rect y="16" width="40" height="8" fill="#00D1C7" rx="4" filter="url(#pulseGlow)" opacity="0.9">
+    <animate attributeName="x" values="-40;900;-40" dur="4s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.9;0.9;0" dur="4s" repeatCount="indefinite"/>
+  </rect>
+  <rect y="16" width="25" height="8" fill="#D9A441" rx="4" filter="url(#pulseGlow)" opacity="0.7">
+    <animate attributeName="x" values="900;-25;900" dur="5s" repeatCount="indefinite"/>
+    <animate attributeName="opacity" values="0;0.7;0.7;0" dur="5s" repeatCount="indefinite"/>
+  </rect>
+</svg>
