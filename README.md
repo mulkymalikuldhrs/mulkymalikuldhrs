@@ -1,8 +1,8 @@
 <p align="center">
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=venom&color=0:0F172A,30:00D1C7,50:1A1D20,70:00D1C7,100:0F172A&height=480&section=header&text=Mulky%20Malikul%20Dhaher&fontSize=42&fontColor=00D1C7&fontAlignY=35&desc=learn%20%C2%B7%20build%20%C2%B7%20ship&descAlignY=55&descAlign=50&descSize=16&descColor=D9A441&animation=twinkle&stroke=00D1C7&strokeWidth=3"/>
-<source media="(prefers-color-scheme: light)" srcset="https://capsule-render.vercel.app/api?type=venom&color=0:E8EAED,30:00D1C7,50:F0F2F5,70:00D1C7,100:E8EAED&height=480&section=header&text=Mulky%20Malikul%20Dhaher&fontSize=42&fontColor=0F172A&fontAlignY=35&desc=learn%20%C2%B7%20build%20%C2%B7%20ship&descAlignY=55&descAlign=50&descSize=16&descColor=D9A441&animation=twinkle&stroke=00D1C7&strokeWidth=3"/>
-<img alt="header" src="https://capsule-render.vercel.app/api?type=venom&color=0:0F172A,30:00D1C7,50:1A1D20,70:00D1C7,100:0F172A&height=480&section=header&text=Mulky%20Malikul%20Dhaher&fontSize=42&fontColor=00D1C7&fontAlignY=35&desc=learn%20%C2%B7%20build%20%C2%B7%20ship&descAlignY=55&descAlign=50&descSize=16&descColor=D9A441&animation=twinkle&stroke=00D1C7&strokeWidth=3"/>
+<source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=venom&color=0:1A1D20,100:0F172A&height=320&section=header&text=Mulky%20Malikul%20Dhaher&fontSize=38&fontColor=00D1C7&fontAlignY=36&desc=learn%20%C2%B7%20build%20%C2%B7%20ship&descAlignY=56&descAlign=50&descSize=15&descColor=D9A441&animation=twinkle&stroke=00D1C7&strokeWidth=1"/>
+<source media="(prefers-color-scheme: light)" srcset="https://capsule-render.vercel.app/api?type=venom&color=0:F8F9FA,100:DEE2E6&height=320&section=header&text=Mulky%20Malikul%20Dhaher&fontSize=38&fontColor=0F172A&fontAlignY=36&desc=learn%20%C2%B7%20build%20%C2%B7%20ship&descAlignY=56&descAlign=50&descSize=15&descColor=D9A441&animation=twinkle&stroke=00D1C7&strokeWidth=1"/>
+<img alt="header" src="https://capsule-render.vercel.app/api?type=venom&color=0:1A1D20,100:0F172A&height=320&section=header&text=Mulky%20Malikul%20Dhaher&fontSize=38&fontColor=00D1C7&fontAlignY=36&desc=learn%20%C2%B7%20build%20%C2%B7%20ship&descAlignY=56&descAlign=50&descSize=15&descColor=D9A441&animation=twinkle&stroke=00D1C7&strokeWidth=1"/>
 </picture>
 </p>
 
@@ -252,9 +252,9 @@ class Mulky:
 
 <p align="center">
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=venom&color=0:0F172A,50:1A1D20,100:0F172A&height=120&section=footer&animation=twinkle&stroke=00D1C7&strokeWidth=1"/>
-<source media="(prefers-color-scheme: light)" srcset="https://capsule-render.vercel.app/api?type=venom&color=0:E8EAED,50:F0F2F5,100:E8EAED&height=120&section=footer&animation=twinkle&stroke=00D1C7&strokeWidth=1"/>
-<img alt="footer" src="https://capsule-render.vercel.app/api?type=venom&color=0:0F172A,50:1A1D20,100:0F172A&height=120&section=footer&animation=twinkle&stroke=00D1C7&strokeWidth=1"/>
+<source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=venom&color=0:1A1D20,100:0F172A&height=100&section=footer&animation=twinkle&stroke=00D1C7&strokeWidth=1"/>
+<source media="(prefers-color-scheme: light)" srcset="https://capsule-render.vercel.app/api?type=venom&color=0:F8F9FA,100:DEE2E6&height=100&section=footer&animation=twinkle&stroke=00D1C7&strokeWidth=1"/>
+<img alt="footer" src="https://capsule-render.vercel.app/api?type=venom&color=0:1A1D20,100:0F172A&height=100&section=footer&animation=twinkle&stroke=00D1C7&strokeWidth=1"/>
 </picture>
 </p>
 
