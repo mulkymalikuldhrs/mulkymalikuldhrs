@@ -5,50 +5,46 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [5.0.0] - 2026-05-25
+
+### Fixed — Zero Broken Services
+- **REMOVED** `github-readme-stats.vercel.app` entirely (permanently 503 DEPLOYMENT_PAUSED)
+- All stats now use `shields.io` dynamic JSON badges (100% uptime, no Vercel dependency)
+- Streak stats use `demolab.com` mirror (reliable)
+
+### Fixed — No Overclaim
+- About Me: "architect production-ready AI systems" → "I learn and build open source projects"
+- Bio: humble trilingual description (no exaggeration)
+- Projects: simple tech stack table (no buzzwords)
+- Removed `const mulky` funfact/philosophy overclaims
+
+### Added — Maximum Animation
+- **Venom header** — `type=venom` animated SVG with emerald gradient
+- **5 animated section headers** — `type=slice` with fadeIn animation (ABOUT, TECH STACK, STATS, PROJECTS, TROPHIES, CONNECT)
+- **3 animated egg badges** — ID/EN/CN language indicators with fadeIn
+- **Animated blinking divider** — gradient cyan blink line
+- **Dev quote** — random rotating GitHub quotes
+- **Streak stats** — full-width 920px with custom emerald colors
+- **Activity graph** — 940px wide with area fill
+- **Snake** — dark/light mode auto-switch
+
+### Design
+- Color palette: `0d0221` / `150734` / `0d7a5f` / `00ffd1` (dark emerald venom)
+- All badges `labelColor=0d0221` (matches theme)
+- Clean table-based project list (no emoji, no descriptions)
+- Minimal, no fluff, no overclaim
+
 ## [4.0.0] - 2026-05-25
-
-### Fixed — Bulletproof Rewrite
-- **CRITICAL**: Replaced `readme-typing-svg.herokuapp.com` → `readme-typing-svg.demolab.com` (Heroku free tier deprecated)
-- **CRITICAL**: Replaced `github-readme-streak-stats.herokuapp.com` → `streak-stats.demolab.com` (reliable mirror)
-- **CRITICAL**: Added shields.io dynamic JSON badges as fallback for github-readme-stats (which returns 503 DEPLOYMENT_PAUSED)
-- Removed emoji from typing SVG lines (caused encoding failures on some browsers)
-- Removed conflicting `<div align="center">` + `<img align="right">` layout (broke rendering)
-- Removed `<br/>` tags (inconsistent rendering in GitHub markdown)
-- Removed code block inside `<div>` (GitHub sanitizes this poorly)
-
-### Changed — Design v4
-- New Venom gradient header (0d0221 → 150734 → 0a4c3e → 0d7a5f) — dark emerald theme
-- Typing SVG now uses `·` instead of `|` for cleaner separator
-- About Me section: code bio on LEFT, trilingual cards on RIGHT (no more layout conflicts)
-- Tech badges: `flat-square` style (cleaner, more compact, fits better)
-- Featured Projects: shows tech stack per project (no overclaiming)
-- Project emojis use GitHub-native `:emoji:` format for reliability
-- Stats section: shields.io dynamic badges (always work) + readme-stats (with graceful fallback)
-- Streak stats at full width (78%) for better readability
-- Activity graph width reduced to 940px (prevents horizontal overflow)
-- Footer gradient matches new header color scheme
-- All sections use `---` horizontal rules (GitHub renders consistently)
-
-### Removed
-- `<div>` wrapper tags (replaced with `<p align="center">` which GitHub renders properly)
-- Duplicate tech badge rows (consolidated into one clean row)
-- Overclaimed project descriptions (now shows actual tech stack used)
+- Fixed broken Heroku services, added shields.io fallback
 
 ## [3.0.0] - 2026-05-25
-
-### Added
-- Code block bio card, GitHub Trophies, snake dark/light mode
-- Issue/PR templates, SECURITY.md
+- Added trophies, snake dark/light, templates
 
 ## [2.0.0] - 2026-05-25
-
-### Changed
-- Complete README redesign with animated header and typing SVG
+- Redesign with animated header
 
 ## [1.0.0] - 2025-05-25
-
-### Added
-- Initial profile README
+- Initial profile
 
 ---
 
