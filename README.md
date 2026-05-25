@@ -1,15 +1,15 @@
-<p align="center"><img src="https://capsule-render.vercel.app/api?type=venom&color=0:0F172A,30:1A1D20,70:0F172A,100:00D1C7&height=340&section=header&text=Mulky%20Malikul%20Dhaher&fontSize=38&fontColor=00D1C7&animation=fadeIn&fontAlignY=33&desc=Building%20%C2%B7%20Learning%20%C2%B7%20Open%20Source&descAlignY=53&descAlign=50&descSize=15&descColor=D9A441&stroke=00D1C7&strokeWidth=1"/></p>
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=slice&color=0:0F172A,50:1A1D20,100:0F172A&height=300&section=header&text=Mulky%20Malikul%20Dhaher&fontSize=40&fontColor=00D1C7&fontAlignY=38&desc=learn%20%C2%B7%20build%20%C2%B7%20ship&descAlignY=56&descAlign=50&descSize=16&descColor=D9A441&animation=fadeIn&stroke=00D1C7&strokeWidth=2"/></p>
 
 <p align="center"><a href="https://github.com/mulkymalikuldhrs"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=2200&pause=600&color=00D1C7&center=true&vCenter=true&width=800&lines=Python+%C2%B7+TypeScript+%C2%B7+Rust+%C2%B7+Dart;Next.js+%C2%B7+React+%C2%B7+FastAPI+%C2%B7+Flutter;Solana+%C2%B7+Web3+%C2%B7+DeFi;Building+open+source+projects;Breaking+things+and+fixing+them"/></a></p>
 
 <p align="center">
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0F172A,30:1A1D20,50:00D1C7,70:1A1D20,100:0F172A&height=2&section=header&animation=blinking"/>
+<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0F172A,25:1A1D20,50:00D1C7,75:1A1D20,100:0F172A&height=3&section=header&animation=blinking"/>
 </p>
 
 <p align="center">
 <img src="https://capsule-render.vercel.app/api?type=egg&height=36&section=header&text=ID&fontColor=00D1C7&fontSize=14&animation=fadeIn&color=0:0F172A,100:1A1D20"/>
 <img src="https://capsule-render.vercel.app/api?type=egg&height=36&section=header&text=EN&fontColor=00D1C7&fontSize=14&animation=fadeIn&color=0:0F172A,100:1A1D20"/>
-<img src="https://capsule-render.vercel.app/api?type=egg&height=36&section=header&text=CN&fontColor=00D1C7&fontSize=14&animation=fadeIn&color=0:0F172A,100:1A1D20"/>
+<img src="https://capsule-render.vercel.app/api?type=egg&height=36&section=header&text=CN&fontColor=D9A441&fontSize=14&animation=fadeIn&color=0:0F172A,100:1A1D20"/>
 </p>
 
 ---
@@ -153,7 +153,7 @@ class Mulky:
 
 ---
 
-<p align="center"><img src="https://capsule-render.vercel.app/api?type=waving&color=0:0F172A,30:1A1D20,70:00D1C7,100:0F172A&height=140&section=footer&animation=fadeIn"/></p>
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=slice&color=0:0F172A,50:1A1D20,100:0F172A&height=120&section=footer&animation=fadeIn&stroke=00D1C7&strokeWidth=1"/></p>
 
 > **For Education Purpose Only.** All content is for educational and research purposes.
 >
