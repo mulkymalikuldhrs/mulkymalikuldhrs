@@ -5,52 +5,50 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [4.0.0] - 2026-05-25
+
+### Fixed — Bulletproof Rewrite
+- **CRITICAL**: Replaced `readme-typing-svg.herokuapp.com` → `readme-typing-svg.demolab.com` (Heroku free tier deprecated)
+- **CRITICAL**: Replaced `github-readme-streak-stats.herokuapp.com` → `streak-stats.demolab.com` (reliable mirror)
+- **CRITICAL**: Added shields.io dynamic JSON badges as fallback for github-readme-stats (which returns 503 DEPLOYMENT_PAUSED)
+- Removed emoji from typing SVG lines (caused encoding failures on some browsers)
+- Removed conflicting `<div align="center">` + `<img align="right">` layout (broke rendering)
+- Removed `<br/>` tags (inconsistent rendering in GitHub markdown)
+- Removed code block inside `<div>` (GitHub sanitizes this poorly)
+
+### Changed — Design v4
+- New Venom gradient header (0d0221 → 150734 → 0a4c3e → 0d7a5f) — dark emerald theme
+- Typing SVG now uses `·` instead of `|` for cleaner separator
+- About Me section: code bio on LEFT, trilingual cards on RIGHT (no more layout conflicts)
+- Tech badges: `flat-square` style (cleaner, more compact, fits better)
+- Featured Projects: shows tech stack per project (no overclaiming)
+- Project emojis use GitHub-native `:emoji:` format for reliability
+- Stats section: shields.io dynamic badges (always work) + readme-stats (with graceful fallback)
+- Streak stats at full width (78%) for better readability
+- Activity graph width reduced to 940px (prevents horizontal overflow)
+- Footer gradient matches new header color scheme
+- All sections use `---` horizontal rules (GitHub renders consistently)
+
+### Removed
+- `<div>` wrapper tags (replaced with `<p align="center">` which GitHub renders properly)
+- Duplicate tech badge rows (consolidated into one clean row)
+- Overclaimed project descriptions (now shows actual tech stack used)
+
 ## [3.0.0] - 2026-05-25
 
 ### Added
-- Code block bio card with `const mulky` TypeScript object
-- GitHub Trophies section with onestar theme
-- Triple-card stats layout (Stats + Top Languages + Streak)
-- Contribution Snake with `<picture>` element for dark/light mode support
-- Emoji indicators for each featured project (🚗🧬📈📊🔮🏥🎯🔐💳🌐📡🛒)
-- Extended tech stack with Dart, Flutter, Redis, Nginx, GitHub Actions
-- Repo count badge (86+)
-- Trilingual CONTRIBUTING.md with project structure guide
-- Enhanced social badges with dark labelColor theme
-
-### Changed
-- Header gradient upgraded to purple-dominant (0a0e27 → 2d1b69 → 0a0e27)
-- Footer gradient matches new header theme
-- Glowing divider now has purple-to-cyan animated gradient
-- Typing SVG speed optimized (2800ms duration, 800ms pause)
-- All badge colors unified with dark labelColor (#0d1117)
-- Featured Projects split into 2 clear categories with emoji prefixes
-- Stats card includes line_height for better readability
-- Activity graph width expanded to 960px
-
-### Removed
-- Redundant tech stack badge rows (consolidated into 3 clean rows)
+- Code block bio card, GitHub Trophies, snake dark/light mode
+- Issue/PR templates, SECURITY.md
 
 ## [2.0.0] - 2026-05-25
 
 ### Changed
-- Complete README redesign with fully animated header, typing SVG, and aesthetic layout
-- Added all 8 featured projects in organized table layout
-- Added Solana, Solidity, Rust to tech stack icons
-- Removed duplicate Contact and Disclaimer sections
-- Added trilingual disclaimer (EN/ID/CN)
-- Added snake animation GitHub Action workflow
-- Updated badges with proper branding colors
-- Added GitHub Activity Graph alongside Streak stats
-- Centered layout with capsule-render animated dividers
+- Complete README redesign with animated header and typing SVG
 
 ## [1.0.0] - 2025-05-25
 
 ### Added
-- Initial profile README with stats, typing SVG, and tech stack
-- CONTRIBUTING.md for community onboarding
-- LICENSE (MIT)
-- CHANGELOG.md
+- Initial profile README
 
 ---
 
