@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="100%" height="4" viewBox="0 0 900 4">
+  <defs>
+    <linearGradient id="scanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" style="stop-color:#0F172A;stop-opacity:0"/>
+      <stop offset="40%" style="stop-color:#00D1C7;stop-opacity:0.3"/>
+      <stop offset="50%" style="stop-color:#00D1C7;stop-opacity:1"/>
+      <stop offset="60%" style="stop-color:#00D1C7;stop-opacity:0.3"/>
+      <stop offset="100%" style="stop-color:#0F172A;stop-opacity:0"/>
+    </linearGradient>
+    <filter id="cyanGlow">
+      <feGaussianBlur stdDeviation="1.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+  <rect width="900" height="4" fill="#1A1D20" rx="2"/>
+  <rect width="900" height="4" fill="url(#scanGrad)" rx="2" filter="url(#cyanGlow)">
+    <animate attributeName="opacity" values="0.3;0.8;0.3" dur="3s" repeatCount="indefinite" calcMode="spline" keySplines="0.4 0 0.6 1;0.4 0 0.6 1"/>
+  </rect>
+</svg>

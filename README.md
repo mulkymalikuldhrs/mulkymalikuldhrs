@@ -1,20 +1,27 @@
-<p align="center"><img src="https://capsule-render.vercel.app/api?type=slice&color=0:0F172A,50:1A1D20,100:0F172A&height=300&section=header&text=Mulky%20Malikul%20Dhaher&fontSize=40&fontColor=00D1C7&fontAlignY=38&desc=learn%20%C2%B7%20build%20%C2%B7%20ship&descAlignY=56&descAlign=50&descSize=16&descColor=D9A441&animation=fadeIn&stroke=00D1C7&strokeWidth=2"/></p>
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=venom&color=0:0F172A,40:1A1D20,70:0F172A,100:1A1D20&height=320&section=header&text=Mulky%20Malikul%20Dhaher&fontSize=42&fontColor=00D1C7&fontAlignY=35&desc=learn%20%C2%B7%20build%20%C2%B7%20ship&descAlignY=55&descAlign=50&descSize=16&descColor=D9A441&animation=twinkle&stroke=00D1C7&strokeWidth=2"/></p>
+
+<p align="center"><img src="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/header-glow.svg" width="100%" alt="glow"/></p>
 
 <p align="center"><a href="https://github.com/mulkymalikuldhrs"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=2200&pause=600&color=00D1C7&center=true&vCenter=true&width=800&lines=Python+%C2%B7+TypeScript+%C2%B7+Rust+%C2%B7+Dart;Next.js+%C2%B7+React+%C2%B7+FastAPI+%C2%B7+Flutter;Solana+%C2%B7+Web3+%C2%B7+DeFi;Building+open+source+projects;Breaking+things+and+fixing+them"/></a></p>
 
 <p align="center">
-<img src="https://capsule-render.vercel.app/api?type=rect&color=0:0F172A,25:1A1D20,50:00D1C7,75:1A1D20,100:0F172A&height=3&section=header&animation=blinking"/>
+<img src="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/terminal-header.svg" width="80%" alt="terminal"/>
+<img src="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/status-live.svg" alt="online"/>
 </p>
 
 <p align="center">
-<img src="https://capsule-render.vercel.app/api?type=egg&height=36&section=header&text=ID&fontColor=00D1C7&fontSize=14&animation=fadeIn&color=0:0F172A,100:1A1D20"/>
-<img src="https://capsule-render.vercel.app/api?type=egg&height=36&section=header&text=EN&fontColor=00D1C7&fontSize=14&animation=fadeIn&color=0:0F172A,100:1A1D20"/>
-<img src="https://capsule-render.vercel.app/api?type=egg&height=36&section=header&text=CN&fontColor=D9A441&fontSize=14&animation=fadeIn&color=0:0F172A,100:1A1D20"/>
+<img src="https://capsule-render.vercel.app/api?type=egg&height=36&section=header&text=ID&fontColor=00D1C7&fontSize=14&animation=twinkle&color=0:0F172A,100:1A1D20"/>
+<img src="https://capsule-render.vercel.app/api?type=egg&height=36&section=header&text=EN&fontColor=00D1C7&fontSize=14&animation=twinkle&color=0:0F172A,100:1A1D20"/>
+<img src="https://capsule-render.vercel.app/api?type=egg&height=36&section=header&text=CN&fontColor=D9A441&fontSize=14&animation=twinkle&color=0:0F172A,100:1A1D20"/>
 </p>
+
+<p align="center"><img src="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/pulse-line.svg" width="100%" alt="pulse"/></p>
 
 ---
 
-<p align="center"><img src="https://capsule-render.vercel.app/api?type=slice&color=0:0F172A,100:1A1D20&height=34&section=header&text=%3E+whoami&fontColor=00D1C7&fontSize=16&animation=fadeIn"/></p>
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=slice&color=0:0F172A,100:1A1D20&height=34&section=header&text=%3E+whoami&fontColor=00D1C7&fontSize=16&animation=twinkle"/></p>
+
+<p align="center"><a href="https://github.com/mulkymalikuldhrs"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=400&size=13&duration=1500&pause=300&color=D9A441&center=true&vCenter=true&width=500&lines=scanning+identity...;loading+profile...;ready."/></a></p>
 
 <table width="100%"><tr>
 <td width="55%">
@@ -42,9 +49,11 @@ class Mulky:
 </td>
 </tr></table>
 
+<p align="center"><img src="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/divider-cyan.svg" width="100%" alt="divider"/></p>
+
 ---
 
-<p align="center"><img src="https://capsule-render.vercel.app/api?type=slice&color=0:0F172A,100:1A1D20&height=34&section=header&text=%3E+ls+skills%2F&fontColor=00D1C7&fontSize=16&animation=fadeIn"/></p>
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=slice&color=0:0F172A,100:1A1D20&height=34&section=header&text=%3E+ls+skills%2F&fontColor=00D1C7&fontSize=16&animation=twinkle"/></p>
 
 <p align="center"><img src="https://skillicons.dev/icons?i=python,js,ts,react,nextjs,nodejs,tailwind,postgres,docker,linux,git,firebase,supabase,flask,fastapi,vercel,solidity,rust,dart,flutter,redis,nginx,githubactions&theme=dark"/></p>
 
@@ -55,25 +64,33 @@ class Mulky:
 <img src="https://img.shields.io/badge/Solana-9945FF?style=for-the-badge&logo=solana&logoColor=00D1C7&labelColor=1A1D20&color=0F172A"/>
 </p>
 
+<p align="center"><img src="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/divider-gold.svg" width="100%" alt="divider"/></p>
+
 ---
 
-<p align="center"><img src="https://capsule-render.vercel.app/api?type=slice&color=0:0F172A,100:1A1D20&height=34&section=header&text=%3E+cat+stats.log&fontColor=00D1C7&fontSize=16&animation=fadeIn"/></p>
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=slice&color=0:0F172A,100:1A1D20&height=34&section=header&text=%3E+cat+stats.log&fontColor=00D1C7&fontSize=16&animation=twinkle"/></p>
 
-<p align="center"><a href="https://github.com/mulkymalikuldhrs"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=14&duration=1800&pause=400&color=D9A441&center=true&vCenter=true&width=700&lines=Fetching+stats+from+GitHub+API...;Rendering+contribution+data...;Parsing+activity+metrics..."/></a></p>
+<p align="center"><a href="https://github.com/mulkymalikuldhrs"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=14&duration=1800&pause=400&color=D9A441&center=true&vCenter=true&width=700&lines=Fetching+stats+from+GitHub+API...;Rendering+contribution+data...;Parsing+activity+metrics...;Compiling+language+distribution..."/></a></p>
 
 <p align="center">
 <img src="https://github-readme-stats-sigma-five.vercel.app/api?username=mulkymalikuldhrs&bg_color=1A1D20&title_color=00D1C7&text_color=D9A441&icon_color=00D1C7&border_color=0F172A&show_icons=true&hide_border=true&count_private=true&include_all_commits=true" alt="Stats" width="48%"/>
 <img src="https://github-readme-stats-sigma-five.vercel.app/api/top-langs/?username=mulkymalikuldhrs&bg_color=1A1D20&title_color=00D1C7&text_color=D9A441&icon_color=00D1C7&border_color=0F172A&hide_border=true&langs_count=10&layout=compact" alt="Languages" width="48%"/>
 </p>
 
+<p align="center"><img src="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/divider-cyan.svg" width="100%" alt="divider"/></p>
+
 <p align="center">
 <img src="https://github-profile-summary-cards.vercel.app/api/cards/stats?username=mulkymalikuldhrs&theme=github_dark" alt="Summary Stats" width="48%"/>
 <img src="https://github-profile-summary-cards.vercel.app/api/cards/repos-per-language?username=mulkymalikuldhrs&theme=github_dark" alt="Repos per Language" width="48%"/>
 </p>
 
+<p align="center"><img src="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/divider-gold.svg" width="100%" alt="divider"/></p>
+
 <p align="center">
 <img src="https://streak-stats.demolab.com/?user=mulkymalikuldhrs&theme=highcontrast&hide_border=true&background=1A1D20&stroke=0F172A&ring=00D1C7&fire=D9A441&currStreakLabel=00D1C7&sideLabels=D9A441&dates=9CA3AF&card_width=920" alt="Streak" width="95%"/>
 </p>
+
+<p align="center"><img src="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/divider-cyan.svg" width="100%" alt="divider"/></p>
 
 <p align="center">
 <img src="https://github-readme-activity-graph.vercel.app/graph?username=mulkymalikuldhrs&theme=react-dark&hide_border=true&line=00D1C7&point=D9A441&area=true&width=940" alt="Activity" width="95%"/>
@@ -82,6 +99,8 @@ class Mulky:
 <p align="center">
 <img src="https://github-profile-summary-cards.vercel.app/api/cards/productive-time?username=mulkymalikuldhrs&theme=github_dark&utc_offset=7" alt="Productive Time" width="70%"/>
 </p>
+
+<p align="center"><img src="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/pulse-line.svg" width="100%" alt="pulse"/></p>
 
 <p align="center">
 <picture>
@@ -93,7 +112,7 @@ class Mulky:
 
 ---
 
-<p align="center"><img src="https://capsule-render.vercel.app/api?type=slice&color=0:0F172A,100:1A1D20&height=34&section=header&text=%3E+ls+projects%2F&fontColor=00D1C7&fontSize=16&animation=fadeIn"/></p>
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=slice&color=0:0F172A,100:1A1D20&height=34&section=header&text=%3E+ls+projects%2F&fontColor=00D1C7&fontSize=16&animation=twinkle"/></p>
 
 <p align="center"><a href="https://github.com/mulkymalikuldhrs"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=14&duration=2000&pause=500&color=00D1C7&center=true&vCenter=true&width=600&lines=Active+repositories%3A+86;Always+building+something+new"/></a></p>
 
@@ -124,15 +143,17 @@ class Mulky:
 </td>
 </tr></table>
 
+<p align="center"><img src="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/divider-gold.svg" width="100%" alt="divider"/></p>
+
 ---
 
-<p align="center"><img src="https://capsule-render.vercel.app/api?type=slice&color=0:0F172A,100:1A1D20&height=34&section=header&text=%3E+achievement+--list&fontColor=00D1C7&fontSize=16&animation=fadeIn"/></p>
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=slice&color=0:0F172A,100:1A1D20&height=34&section=header&text=%3E+achievement+--list&fontColor=00D1C7&fontSize=16&animation=twinkle"/></p>
 
 <p align="center"><img src="https://github-profile-trophy.vercel.app/?username=mulkymalikuldhrs&theme=onestar&no-bg=true&no-frame=true&column=7&margin-w=10" width="100%"/></p>
 
 ---
 
-<p align="center"><img src="https://capsule-render.vercel.app/api?type=slice&color=0:0F172A,100:1A1D20&height=34&section=header&text=%3E+ping+mulky&fontColor=00D1C7&fontSize=16&animation=fadeIn"/></p>
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=slice&color=0:0F172A,100:1A1D20&height=34&section=header&text=%3E+ping+mulky&fontColor=00D1C7&fontSize=16&animation=twinkle"/></p>
 
 <p align="center">
 <a href="mailto:mulkymalikuldhaher@email.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=00D1C7&labelColor=1A1D20"/></a>
@@ -153,7 +174,9 @@ class Mulky:
 
 ---
 
-<p align="center"><img src="https://capsule-render.vercel.app/api?type=slice&color=0:0F172A,50:1A1D20,100:0F172A&height=120&section=footer&animation=fadeIn&stroke=00D1C7&strokeWidth=1"/></p>
+<p align="center"><img src="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/pulse-line.svg" width="100%" alt="pulse"/></p>
+
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=venom&color=0:0F172A,50:1A1D20,100:0F172A&height=120&section=footer&animation=twinkle&stroke=00D1C7&strokeWidth=1"/></p>
 
 > **For Education Purpose Only.** All content is for educational and research purposes.
 >
