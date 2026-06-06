@@ -60,7 +60,7 @@ class Mulky:
     learning = "always"
     
     def contact(self):
-        return "mulkymalikuldhaher@email.com"
+        return "mulkymalikudhr@mail.com"
 ```
 
 </td>
@@ -224,7 +224,7 @@ class Mulky:
 <p align="center"><img src="https://capsule-render.vercel.app/api?type=slice&color=0:0F172A,100:1A1D20&height=34&section=header&text=%3E+ping+mulky&fontColor=00D1C7&fontSize=16&animation=twinkle"/></p>
 
 <p align="center">
-<a href="mailto:mulkymalikuldhaher@email.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=00D1C7&labelColor=1A1D20"/></a>
+<a href="mailto:mulkymalikudhr@mail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=00D1C7&labelColor=1A1D20"/></a>
 <a href="https://github.com/mulkymalikuldhrs"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=00D1C7&labelColor=1A1D20"/></a>
 <a href="https://facebook.com/mulkymalikuldhr"><img src="https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=D9A441&labelColor=1A1D20"/></a>
 <a href="https://instagram.com/mulkymalikuldhr"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=D9A441&labelColor=1A1D20"/></a>
@@ -264,4 +264,4 @@ class Mulky:
 >
 > **仅用于教育目的。** 作者对任何损失不承担责任。
 
-<p align="center"><strong>Mulky Malikul Dhaher</strong> &mdash; <a href="mailto:mulkymalikuldhaher@email.com">mulkymalikuldhaher@email.com</a></p>
+<p align="center"><strong>Mulky Malikul Dhaher</strong> &mdash; <a href="mailto:mulkymalikudhr@mail.com">mulkymalikudhr@mail.com</a></p>
