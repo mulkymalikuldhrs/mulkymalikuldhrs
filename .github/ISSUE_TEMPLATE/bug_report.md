@@ -31,7 +31,3 @@ If applicable, add screenshots.
 
 ## Additional Context
 Any other context about the problem.
-
----
-
-> This project is for **Education Purpose** only.
