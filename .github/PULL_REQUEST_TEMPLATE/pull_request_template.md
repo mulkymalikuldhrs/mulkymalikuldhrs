@@ -26,7 +26,3 @@ Add screenshots of the visual changes.
 
 ## Related Issues
 Fixes #(issue number)
-
----
-
-> This project is for **Education Purpose** only.
