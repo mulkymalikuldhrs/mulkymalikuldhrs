@@ -1,8 +1,8 @@
 <p align="center">
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=venom&color=0:1A1D20,100:0F172A&height=320&section=header&text=Mulky%20Malikul%20Dhaher&fontSize=38&fontColor=00D1C7&fontAlignY=36&desc=learn%20%C2%B7%20build%20%C2%B7%20ship&descAlignY=56&descAlign=50&descSize=15&descColor=D9A441&animation=twinkle&stroke=00D1C7&strokeWidth=1"/>
-<source media="(prefers-color-scheme: light)" srcset="https://capsule-render.vercel.app/api?type=venom&color=0:F8F9FA,100:DEE2E6&height=320&section=header&text=Mulky%20Malikul%20Dhaher&fontSize=38&fontColor=0F172A&fontAlignY=36&desc=learn%20%C2%B7%20build%20%C2%B7%20ship&descAlignY=56&descAlign=50&descSize=15&descColor=D9A441&animation=twinkle&stroke=00D1C7&strokeWidth=1"/>
-<img alt="header" src="https://capsule-render.vercel.app/api?type=venom&color=0:1A1D20,100:0F172A&height=320&section=header&text=Mulky%20Malikul%20Dhaher&fontSize=38&fontColor=00D1C7&fontAlignY=36&desc=learn%20%C2%B7%20build%20%C2%B7%20ship&descAlignY=56&descAlign=50&descSize=15&descColor=D9A441&animation=twinkle&stroke=00D1C7&strokeWidth=1"/>
+<source media="(prefers-color-scheme: dark)" srcset="https://capsule-render.vercel.app/api?type=venom&color=0:1A1D20,100:0F172A&height=300&section=header&text=Mulky%20Malikul%20Dhaher&fontSize=36&fontColor=00D1C7&fontAlignY=38&desc=learn%20%C2%B7%20build%20%C2%B7%20ship&descAlignY=56&descAlign=50&descSize=14&descColor=D9A441&animation=twinkle&stroke=00D1C7&strokeWidth=1"/>
+<source media="(prefers-color-scheme: light)" srcset="https://capsule-render.vercel.app/api?type=venom&color=0:F8F9FA,100:DEE2E6&height=300&section=header&text=Mulky%20Malikul%20Dhaher&fontSize=36&fontColor=0F172A&fontAlignY=38&desc=learn%20%C2%B7%20build%20%C2%B7%20ship&descAlignY=56&descAlign=50&descSize=14&descColor=D9A441&animation=twinkle&stroke=00D1C7&strokeWidth=1"/>
+<img alt="header" src="https://capsule-render.vercel.app/api?type=venom&color=0:1A1D20,100:0F172A&height=300&section=header&text=Mulky%20Malikul%20Dhaher&fontSize=36&fontColor=00D1C7&fontAlignY=38&desc=learn%20%C2%B7%20build%20%C2%B7%20ship&descAlignY=56&descAlign=50&descSize=14&descColor=D9A441&animation=twinkle&stroke=00D1C7&strokeWidth=1"/>
 </picture>
 </p>
 
@@ -14,13 +14,13 @@
 </picture>
 </p>
 
-<p align="center"><a href="https://github.com/mulkymalikuldhrs"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=22&duration=2200&pause=600&color=00D1C7&center=true&vCenter=true&width=800&lines=Python+%C2%B7+TypeScript+%C2%B7+Rust+%C2%B7+Dart;Next.js+%C2%B7+React+%C2%B7+FastAPI+%C2%B7+Flutter;Solana+%C2%B7+Web3+%C2%B7+DeFi;Building+open+source+projects;Breaking+things+and+fixing+them"/></a></p>
+<p align="center"><a href="https://github.com/mulkymalikuldhrs"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=600&size=20&duration=2200&pause=600&color=00D1C7&center=true&vCenter=true&width=800&lines=Web+Systems+%C2%B7+AI+Agents+%C2%B7+Quant+Intelligence;TypeScript+%C2%B7+Python+%C2%B7+Rust+%C2%B7+Dart;Next.js+%C2%B7+FastAPI+%C2%B7+Flutter;Building+open+source+projects;Repeatable+systems+over+hype"/></a></p>
 
 <p align="center">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/terminal-header.svg"/>
 <source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/terminal-header-light.svg"/>
-<img src="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/terminal-header.svg" width="80%" alt="terminal"/>
+<img src="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/terminal-header.svg" width="300" alt="terminal"/>
 </picture>
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/status-live.svg"/>
@@ -45,7 +45,7 @@
 
 ---
 
-<p align="center"><img src="https://capsule-render.vercel.app/api?type=slice&color=0:0F172A,100:1A1D20&height=34&section=header&text=%3E+whoami&fontColor=00D1C7&fontSize=16&animation=twinkle"/></p>
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=slice&color=0:0F172A,100:1A1D20&height=32&section=header&text=%3E+whoami&fontColor=00D1C7&fontSize=15&animation=twinkle"/></p>
 
 <p align="center"><a href="https://github.com/mulkymalikuldhrs"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=400&size=13&duration=1500&pause=300&color=D9A441&center=true&vCenter=true&width=500&lines=scanning+identity...;loading+profile...;ready."/></a></p>
 
@@ -54,11 +54,11 @@
 
 ```python
 class Mulky:
-    location = "Indonesia"
-    focus = "learning & building"
+    location = "North Aceh, Indonesia"
+    focus = "web systems & AI agents"
     currently = "open source projects"
     learning = "always"
-    
+
     def contact(self):
         return "mulkymalikudhr@mail.com"
 ```
@@ -66,11 +66,11 @@ class Mulky:
 </td>
 <td width="45%">
 
-> Halo, saya **Mulky** dari Indonesia. Saya sedang belajar dan membangun proyek open source.
+> Halo, saya **Mulky** dari Indonesia. Saya belajar dan membangun proyek open source — fokus di web systems, AI agents, dan quantitative decision intelligence.
 >
-> Hi, I'm **Mulky** from Indonesia. I learn and build open source projects.
+> Hi, I'm **Mulky** from Indonesia. I learn and build open source projects — focused on web systems, AI agents, and quantitative decision intelligence. Repeatable systems over hype.
 >
-> 你好，我是来自印度尼西亚的 **Mulky**。我学习和构建开源项目。
+> 你好，我是来自印度尼西亚的 **Mulky**。我学习和构建开源项目——专注于Web系统、AI代理和量化决策智能。
 
 </td>
 </tr></table>
@@ -85,15 +85,15 @@ class Mulky:
 
 ---
 
-<p align="center"><img src="https://capsule-render.vercel.app/api?type=slice&color=0:0F172A,100:1A1D20&height=34&section=header&text=%3E+ls+skills%2F&fontColor=00D1C7&fontSize=16&animation=twinkle"/></p>
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=slice&color=0:0F172A,100:1A1D20&height=32&section=header&text=%3E+ls+skills%2F&fontColor=00D1C7&fontSize=15&animation=twinkle"/></p>
 
-<p align="center"><img src="https://skillicons.dev/icons?i=python,js,ts,react,nextjs,nodejs,tailwind,postgres,docker,linux,git,firebase,supabase,flask,fastapi,vercel,solidity,rust,dart,flutter,redis,nginx,githubactions&theme=dark"/></p>
+<p align="center"><img src="https://skillicons.dev/icons?i=python,ts,js,react,nextjs,nodejs,tailwind,postgres,docker,linux,git,firebase,supabase,fastapi,flask,vercel,solidity,rust,dart,flutter,redis,nginx,githubactions&theme=dark"/></p>
 
 <p align="center">
-<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=00D1C7&labelColor=1A1D20&color=0F172A"/>
 <img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript&logoColor=00D1C7&labelColor=1A1D20&color=0F172A"/>
+<img src="https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=00D1C7&labelColor=1A1D20&color=0F172A"/>
 <img src="https://img.shields.io/badge/Rust-000000?style=for-the-badge&logo=rust&logoColor=D9A441&labelColor=1A1D20&color=0F172A"/>
-<img src="https://img.shields.io/badge/Solana-9945FF?style=for-the-badge&logo=solana&logoColor=00D1C7&labelColor=1A1D20&color=0F172A"/>
+<img src="https://img.shields.io/badge/Dart-0175C2?style=for-the-badge&logo=dart&logoColor=00D1C7&labelColor=1A1D20&color=0F172A"/>
 </p>
 
 <p align="center">
@@ -106,9 +106,9 @@ class Mulky:
 
 ---
 
-<p align="center"><img src="https://capsule-render.vercel.app/api?type=slice&color=0:0F172A,100:1A1D20&height=34&section=header&text=%3E+cat+stats.log&fontColor=00D1C7&fontSize=16&animation=twinkle"/></p>
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=slice&color=0:0F172A,100:1A1D20&height=32&section=header&text=%3E+cat+stats.log&fontColor=00D1C7&fontSize=15&animation=twinkle"/></p>
 
-<p align="center"><a href="https://github.com/mulkymalikuldhrs"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=14&duration=1800&pause=400&color=D9A441&center=true&vCenter=true&width=700&lines=Fetching+stats+from+GitHub+API...;Rendering+contribution+data...;Parsing+activity+metrics...;Compiling+language+distribution..."/></a></p>
+<p align="center"><a href="https://github.com/mulkymalikuldhrs"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=13&duration=1800&pause=400&color=D9A441&center=true&vCenter=true&width=700&lines=Fetching+stats+from+GitHub+API...;Rendering+contribution+data...;Parsing+activity+metrics..."/></a></p>
 
 <p align="center">
 <img src="https://github-readme-stats-sigma-five.vercel.app/api?username=mulkymalikuldhrs&bg_color=1A1D20&title_color=00D1C7&text_color=D9A441&icon_color=00D1C7&border_color=0F172A&show_icons=true&hide_border=true&count_private=true&include_all_commits=true" alt="Stats" width="48%"/>
@@ -174,33 +174,33 @@ class Mulky:
 
 ---
 
-<p align="center"><img src="https://capsule-render.vercel.app/api?type=slice&color=0:0F172A,100:1A1D20&height=34&section=header&text=%3E+ls+projects%2F&fontColor=00D1C7&fontSize=16&animation=twinkle"/></p>
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=slice&color=0:0F172A,100:1A1D20&height=32&section=header&text=%3E+ls+projects%2F&fontColor=00D1C7&fontSize=15&animation=twinkle"/></p>
 
-<p align="center"><a href="https://github.com/mulkymalikuldhrs"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=14&duration=2000&pause=500&color=00D1C7&center=true&vCenter=true&width=600&lines=Active+repositories%3A+86;Always+building+something+new"/></a></p>
+<p align="center"><a href="https://github.com/mulkymalikuldhrs"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=13&duration=2000&pause=500&color=00D1C7&center=true&vCenter=true&width=600&lines=Featured+repositories;Always+building+something"/></a></p>
 
 <table width="100%"><tr>
 <td width="50%" valign="top">
 
 | Project | Tech |
 |---------|------|
-| [Oke Mekanik](https://github.com/mulkymalikuldhrs/oke-mekanik-mobile-service) | React, Node, Leaflet |
-| [Autonomous Organism](https://github.com/mulkymalikuldhrs/autonomous-organism) | React, Supabase |
-| [Misi Screener](https://github.com/mulkymalikuldhrs/Misi-Screener) | Python, FastAPI |
-| [Trading Plan AI](https://github.com/mulkymalikuldhrs/Trading-Plan-AI-Interactive) | Flutter, GPT |
-| [GlowPilot](https://github.com/mulkymalikuldhrs/GlowPilot) | Next.js, Gemini |
-| [PromptForgeAI](https://github.com/mulkymalikuldhrs/PromptForgeAI) | TS, OpenAI |
+| [ProxyGateLLM](https://github.com/mulkymalikuldhrs/ProxyGateLLM) | JS, Express, Multi-LLM |
+| [OpenCode Android](https://github.com/mulkymalikuldhrs/opencode-android) | Kotlin, AI Coding |
+| [CyberShell X Nexus](https://github.com/mulkymalikuldhrs/cyber-shell-x-nexus) | TS, Cybersecurity |
+| [AI MultiColony](https://github.com/mulkymalikuldhrs/AI-MultiColony-Ecosystem) | Python, Multi-Agent |
+| [HermesQuantOS](https://github.com/mulkymalikuldhrs/HermesQuantOS) | Python, Trading |
+| [RTK Token Saver](https://github.com/mulkymalikuldhrs/rtk-reduce-tokenLLM) | Rust, CLI Proxy |
 
 </td>
 <td width="50%" valign="top">
 
 | Project | Tech |
 |---------|------|
-| [SolSniperX](https://github.com/mulkymalikuldhrs/SolSniperX) | Python, Flask |
+| [Trading Plan AI](https://github.com/mulkymalikuldhrs/Trading-Plan-AI-Interactive) | Dart, Flutter, GPT |
+| [Oke Mekanik](https://github.com/mulkymalikuldhrs/oke-mekanik-mobile-service) | TS, React, Leaflet |
+| [Misi Screener](https://github.com/mulkymalikuldhrs/Misi-Screener) | Python, FastAPI |
+| [SolSniperX](https://github.com/mulkymalikuldhrs/SolSniperX) | JS, Solana, Flask |
 | [BioWallet](https://github.com/mulkymalikuldhrs/BioWallet) | TS, WebAuthn |
-| [QIRO.AI](https://github.com/mulkymalikuldhrs/qiro-ai-powered-qris) | React, Supabase |
-| [WifiToolX](https://github.com/mulkymalikuldhrs/WifiToolX) | Next.js, Python |
-| [Auto TikTok AI](https://github.com/mulkymalikuldhrs/Auto-Tiktok-Affiliate-AI) | Next.js |
-| [jsputer-proxy](https://github.com/mulkymalikuldhrs/jsputer-proxy) | JS, Puter.js |
+| [Openfang](https://github.com/mulkymalikuldhrs/openfang) | Rust, Agent OS |
 
 </td>
 </tr></table>
@@ -215,19 +215,14 @@ class Mulky:
 
 ---
 
-<p align="center"><img src="https://capsule-render.vercel.app/api?type=slice&color=0:0F172A,100:1A1D20&height=34&section=header&text=%3E+achievement+--list&fontColor=00D1C7&fontSize=16&animation=twinkle"/></p>
-
-<p align="center"><img src="https://github-profile-trophy.vercel.app/?username=mulkymalikuldhrs&theme=onestar&no-bg=true&no-frame=true&column=7&margin-w=10" width="100%"/></p>
-
----
-
-<p align="center"><img src="https://capsule-render.vercel.app/api?type=slice&color=0:0F172A,100:1A1D20&height=34&section=header&text=%3E+ping+mulky&fontColor=00D1C7&fontSize=16&animation=twinkle"/></p>
+<p align="center"><img src="https://capsule-render.vercel.app/api?type=slice&color=0:0F172A,100:1A1D20&height=32&section=header&text=%3E+ping+mulky&fontColor=00D1C7&fontSize=15&animation=twinkle"/></p>
 
 <p align="center">
 <a href="mailto:mulkymalikudhr@mail.com"><img src="https://img.shields.io/badge/Email-D14836?style=for-the-badge&logo=gmail&logoColor=00D1C7&labelColor=1A1D20"/></a>
 <a href="https://github.com/mulkymalikuldhrs"><img src="https://img.shields.io/badge/GitHub-181717?style=for-the-badge&logo=github&logoColor=00D1C7&labelColor=1A1D20"/></a>
 <a href="https://facebook.com/mulkymalikuldhr"><img src="https://img.shields.io/badge/Facebook-1877F2?style=for-the-badge&logo=facebook&logoColor=D9A441&labelColor=1A1D20"/></a>
 <a href="https://instagram.com/mulkymalikuldhr"><img src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=D9A441&labelColor=1A1D20"/></a>
+<a href="https://portomulky.vercel.app"><img src="https://img.shields.io/badge/Website-00D1C7?style=for-the-badge&logo=vercel&logoColor=0F172A&labelColor=1A1D20"/></a>
 </p>
 
 <p align="center">
