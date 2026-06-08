@@ -1,26 +1,13 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="60" viewBox="0 0 800 60">
-  <defs>
-    <filter id="textGlow">
-      <feGaussianBlur stdDeviation="1" result="blur"/>
-      <feMerge>
-        <feMergeNode in="blur"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-  </defs>
-  <rect width="800" height="60" fill="#1A1D20" rx="8" stroke="#0F172A" stroke-width="1"/>
-  <rect x="1" y="1" width="798" height="58" fill="none" rx="7" stroke="#00D1C7" stroke-width="0.5" opacity="0.3">
-    <animate attributeName="opacity" values="0.1;0.4;0.1" dur="3s" repeatCount="indefinite"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 40" width="300" height="40">
+  <rect x="0" y="8" width="10" height="24" rx="2" fill="#00D1C7" opacity="0.9">
+    <animate attributeName="opacity" values="0.9;0.3;0.9" dur="1s" repeatCount="indefinite"/>
   </rect>
-  <text x="20" y="36" font-family="monospace" font-size="18" fill="#00D1C7" font-weight="bold" filter="url(#textGlow)">
-    &gt; mulky@github:~$
-    <animate attributeName="opacity" values="1;0.7;1" dur="4s" repeatCount="indefinite"/>
+  <text x="20" y="28" font-family="JetBrains Mono,monospace" font-size="14" fill="#00D1C7" font-weight="bold">
+    $
+    <animate attributeName="opacity" values="1;0;1" dur="1.2s" repeatCount="indefinite"/>
   </text>
-  <rect x="312" y="22" width="10" height="20" fill="#00D1C7" rx="1">
-    <animate attributeName="opacity" values="1;0;1" dur="1s" repeatCount="indefinite"/>
-  </rect>
-  <circle cx="760" cy="18" r="5" fill="#00D1C7" opacity="0.8">
-    <animate attributeName="opacity" values="0.4;1;0.4" dur="2s" repeatCount="indefinite"/>
-  </circle>
-  <text x="772" y="22" font-family="monospace" font-size="8" fill="#D9A441">v5</text>
+  <text x="35" y="28" font-family="JetBrains Mono,monospace" font-size="12" fill="#D9A441" opacity="0.7">
+    mulky@dev:~
+    <animate attributeName="opacity" values="0.7;0.4;0.7" dur="3s" repeatCount="indefinite"/>
+  </text>
 </svg>
