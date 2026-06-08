@@ -20,7 +20,3 @@ Any alternative solutions you've considered.
 
 ## Additional Context
 Screenshots, mockups, references, or any other context.
-
----
-
-> This project is for **Education Purpose** only.
