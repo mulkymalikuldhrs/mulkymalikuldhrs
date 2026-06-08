@@ -2,7 +2,7 @@
 
 First off, thanks for taking the time to contribute! We appreciate every effort to improve these projects.
 
-## 🤝 How to Contribute
+## How to Contribute
 
 ### Report Bugs
 
@@ -26,7 +26,7 @@ First off, thanks for taking the time to contribute! We appreciate every effort 
 6. **Push** to your fork (`git push origin feature/amazing-feature`)
 7. Open a **Pull Request** with a clear description of the changes
 
-## 📋 Development Guidelines
+## Development Guidelines
 
 ### Code Style
 
@@ -48,16 +48,16 @@ First off, thanks for taking the time to contribute! We appreciate every effort 
 - Add JSDoc/docstring comments to public functions
 - Update CHANGELOG.md with your changes
 
-## 🌐 Language Support
+## Language Support
 
 We welcome contributions in any language. Our repositories support:
-- 🇬🇧 English (primary)
-- 🇮🇩 Bahasa Indonesia
-- 🇨🇳 中文
+- English (primary)
+- Bahasa Indonesia
+- 中文
 
 If you'd like to add or improve translations, that's a great way to contribute!
 
-## 🏗️ Project Structure
+## Project Structure
 
 Most of our projects follow a standard structure:
 
@@ -67,27 +67,25 @@ Most of our projects follow a standard structure:
 ├── docs/           # Documentation
 ├── .github/        # GitHub Actions & templates
 ├── README.md       # Project documentation
-├── README_id.md    # Indonesian documentation
-├── README_zh.md    # Chinese documentation
 ├── CONTRIBUTING.md # This file
 ├── CHANGELOG.md    # Version history
 ├── LICENSE         # MIT License
 └── SECURITY.md     # Security policy
 ```
 
-## 💬 Community
+## Community
 
 Be respectful and constructive. We're all here to learn and build together. Harassment, discrimination, and offensive behavior will not be tolerated.
 
-## 📬 Contact
+## Contact
 
-**Mulky Malikul Dhaher** — [mulkymalikuldhaher@email.com](mailto:mulkymalikuldhaher@email.com)
+**Mulky Malikul Dhaher** — [mulkymalikudhr@mail.com](mailto:mulkymalikudhr@mail.com)
 
 GitHub: [https://github.com/mulkymalikuldhrs](https://github.com/mulkymalikuldhrs)
 
 ---
 
-> ⚠️ This project is for **Education Purpose** only. All contributions are subject to the MIT License and the educational disclaimer.
+> This project is for **Education Purpose** only. All contributions are subject to the MIT License and the educational disclaimer.
 >
 > **Hanya untuk Tujuan Pendidikan.** Semua kontribusi tunduk pada Lisensi MIT dan disclaimer pendidikan.
 >
