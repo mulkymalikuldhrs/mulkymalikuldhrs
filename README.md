@@ -183,24 +183,24 @@ class Mulky:
 
 | Project | Tech |
 |---------|------|
-| [ProxyGateLLM](https://github.com/mulkymalikuldhrs/ProxyGateLLM) | JS, Express, Multi-LLM |
-| [OpenCode Android](https://github.com/mulkymalikuldhrs/opencode-android) | Kotlin, AI Coding |
-| [CyberShell X Nexus](https://github.com/mulkymalikuldhrs/cyber-shell-x-nexus) | TS, Cybersecurity |
-| [AI MultiColony](https://github.com/mulkymalikuldhrs/AI-MultiColony-Ecosystem) | Python, Multi-Agent |
-| [HermesQuantOS](https://github.com/mulkymalikuldhrs/HermesQuantOS) | Python, Trading |
-| [RTK Token Saver](https://github.com/mulkymalikuldhrs/rtk-reduce-tokenLLM) | Rust, CLI Proxy |
+| [ProxyGateLLM](https://github.com/mulkymalikuldhrs/ProxyGateLLM) | JS, Express, 22 LLM Providers |
+| [Opencode Android](https://github.com/mulkymalikuldhrs/opencode-android) | Kotlin, AI Coding Client |
+| [CyberShellX Nexus](https://github.com/mulkymalikuldhrs/cyber-shell-x-nexus) | TS, AI Cybersecurity |
+| [Mnemosyne](https://github.com/mulkymalikuldhrs/mnemosyne) | Next.js, 500+ Models |
+| [KALEN](https://github.com/mulkymalikuldhrs/kalen) | TS, Communication OS |
+| [AI MultiColony](https://github.com/mulkymalikuldhrs/AI-MultiColony-Ecosystem) | Python, 36+ Agents |
 
 </td>
 <td width="50%" valign="top">
 
 | Project | Tech |
 |---------|------|
-| [Trading Plan AI](https://github.com/mulkymalikuldhrs/Trading-Plan-AI-Interactive) | Dart, Flutter, GPT |
-| [Oke Mekanik](https://github.com/mulkymalikuldhrs/oke-mekanik-mobile-service) | TS, React, Leaflet |
-| [Misi Screener](https://github.com/mulkymalikuldhrs/Misi-Screener) | Python, FastAPI |
-| [SolSniperX](https://github.com/mulkymalikuldhrs/SolSniperX) | JS, Solana, Flask |
-| [BioWallet](https://github.com/mulkymalikuldhrs/BioWallet) | TS, WebAuthn |
-| [Openfang](https://github.com/mulkymalikuldhrs/openfang) | Rust, Agent OS |
+| [Quant Nanggroe AI](https://github.com/mulkymalikuldhrs/Quant-Nanggroe-AI) | TS, React, Quant OS |
+| [HermesQuantOS](https://github.com/mulkymalikuldhrs/HermesQuantOS) | Python, 21 Agents |
+| [WifiToolX](https://github.com/mulkymalikuldhrs/WifiToolX) | Next.js, WiFi Security |
+| [SolSniperX](https://github.com/mulkymalikuldhrs/SolSniperX) | JS, Solana Trading |
+| [BioWallet](https://github.com/mulkymalikuldhrs/BioWallet) | TS, WebAuthn Crypto |
+| [GlowPilot](https://github.com/mulkymalikuldhrs/GlowPilot) | TS, AI Dermatology |
 
 </td>
 </tr></table>
