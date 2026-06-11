@@ -4,7 +4,7 @@
 <!-- 🤖 FLOATING AI CHATBOT — Click to chat! -->
 <p align="center">
 <a href="https://mulkymalikuldhrs.github.io/mulkymalikuldhrs/chatbot/" target="_blank">
-  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:7c3aed,100:6d28d9&height=44&text=🤖%20Chat%20with%20Mulky%20AI%20—%20Ask%20Anything%20about%2033%20Repos&fontColor=ffffff&fontSize=15&fontAlign=50&animation=blinking&descAlign=50&descSize=0" width="100%"/>
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:7c3aed,100:6d28d9&height=44&text=🤖%20Chat%20with%20My%20AI%20—%20Ask%20Anything%20about%2033%20Repos&fontColor=ffffff&fontSize=15&fontAlign=50&animation=blinking&descAlign=50&descSize=0" width="100%"/>
 </a>
 </p>
 
