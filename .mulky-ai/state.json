@@ -1,0 +1,27 @@
+{
+  "version": 8,
+  "timestamp": "2026-06-12T00:00:00Z",
+  "memory": {
+    "short": [],
+    "long": [],
+    "sessions": []
+  },
+  "changelog": [
+    {
+      "ts": "2026-06-12T00:00:00Z",
+      "text": "Mulky AI v8 initialized - Autonomous DevSecOps Agent System"
+    },
+    {
+      "ts": "2026-06-12T00:00:01Z",
+      "text": "System deployed with OAuth Device Flow, Swarm Agents, Persistent Memory"
+    }
+  ],
+  "stats": {
+    "repos": 0,
+    "branches": 0,
+    "issues": 0,
+    "actions": 0
+  },
+  "lastUser": null,
+  "lastRepo": null
+}
