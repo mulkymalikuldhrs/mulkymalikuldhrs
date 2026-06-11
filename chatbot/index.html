@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mulky AI - Ecosystem Assistant</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --bg-primary: #0a0a0f;
+    --bg-secondary: #12121a;
+    --bg-tertiary: #1a1a2e;
+    --accent-primary: #7c3aed;
+    --accent-secondary: #a855f7;
+    --accent-glow: rgba(124, 58, 237, 0.3);
+    --text-primary: #e2e8f0;
+    --text-secondary: #94a3b8;
+    --text-muted: #64748b;
+    --border-color: rgba(124, 58, 237, 0.2);
+    --success: #22c55e;
+    --warning: #f59e0b;
+    --danger: #ef4444;
+  }
+
+  body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    overflow: hidden;
+  }
+
+  /* Animated Background */
+  .bg-animation {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .bg-animation .orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.15;
+    animation: float 20s ease-in-out infinite;
+  }
+
+  .bg-animation .orb:nth-child(1) {
+    width: 400px; height: 400px;
+    background: var(--accent-primary);
+    top: -100px; left: -100px;
+    animation-delay: 0s;
+  }
+
+  .bg-animation .orb:nth-child(2) {
+    width: 300px; height: 300px;
+    background: #06b6d4;
+    bottom: -80px; right: -80px;
+    animation-delay: -7s;
+  }
+
+  .bg-animation .orb:nth-child(3) {
+    width: 250px; height: 250px;
+    background: #8b5cf6;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation-delay: -14s;
+  }
+
+  @keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    25% { transform: translate(30px, -30px) scale(1.1); }
+    50% { transform: translate(-20px, 20px) scale(0.95); }
+    75% { transform: translate(20px, 10px) scale(1.05); }
+  }
+
+  /* Main Chat Container */
+  .chat-container {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    max-width: 900px;
+    margin: 0 auto;
+  }
+
+  /* Header */
+  .chat-header {
+    padding: 16px 24px;
+    background: rgba(18, 18, 26, 0.8);
+    backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .avatar-container {
+    position: relative;
+    width: 48px; height: 48px;
+  }
+
+  .avatar {
+    width: 48px; height: 48px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-primary), #06b6d4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 700;
+    color: white;
+  }
+
+  .avatar-pulse {
+    position: absolute;
+    inset: -3px;
+    border-radius: 50%;
+    border: 2px solid var(--accent-primary);
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 0.5; transform: scale(1); }
+    50% { opacity: 0; transform: scale(1.3); }
+  }
+
+  .header-info h1 {
+    font-size: 16px;
+    font-weight: 600;
+    background: linear-gradient(135deg, var(--accent-secondary), #06b6d4);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .header-info .status {
+    font-size: 12px;
+    color: var(--success);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .header-info .status::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--success);
+    border-radius: 50%;
+    animation: blink 2s ease-in-out infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.3; }
+  }
+
+  .repo-count {
+    margin-left: auto;
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 20px;
+    padding: 6px 14px;
+    font-size: 12px;
+    color: var(--accent-secondary);
+    font-weight: 500;
+  }
+
+  /* Messages Area */
+  .messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 24px;
+    scroll-behavior: smooth;
+  }
+
+  .messages::-webkit-scrollbar { width: 4px; }
+  .messages::-webkit-scrollbar-track { background: transparent; }
+  .messages::-webkit-scrollbar-thumb { background: var(--accent-primary); border-radius: 2px; }
+
+  .message {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 20px;
+    animation: slideIn 0.4s ease-out;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .message.user { flex-direction: row-reverse; }
+
+  .message-avatar {
+    width: 32px; height: 32px;
+    border-radius: 50%;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+  }
+
+  .message.bot .message-avatar {
+    background: linear-gradient(135deg, var(--accent-primary), #06b6d4);
+  }
+
+  .message.user .message-avatar {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+  }
+
+  .message-content {
+    max-width: 75%;
+  }
+
+  .message-bubble {
+    padding: 12px 16px;
+    border-radius: 16px;
+    font-size: 14px;
+    line-height: 1.6;
+  }
+
+  .message.bot .message-bubble {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-top-left-radius: 4px;
+  }
+
+  .message.user .message-bubble {
+    background: linear-gradient(135deg, var(--accent-primary), #6d28d9);
+    border-top-right-radius: 4px;
+  }
+
+  .message-bubble code {
+    font-family: 'JetBrains Mono', monospace;
+    background: rgba(124, 58, 237, 0.15);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-size: 13px;
+  }
+
+  .message-bubble a {
+    color: var(--accent-secondary);
+    text-decoration: none;
+    border-bottom: 1px dashed var(--accent-secondary);
+  }
+
+  .message-bubble a:hover { border-bottom-style: solid; }
+
+  .message-time {
+    font-size: 10px;
+    color: var(--text-muted);
+    margin-top: 4px;
+    padding: 0 4px;
+  }
+
+  .message.user .message-time { text-align: right; }
+
+  /* Typing Indicator */
+  .typing-indicator {
+    display: none;
+    gap: 12px;
+    margin-bottom: 20px;
+    align-items: flex-end;
+  }
+
+  .typing-indicator.active { display: flex; }
+
+  .typing-dots {
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    border-top-left-radius: 4px;
+    padding: 12px 18px;
+    display: flex;
+    gap: 4px;
+  }
+
+  .typing-dots span {
+    width: 6px; height: 6px;
+    background: var(--accent-secondary);
+    border-radius: 50%;
+    animation: typingBounce 1.4s ease-in-out infinite;
+  }
+
+  .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+  .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+
+  @keyframes typingBounce {
+    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+    30% { transform: translateY(-8px); opacity: 1; }
+  }
+
+  /* Quick Actions */
+  .quick-actions {
+    padding: 8px 24px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .quick-actions::-webkit-scrollbar { display: none; }
+
+  .quick-btn {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-size: 13px;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .quick-btn:hover {
+    background: var(--accent-primary);
+    color: white;
+    border-color: var(--accent-primary);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px var(--accent-glow);
+  }
+
+  /* Input Area */
+  .input-area {
+    padding: 16px 24px;
+    background: rgba(18, 18, 26, 0.8);
+    backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border-color);
+  }
+
+  .input-wrapper {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    background: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 4px 4px 4px 18px;
+    transition: border-color 0.3s;
+  }
+
+  .input-wrapper:focus-within {
+    border-color: var(--accent-primary);
+    box-shadow: 0 0 20px var(--accent-glow);
+  }
+
+  .input-wrapper input {
+    flex: 1;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-family: 'Inter', sans-serif;
+    outline: none;
+  }
+
+  .input-wrapper input::placeholder { color: var(--text-muted); }
+
+  .send-btn {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent-primary), #6d28d9);
+    border: none;
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+  }
+
+  .send-btn:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px var(--accent-glow);
+  }
+
+  .send-btn:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .send-btn svg { width: 18px; height: 18px; }
+
+  /* Repo Cards */
+  .repo-card {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+    padding: 10px 14px;
+    margin-top: 8px;
+    transition: all 0.3s;
+  }
+
+  .repo-card:hover {
+    border-color: var(--accent-primary);
+    box-shadow: 0 2px 8px var(--accent-glow);
+  }
+
+  .repo-card h4 {
+    font-size: 13px;
+    color: var(--accent-secondary);
+    margin-bottom: 4px;
+  }
+
+  .repo-card p {
+    font-size: 12px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+  }
+
+  .repo-card .tags {
+    display: flex;
+    gap: 4px;
+    margin-top: 6px;
+    flex-wrap: wrap;
+  }
+
+  .repo-card .tag {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: rgba(124, 58, 237, 0.15);
+    color: var(--accent-secondary);
+  }
+
+  /* Stats Grid */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .stat-item {
+    background: var(--bg-tertiary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    padding: 8px;
+    text-align: center;
+  }
+
+  .stat-item .value {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--accent-secondary);
+  }
+
+  .stat-item .label {
+    font-size: 10px;
+    color: var(--text-muted);
+  }
+
+  /* Mobile */
+  @media (max-width: 640px) {
+    .chat-container { max-width: 100%; }
+    .message-content { max-width: 85%; }
+    .stats-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+</head>
+<body>
+
+<div class="bg-animation">
+  <div class="orb"></div>
+  <div class="orb"></div>
+  <div class="orb"></div>
+</div>
+
+<div class="chat-container">
+  <div class="chat-header">
+    <div class="avatar-container">
+      <div class="avatar">M</div>
+      <div class="avatar-pulse"></div>
+    </div>
+    <div class="header-info">
+      <h1>Mulky AI Assistant</h1>
+      <div class="status">Online - Ecosystem Explorer</div>
+    </div>
+    <div class="repo-count">33 Repos</div>
+  </div>
+
+  <div class="messages" id="messages"></div>
+
+  <div class="typing-indicator" id="typing">
+    <div class="message-avatar" style="background: linear-gradient(135deg, var(--accent-primary), #06b6d4); width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px;">M</div>
+    <div class="typing-dots">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+
+  <div class="quick-actions" id="quickActions">
+    <button class="quick-btn" onclick="sendQuick('Tell me about all projects')">All Projects</button>
+    <button class="quick-btn" onclick="sendQuick('What is AI-MultiColony-Ecosystem?')">AI MultiColony</button>
+    <button class="quick-btn" onclick="sendQuick('Show me trading projects')">Trading</button>
+    <button class="quick-btn" onclick="sendQuick('Show me AI projects')">AI Projects</button>
+    <button class="quick-btn" onclick="sendQuick('What tech stack is used?')">Tech Stack</button>
+    <button class="quick-btn" onclick="sendQuick('How can I contribute?')">Contribute</button>
+    <button class="quick-btn" onclick="sendQuick('Show ecosystem stats')">Stats</button>
+  </div>
+
+  <div class="input-area">
+    <div class="input-wrapper">
+      <input type="text" id="chatInput" placeholder="Ask about any project, tech stack, or how to contribute..." autocomplete="off" />
+      <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M22 2L11 13"></path>
+          <path d="M22 2l-7 20-4-9-9-4 20-7z"></path>
+        </svg>
+      </button>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+  // Puter.js integration
+  import 'https://js.puter.com/v2/';
+
+  // === REPO DATABASE ===
+  const REPOS = {
+    'AI-MultiColony-Ecosystem': {
+      desc: '5-package integrated monorepo — Crucix OSINT, deer-flow AI Agents, autonomous-organism, HermesQuantOS Trading, Agentic-AI-System_OLD legacy',
+      tech: ['Python', 'FastAPI', 'Next.js 16', 'TypeScript', 'Docker', 'PostgreSQL', 'Redis'],
+      status: 'Alpha',
+      category: 'Core',
+      stars: 0,
+      url: 'https://github.com/mulkymalikuldhrs/AI-MultiColony-Ecosystem'
+    },
+    'Quant-Nanggroe-AI': {
+      desc: 'Multi-Agent Decision Intelligence OS for quantitative trading with 5-Layer Execution Stack and Risk Guardian Constitution',
+      tech: ['Python', 'Flask', 'Next.js', 'React 19', 'OpenAI', 'Anthropic', 'Binance API'],
+      status: 'Alpha',
+      category: 'Trading',
+      stars: 0,
+      url: 'https://github.com/mulkymalikuldhrs/Quant-Nanggroe-AI'
+    },
+    'ProxyGateLLM': {
+      desc: 'Self-hosted multi-LLM gateway aggregating 22 AI providers into one OpenAI-compatible API with circuit breaker and smart routing',
+      tech: ['Node.js', 'Express 5', 'Puter.js', 'Docker'],
+      status: 'Production',
+      category: 'AI Gateway',
+      stars: 36,
+      url: 'https://github.com/mulkymalikuldhrs/ProxyGateLLM'
+    },
+    'cyber-shell-x-nexus': {
+      desc: 'AI-Assisted Cybersecurity Platform with multi-agent orchestration, vulnerability scanner, recon engine, and CVSS v3.1 risk scoring',
+      tech: ['TypeScript', 'Express', 'React', 'Gemini AI', 'Supabase', 'Android/Kotlin'],
+      status: 'Beta',
+      category: 'Security',
+      stars: 0,
+      url: 'https://github.com/mulkymalikuldhrs/cyber-shell-x-nexus'
+    },
+    'mnemosyne': {
+      desc: 'Free Multi-LLM Hub and AI Memory Center with 500+ models via Puter.js, RAG pipeline, 50+ skills, and MCP server',
+      tech: ['Next.js 16', 'React 19', 'Puter.js', 'Prisma', 'D3.js', 'Tiptap'],
+      status: 'Beta',
+      category: 'AI Hub',
+      stars: 0,
+      url: 'https://github.com/mulkymalikuldhrs/mnemosyne'
+    },
+    'ghoststudio-ai': {
+      desc: 'Faceless content generation platform — AI pipeline from script to video for TikTok, Shorts, Reels with 22+ publishers',
+      tech: ['Next.js 16', 'Python Engine', 'Puppeteer', 'Docker', 'Stripe'],
+      status: 'Beta',
+      category: 'Creative AI',
+      stars: 0,
+      url: 'https://github.com/mulkymalikuldhrs/ghoststudio-ai'
+    },
+    'kalen': {
+      desc: 'Kinetic Autonomous Layer for Entity Networking — AI-native communication OS with dual identity (humans + agents)',
+      tech: ['TypeScript', 'Turborepo', 'pnpm', 'Jest', 'WebAuthn', 'NestJS'],
+      status: 'Pre-alpha',
+      category: 'Communication',
+      stars: 0,
+      url: 'https://github.com/mulkymalikuldhrs/kalen'
+    },
+    'famlyzer-ai': {
+      desc: 'Decision and Planning Intelligence with 7 AI agents — Strategist, Financier, HealthGuard, Scholar, HomeKeeper, Navigator, Mediator',
+      tech: ['Next.js 16', 'TypeScript', 'Prisma', 'Stripe', 'next-auth'],
+      status: 'Alpha',
+      category: 'AI Life',
+      stars: 0,
+      url: 'https://github.com/mulkymalikuldhrs/famlyzer-ai'
+    },
+    'HermesQuantOS': {
+      desc: 'Autonomous multi-agent trading infrastructure with 21 specialized AI agents and Constitutional Risk Guard',
+      tech: ['Python', 'Flask', 'aiohttp', 'yfinance', 'pandas'],
+      status: 'Alpha',
+      category: 'Trading',
+      stars: 0,
+      url: 'https://github.com/mulkymalikuldhrs/HermesQuantOS'
+    },
+    'Misi-Screener': {
+      desc: 'Multi-agent trading screener with technical/fundamental/sentiment/risk agents producing composite signals',
+      tech: ['FastAPI', 'Python', 'pandas', 'Alpaca API', 'React'],
+      status: 'Beta',
+      category: 'Trading',
+      stars: 0,
+      url: 'https://github.com/mulkymalikuldhrs/Misi-Screener'
+    },
+    'SolSniperX': {
+      desc: 'Solana memecoin sniper bot with anti-rug detection, mempool monitoring, and auto-trading with TP/SL management',
+      tech: ['Python', 'Flask', 'Solana Web3', 'React', 'Vite'],
+      status: 'Alpha',
+      category: 'Trading',
+      stars: 0,
+      url: 'https://github.com/mulkymalikuldhrs/SolSniperX'
+    },
+    'Trading-Plan-AI-Interactive': {
+      desc: 'AI-powered trading plan builder with Flutter mobile, Python backend, WhatsApp bot, and emotional lockout system',
+      tech: ['Flutter', 'Dart', 'Python', 'Node.js', 'WhatsApp API'],
+      status: 'Alpha',
+      category: 'Trading',
+      stars: 0,
+      url: 'https://github.com/mulkymalikuldhrs/Trading-Plan-AI-Interactive'
+    },
+    'BioWallet': {
+      desc: 'Biometric crypto wallet concept using WebAuthn/FIDO2 to replace seed phrases with fingerprint/face authentication',
+      tech: ['TypeScript', 'Turborepo', 'Next.js', 'React Native', 'Prisma'],
+      status: 'Research',
+      category: 'Crypto',
+      stars: 0,
+      url: 'https://github.com/mulkymalikuldhrs/BioWallet'
+    },
+    'GlowPilot': {
+      desc: 'AI-powered virtual dermatology platform with image analysis, confidence scoring, and conversational AI follow-up',
+      tech: ['Next.js 15', 'Genkit', 'Firebase', 'React 19'],
+      status: 'Beta',
+      category: 'Health AI',
+      stars: 0,
+      url: 'https://github.com/mulkymalikuldhrs/GlowPilot'
+    },
+    'PromptForgeAI': {
+      desc: 'AI prompt engineering platform with multi-LLM testing, A/B testing, version control, and token cost tracking',
+      tech: ['Next.js 14', 'Supabase', 'Stripe', 'Ethers.js'],
+      status: 'Alpha',
+      category: 'AI Tools',
+      stars: 0,
+      url: 'https://github.com/mulkymalikuldhrs/PromptForgeAI'
+    },
+    'WifiToolX': {
+      desc: 'WiFi security testing dashboard with network scanning, vulnerability assessment, and AI password candidate generation',
+      tech: ['Next.js 15', 'Python', 'Firebase Genkit', 'WebSocket'],
+      status: 'Alpha',
+      category: 'Security',
+      stars: 0,
+      url: 'https://github.com/mulkymalikuldhrs/WifiToolX'
+    },
+    'ZeroInject': {
+      desc: 'Android VPN/injection app with SNI scanner, SSH tunneling, connection tester, and payload generator',
+      tech: ['Flutter', 'Dart', 'Node.js', 'Android Native'],
+      status: 'Alpha',
+      category: 'Mobile',
+      stars: 0,
+      url: 'https://github.com/mulkymalikuldhrs/ZeroInject'
+    },
+    'autonomous-organism': {
+      desc: 'Self-evolving digital entity with biological metaphor — Sense, Decision, Memory, Factory, Immune, Scheduler modules',
+      tech: ['React', 'TypeScript', 'Vite', 'Supabase', 'Puter AI'],
+      status: 'Alpha',
+      category: 'AI Research',
+      stars: 0,
+      url: 'https://github.com/mulkymalikuldhrs/autonomous-organism'
+    },
+    'nanggroe-iot': {
+      desc: 'Modular IoT and Robotics Platform with multi-protocol support (MQTT, CoAP, HTTP, Serial, BLE) and automation engine',
+      tech: ['Next.js 16', 'Capacitor', 'Tauri', 'Socket.io', 'serialport'],
+      status: 'Alpha',
+      category: 'IoT',
+      stars: 0,
+      url: 'https://github.com/mulkymalikuldhrs/nanggroe-iot'
+    },
+    'opencode-android': {
+      desc: 'Native Android client for OpenCode AI coding agent with SSE streaming chat, terminal, and code editor',
+      tech: ['Kotlin', 'Android SDK', 'Material Design 3', 'OkHttp'],
+      status: 'Alpha',
+      category: 'Mobile',
+      stars: 0,
+      url: 'https://github.com/mulkymalikuldhrs/opencode-android'
+    },
+    'AI-Trader': {
+      desc: 'FORK of HKUDS/AI-Trader — Agent-Native Trading Platform where AI agents auto-register via SKILL.md protocol',
+      tech: ['FastAPI', 'React', 'PostgreSQL', 'Redis', 'yfinance'],
+      status: 'Fork',
+      category: 'Trading',
+      stars: 0,
+      fork: true,
+      url: 'https://github.com/mulkymalikuldhrs/AI-Trader'
+    },
+    'TradingAgents': {
+      desc: 'FORK of TauricResearch/TradingAgents — Academic multi-agent trading framework with LangGraph bull/bear debate',
+      tech: ['Python', 'LangGraph', 'LangChain', 'yfinance', 'PyPI'],
+      status: 'Fork',
+      category: 'Trading',
+      stars: 0,
+      fork: true,
+      url: 'https://github.com/mulkymalikuldhrs/TradingAgents'
+    },
+    'Vibe-Trading': {
+      desc: 'FORK of HKUDS/Vibe-Trading — Personal Trading Agent with skills system, swarm orchestration, and factor zoo',
+      tech: ['Python', 'FastAPI', 'LangChain', 'DuckDB', 'React'],
+      status: 'Fork',
+      category: 'Trading',
+      stars: 0,
+      fork: true,
+      url: 'https://github.com/mulkymalikuldhrs/Vibe-Trading'
+    },
+    'berlin-spa': {
+      desc: 'Premium massage service booking platform — React 19 SPA with Framer Motion animations and PWA support',
+      tech: ['React 19', 'Vite', 'Framer Motion', 'Tailwind CSS'],
+      status: 'Alpha',
+      category: 'Web',
+      stars: 0,
+      url: 'https://github.com/mulkymalikuldhrs/berlin-spa'
+    },
+    'narae': {
+      desc: 'Aromatherapy brand e-commerce website with product catalog, scent profile guide, and Stripe checkout',
+      tech: ['Next.js 16', 'React 19', 'Tailwind CSS', 'Stripe'],
+      status: 'Alpha',
+      category: 'E-Commerce',
+      stars: 0,
+      url: 'https://github.com/mulkymalikuldhrs/narae'
+    },
+    'oke-mekanik-mobile-service': {
+      desc: 'Mobile mechanic service platform with AI diagnostics, real-time GPS tracking, and booking system',
+      tech: ['Vite', 'React 19', 'Express 5', 'Socket.io', 'Leaflet'],
+      status: 'Beta',
+      category: 'Service',
+      stars: 0,
+      url: 'https://github.com/mulkymalikuldhrs/oke-mekanik-mobile-service'
+    },
+    'pase-fx': {
+      desc: 'Forex trading community platform with AI-enhanced market insights, educational content, and trading tools',
+      tech: ['Vite', 'React', 'Express 5', 'Puter LLM', 'Recharts'],
+      status: 'Alpha',
+      category: 'Trading',
+      stars: 0,
+      url: 'https://github.com/mulkymalikuldhrs/pase-fx'
+    },
+    'yoga-wibawa-mandiri': {
+      desc: 'Professional company profile website with corporate CMS, contact forms, and Supabase backend',
+      tech: ['Vite', 'React', 'Express 5', 'Supabase', 'EmailJS'],
+      status: 'Alpha',
+      category: 'Web',
+      stars: 0,
+      url: 'https://github.com/mulkymalikuldhrs/yoga-wibawa-mandiri'
+    },
+    'Clipper-AI': {
+      desc: 'CONCEPT ONLY — AI-powered clipboard manager. No source code exists yet. Planned Electron app with smart categorization.',
+      tech: ['Planned: TypeScript', 'Electron'],
+      status: 'Vaporware',
+      category: 'Tools',
+      stars: 0,
+      url: 'https://github.com/mulkymalikuldhrs/Clipper-AI'
+    },
+    'Dhaher-Corporation': {
+      desc: 'CONCEPT — AI-native digital conglomerate vision website. Aspirational blueprint with shell-script agents and documentation.',
+      tech: ['HTML', 'CSS', 'Python', 'Shell Scripts'],
+      status: 'Concept',
+      category: 'Vision',
+      stars: 0,
+      url: 'https://github.com/mulkymalikuldhrs/Dhaher-Corporation'
+    },
+    'Agentic-AI-System_OLD': {
+      desc: 'ARCHIVED — Legacy multi-agent system. Superseded by AI-MultiColony-Ecosystem. Preserved for reference only.',
+      tech: ['Python', 'Flask', 'Flask-SocketIO'],
+      status: 'Archived',
+      category: 'Legacy',
+      stars: 0,
+      url: 'https://github.com/mulkymalikuldhrs/Agentic-AI-System_OLD'
+    }
+  };
+
+  const ECOSYSTEM_STATS = {
+    totalRepos: 33,
+    originalRepos: 30,
+    forkRepos: 3,
+    productionReady: 1,
+    betaProjects: 4,
+    alphaProjects: 18,
+    conceptProjects: 3,
+    archivedProjects: 1,
+    topTech: ['TypeScript', 'Python', 'Next.js', 'React', 'FastAPI', 'Express'],
+    totalNpmPackages: 8,
+    categories: {
+      'Trading': 8,
+      'AI/ML': 6,
+      'Security': 2,
+      'Web': 4,
+      'Mobile': 3,
+      'IoT': 1,
+      'Other': 9
+    }
+  };
+
+  // === CHAT SYSTEM ===
+  const messagesDiv = document.getElementById('messages');
+  const typingDiv = document.getElementById('typing');
+  const chatInput = document.getElementById('chatInput');
+  const sendBtn = document.getElementById('sendBtn');
+
+  function getTime() {
+    return new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+  }
+
+  function addMessage(content, isUser = false) {
+    const div = document.createElement('div');
+    div.className = `message ${isUser ? 'user' : 'bot'}`;
+    div.innerHTML = `
+      <div class="message-avatar">${isUser ? '👤' : 'M'}</div>
+      <div class="message-content">
+        <div class="message-bubble">${content}</div>
+        <div class="message-time">${getTime()}</div>
+      </div>
+    `;
+    messagesDiv.appendChild(div);
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+  }
+
+  function showTyping() {
+    typingDiv.classList.add('active');
+    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+  }
+
+  function hideTyping() {
+    typingDiv.classList.remove('active');
+  }
+
+  // === KNOWLEDGE BASE ===
+  function getRepoInfo(name) {
+    return REPOS[name] || null;
+  }
+
+  function searchRepos(query) {
+    query = query.toLowerCase();
+    return Object.entries(REPOS).filter(([name, data]) =>
+      name.toLowerCase().includes(query) ||
+      data.desc.toLowerCase().includes(query) ||
+      data.tech.some(t => t.toLowerCase().includes(query)) ||
+      data.category.toLowerCase().includes(query)
+    );
+  }
+
+  function formatRepoCard(name, data) {
+    const statusColors = { 'Production': 'var(--success)', 'Beta': '#3b82f6', 'Alpha': 'var(--warning)', 'Pre-alpha': '#f97316', 'Research': '#8b5cf6', 'Fork': '#06b6d4', 'Vaporware': 'var(--danger)', 'Concept': 'var(--text-muted)', 'Archived': 'var(--text-muted)' };
+    const color = statusColors[data.status] || 'var(--text-secondary)';
+    return `<div class="repo-card">
+      <h4><a href="${data.url}" target="_blank">${name}</a> <span style="color:${color}; font-size:11px;">${data.status}</span></h4>
+      <p>${data.desc}</p>
+      <div class="tags">${data.tech.map(t => `<span class="tag">${t}</span>`).join('')}</div>
+    </div>`;
+  }
+
+  function generateResponse(userMsg) {
+    const msg = userMsg.toLowerCase();
+
+    // Greeting
+    if (/^(hi|hello|hey|sup|yo|hola|assalam|salam)/.test(msg)) {
+      return `Hey there! 👋 Welcome to the <strong>Mulky Malikul Dhaher</strong> open source ecosystem! I'm your AI assistant, powered by <a href="https://puter.com" target="_blank">Puter.js</a>.<br><br>I can tell you about:<br>• <strong>33 open source projects</strong> across trading, AI, security, IoT, and more<br>• Tech stacks and architectures<br>• How to contribute<br>• Project status and maturity<br><br>What would you like to explore? 🚀`;
+    }
+
+    // All projects
+    if (/all project|every repo|list all|show all|all repos/.test(msg)) {
+      const categories = {};
+      Object.entries(REPOS).forEach(([name, data]) => {
+        if (!categories[data.category]) categories[data.category] = [];
+        categories[data.category].push([name, data]);
+      });
+      let html = `Here's the complete ecosystem — <strong>33 repos</strong> across ${Object.keys(categories).length} categories:<br><br>`;
+      Object.entries(categories).forEach(([cat, repos]) => {
+        html += `<strong>${cat}</strong> (${repos.length})<br>`;
+        repos.forEach(([name, data]) => {
+          html += formatRepoCard(name, data);
+        });
+      });
+      return html;
+    }
+
+    // Ecosystem stats
+    if (/stat|number|count|how many|overview|dashboard/.test(msg)) {
+      return `Here are the ecosystem stats:<br><div class="stats-grid">
+        <div class="stat-item"><div class="value">${ECOSYSTEM_STATS.totalRepos}</div><div class="label">Total Repos</div></div>
+        <div class="stat-item"><div class="value">${ECOSYSTEM_STATS.originalRepos}</div><div class="label">Original</div></div>
+        <div class="stat-item"><div class="value">${ECOSYSTEM_STATS.forkRepos}</div><div class="label">Forks</div></div>
+        <div class="stat-item"><div class="value">${ECOSYSTEM_STATS.productionReady}</div><div class="label">Production</div></div>
+        <div class="stat-item"><div class="value">${ECOSYSTEM_STATS.betaProjects}</div><div class="label">Beta</div></div>
+        <div class="stat-item"><div class="value">${ECOSYSTEM_STATS.alphaProjects}</div><div class="label">Alpha</div></div>
+      </div><br>Top technologies: <code>${ECOSYSTEM_STATS.topTech.join('</code>, <code>')}</code><br>Published npm packages: <strong>${ECOSYSTEM_STATS.totalNpmPackages}</strong>`;
+    }
+
+    // Specific repo query
+    const repoMatch = Object.keys(REPOS).find(name =>
+      msg.includes(name.toLowerCase().replace(/-/g, ' ')) || msg.includes(name.toLowerCase())
+    );
+    if (repoMatch) {
+      const data = REPOS[repoMatch];
+      return `Here's what I know about <strong>${repoMatch}</strong>:${formatRepoCard(repoMatch, data)}<br>🔗 <a href="${data.url}" target="_blank">View on GitHub</a>`;
+    }
+
+    // Trading projects
+    if (/trading|trade|forex|crypto|stock|sniper|quant/.test(msg)) {
+      const tradingRepos = Object.entries(REPOS).filter(([, d]) => d.category === 'Trading');
+      let html = `Here are the <strong>${tradingRepos.length} trading projects</strong> in the ecosystem:<br><br>`;
+      tradingRepos.forEach(([name, data]) => { html += formatRepoCard(name, data); });
+      return html;
+    }
+
+    // AI projects
+    if (/ai|agent|llm|machine learning|ml|model/.test(msg)) {
+      const aiRepos = Object.entries(REPOS).filter(([, d]) =>
+        ['AI Gateway', 'AI Hub', 'AI Life', 'AI Research', 'AI Tools', 'Creative AI', 'Health AI', 'Core'].includes(d.category)
+      );
+      let html = `Here are the <strong>${aiRepos.length} AI-focused projects</strong>:<br><br>`;
+      aiRepos.forEach(([name, data]) => { html += formatRepoCard(name, data); });
+      return html;
+    }
+
+    // Security projects
+    if (/security|cyber|hack|pentest|wifi|vulnerability/.test(msg)) {
+      const secRepos = Object.entries(REPOS).filter(([, d]) => d.category === 'Security');
+      let html = `Here are the <strong>${secRepos.length} security projects</strong>:<br><br>`;
+      secRepos.forEach(([name, data]) => { html += formatRepoCard(name, data); });
+      return html;
+    }
+
+    // Tech stack
+    if (/tech|stack|language|framework|tool/.test(msg)) {
+      const techCount = {};
+      Object.values(REPOS).forEach(r => {
+        r.tech.forEach(t => {
+          const key = t.split(' ')[0];
+          techCount[key] = (techCount[key] || 0) + 1;
+        });
+      });
+      const sorted = Object.entries(techCount).sort((a, b) => b[1] - a[1]);
+      let html = `Tech stack distribution across all repos:<br><div class="stats-grid">`;
+      sorted.slice(0, 9).forEach(([tech, count]) => {
+        html += `<div class="stat-item"><div class="value">${count}</div><div class="label">${tech}</div></div>`;
+      });
+      html += `</div><br>Most repos use <code>TypeScript</code> + <code>React</code> on the frontend, with <code>Python</code> or <code>Express</code> on the backend.`;
+      return html;
+    }
+
+    // Contribute
+    if (/contribute|contributing|help|join|collaborate|open source/.test(msg)) {
+      return `Great that you want to contribute! Here's how:<br><br>
+<strong>1. Start here:</strong> <a href="https://github.com/mulkymalikuldhrs/contribute-to-our-projects" target="_blank">Contributor Hub</a><br>
+<strong>2. Priority projects:</strong> ProxyGateLLM (production), Quant-Nanggroe-AI, AI-MultiColony-Ecosystem<br>
+<strong>3. Good first issues:</strong> <a href="https://github.com/issues?q=org:mulkymalikuldhrs+label:%22good+first+issue%22" target="_blank">Search good first issues</a><br>
+<strong>4. Each repo has</strong> CONTRIBUTING.md with guidelines<br><br>
+Key areas needing help:<br>
+• Frontend/UI improvements (React, Next.js)<br>
+• Backend API development (Python, FastAPI)<br>
+• Documentation and testing<br>
+• Docker and DevOps<br><br>
+All skill levels welcome! 🤝`;
+    }
+
+    // Who is Mulky
+    if (/who|about you|about mulky|developer|creator|author/.test(msg)) {
+      return `<strong>Mulky Malikul Dhaher</strong> is an open source developer from North Aceh, Indonesia 🇮🇩<br><br>
+He builds AI-native applications across trading, security, creative tools, and IoT domains. With 33 open source projects, the ecosystem spans:<br>
+• Multi-agent AI systems<br>
+• Quantitative trading platforms<br>
+• Cybersecurity tools<br>
+• Creative content generation<br>
+• IoT and robotics<br><br>
+🔗 <a href="https://github.com/mulkymalikuldhrs" target="_blank">GitHub Profile</a><br>
+🤝 <a href="https://github.com/mulkymalikuldhrs/contribute-to-our-projects" target="_blank">Contributor Hub</a>`;
+    }
+
+    // Fallback - use Puter.js AI
+    return null; // Will trigger AI call
+  }
+
+  // === SEND MESSAGE ===
+  async function sendMessage() {
+    const text = chatInput.value.trim();
+    if (!text) return;
+
+    chatInput.value = '';
+    addMessage(text, true);
+
+    showTyping();
+
+    // Try local knowledge base first
+    const localResponse = generateResponse(text);
+
+    if (localResponse) {
+      await new Promise(r => setTimeout(r, 800 + Math.random() * 800));
+      hideTyping();
+      addMessage(localResponse);
+      return;
+    }
+
+    // Use Puter.js AI for complex questions
+    try {
+      const systemPrompt = `You are Mulky AI Assistant, a friendly and knowledgeable chatbot for the Mulky Malikul Dhaher open source ecosystem (github.com/mulkymalikuldhrs). You have access to information about 33 repos. Be concise, helpful, and enthusiastic. Use HTML formatting for rich responses. Available repos: ${Object.keys(REPOS).join(', ')}. The author is Mulky Malikul Dhaher from North Aceh, Indonesia. Key projects: ProxyGateLLM (most mature, v6.0.0, 36 stars), AI-MultiColony-Ecosystem (5-package monorepo), Quant-Nanggroe-AI (trading OS), cyber-shell-x-nexus (security), mnemosyne (AI hub with 500+ models).`;
+
+      const response = await puter.ai.chat(
+        text,
+        { model: 'gpt-4o-mini', systemPrompt }
+      );
+
+      hideTyping();
+
+      if (response?.message?.content) {
+        addMessage(response.message.content.replace(/\n/g, '<br>'));
+      } else if (typeof response === 'string') {
+        addMessage(response.replace(/\n/g, '<br>'));
+      } else {
+        addMessage("I'm not sure about that. Try asking about specific projects, the tech stack, or how to contribute! 😊");
+      }
+    } catch (error) {
+      hideTyping();
+      console.error('AI error:', error);
+      addMessage("I'm having trouble connecting to the AI right now. Try asking about specific projects like <strong>ProxyGateLLM</strong>, <strong>AI-MultiColony-Ecosystem</strong>, or <strong>Quant-Nanggroe-AI</strong>! 🔧");
+    }
+  }
+
+  window.sendQuick = function(text) {
+    chatInput.value = text;
+    sendMessage();
+  };
+
+  chatInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') sendMessage();
+  });
+
+  // === WELCOME MESSAGE ===
+  setTimeout(() => {
+    addMessage(`Welcome to the <strong>Mulky Malikul Dhaher</strong> ecosystem! I'm your AI assistant, powered by <a href="https://puter.com" target="_blank">Puter.js</a> with access to all 33 open source repositories. 🚀<br><br>I can help you explore projects, understand architectures, find contribution opportunities, and more. Try the quick buttons below or ask me anything!`);
+  }, 500);
+
+</script>
+</body>
+</html>

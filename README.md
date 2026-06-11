@@ -1,6 +1,10 @@
+<img src="docs/banner.png" width="100%">
 
 [![Contributor Hub](https://img.shields.io/badge/🤝_CONTRIBUTOR_HUB-Visit_Now-7c3aed?style=for-the-badge&logo=github&logoColor=white)](https://mulkymalikuldhrs.github.io/contribute-to-our-projects/)
 
+<p align="center">
+<a href="https://mulkymalikuldhrs.github.io/mulkymalikuldhrs/chatbot/"><img src="https://img.shields.io/badge/🤖_CHAT_WITH_AI-Ask_Me_Anything-06b6d4?style=for-the-badge&logo=robot&logoColor=white&labelColor=7c3aed"/></a>
+</p>
 
 <p align="center">
 <picture>
@@ -420,7 +424,7 @@ graph TB
             CR4["Issue templates for easy onboarding"]
         end
 
-        subGRAPH STACK["💻 Tech Breadth"]
+        subgraph STACK["💻 Tech Breadth"]
             ST1["TypeScript — 59% of repos"]
             ST2["Python — 14% of repos"]
             ST3["Dart/JS/Kotlin — 27%"]
@@ -531,7 +535,7 @@ graph TD
 
 ## 🤝 Contribute to Our Projects
 
-We're actively looking for contributors across all 28 open source projects! Whether you're a beginner or experienced developer, there's a place for you.
+We're actively looking for contributors across all 33 open source projects! Whether you're a beginner or experienced developer, there's a place for you.
 
 ### 🚀 [Visit Our Contributor Hub](https://mulkymalikuldhrs.github.io/contribute-to-our-projects/)
 
@@ -552,3 +556,38 @@ We're actively looking for contributors across all 28 open source projects! Whet
 4. 🎉 Celebrate your first contribution!
 
 Every project has `good first issue` labels, CONTRIBUTING.md guides, issue templates, and a welcoming community. No contribution is too small!
+
+---
+
+## 🤖 AI Ecosystem Assistant
+
+> Chat with an AI that knows all 33 repos! Powered by Puter.js — free, no API key needed.
+
+<p align="center">
+<a href="https://mulkymalikuldhrs.github.io/mulkymalikuldhrs/chatbot/">
+<img src="https://img.shields.io/badge/💬_OPEN_CHATBOT-Live_Now-7c3aed?style=for-the-badge&logo=rocket&logoColor=white&labelColor=0F172A"/>
+</a>
+</p>
+
+```mermaid
+graph LR
+    subgraph CHATBOT["🤖 AI Ecosystem Assistant"]
+        VISITOR["👤 Visitor"] -->|"Ask about projects"| AI["🧠 Mulky AI<br/>Puter.js Powered"]
+        AI -->|"Local knowledge"| KB["📚 Repo Database<br/>33 Projects"]
+        AI -->|"Complex questions"| LLM["🔮 Free LLM<br/>via Puter.js"]
+        KB -->|"Repo cards, stats,<br/>tech stacks, status"| VISITOR
+        LLM -->|"Rich answers"| VISITOR
+    end
+
+    style AI fill:#7c3aed,color:#fff
+    style KB fill:#06b6d4,color:#fff
+    style LLM fill:#8b5cf6,color:#fff
+```
+
+**Features:**
+- 🗂️ Browse all 33 repos by category (Trading, AI, Security, IoT, Web, Mobile)
+- 📊 Ecosystem stats, tech stack distribution, project maturity
+- 🔍 Search repos by name, tech, or category
+- 🤝 Contribution guidance and priority project recommendations
+- 💬 Free AI chat via Puter.js — no API key needed
+- 🎨 Beautiful animated dark-theme chat interface
