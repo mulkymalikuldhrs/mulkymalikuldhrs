@@ -269,11 +269,12 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',system-ui,s
       <input type="text" class="fld" id="inRepo" placeholder="owner/repo" value="mulkymalikuldhrs/mulkymalikuldhrs" style="text-align:left">
     </div>
 
+    <input type="text" class="fld" id="inCID" placeholder="OAuth Client ID (Ov23li...) — optional" style="text-align:left;font-size:10px">
     <button class="btn gh" style="width:100%;justify-content:center;padding:10px;font-size:12px;margin-bottom:8px" onclick="Auth.deviceFlow()">
       <i class="fab fa-github"></i> Sign in with GitHub Account
     </button>
 
-    <div class="mdiv">OR USE TOKEN</div>
+    <div class="mdiv">OR USE PERSONAL ACCESS TOKEN</div>
 
     <input type="password" class="fld" id="inPAT" placeholder="ghp_xxxx or github_pat_xxxx" style="text-align:left">
     <button class="btn pri" style="width:100%;justify-content:center;margin-top:4px" onclick="Auth.patLogin()"><i class="fas fa-key"></i> Connect with PAT</button>
@@ -329,9 +330,22 @@ function hideTyping(){if(typingEl){typingEl.remove();typingEl=null}}
 
 // ── AUTH ──
 const Auth={
-  CLIENT_ID:'Ov23li4jX7m3k0VhGhYd', // Mulky AI OAuth App — safe to expose (no secret needed for device flow)
+  // OAuth App Client ID — safe to expose (no secret needed for device flow)
+  // Create yours at: https://github.com/settings/applications/new
+  // Then enable "Device Flow" in the app settings
+  CLIENT_ID:'', // Will be set from localStorage or setup
 
   async deviceFlow(){
+    // Check if client_id is configured
+    const cid=$('inCID')?.value?.trim()||localStorage.getItem('mk9_cid')||this.CLIENT_ID;
+    if(!cid){
+      $('dfArea').style.display='block';
+      $('dfStat').innerHTML='<span style="color:var(--orange)">OAuth App not configured yet.</span>';
+      addMsg('s','**Setup GitHub OAuth App for one-click login:**\n\n1. Open https://github.com/settings/applications/new\n2. Application name: `Mulky AI Agent`\n3. Homepage URL: `https://mulkymalikuldhrs.github.io/mulkymalikuldhrs/`\n4. Callback URL: `https://mulkymalikuldhrs.github.io/mulkymalikuldhrs/`\n5. Click **Register application**\n6. Copy the **Client ID** (starts with `Ov23li...`)\n7. In the app settings, check **Enable Device Flow**\n8. Paste the Client ID in the field below\n\nOr use **PAT login** for now — it works immediately.');
+      return;
+    }
+
+    localStorage.setItem('mk9_cid',cid);this.CLIENT_ID=cid;
     $('dfArea').style.display='block';
     $('dfStat').textContent='Requesting device code...';
 
@@ -341,7 +355,7 @@ const Auth={
         headers:{'Accept':'application/json'},
         body:new URLSearchParams({client_id:this.CLIENT_ID,scope:'repo read:org user gist'})
       });
-      if(!res.ok){const e=await res.json();throw new Error(e.error_description||e.message||'Device flow failed')}
+      if(!res.ok){const e=await res.json().catch(()=>({}));throw new Error(e.error_description||e.message||'Device flow request failed. Is the Client ID correct and Device Flow enabled?')}
       const data=await res.json();
       $('dfCode').textContent=data.user_code;
       $('dfStat').textContent=`Enter code at github.com/login/device (expires in ${Math.round(data.expires_in/60)} min)`;
@@ -353,7 +367,7 @@ const Auth={
       this._poll(data.device_code,data.interval||5);
     }catch(e){
       $('dfStat').textContent='Error: '+e.message;
-      addMsg('e','Device flow failed: '+e.message+'. Try PAT login instead.');
+      addMsg('e','Device flow error: '+e.message+'\n\nUse **PAT login** instead, or check your OAuth App setup.');
     }
   },
 
@@ -616,6 +630,8 @@ document.addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey){if(e.key==='s')
 
 // ── INIT ──
 setOrb('off');
+// Load saved OAuth Client ID
+const savedCID=localStorage.getItem('mk9_cid');if(savedCID){Auth.CLIENT_ID=savedCID;if($('inCID'))$('inCID').value=savedCID;}
 </script>
 </body>
 </html>
