@@ -1,9 +1,11 @@
-<img src="docs/banner.png" width="100%">
 
 [![Contributor Hub](https://img.shields.io/badge/🤝_CONTRIBUTOR_HUB-Visit_Now-7c3aed?style=for-the-badge&logo=github&logoColor=white)](https://mulkymalikuldhrs.github.io/contribute-to-our-projects/)
 
+<!-- 🤖 FLOATING AI CHATBOT — Click to chat! -->
 <p align="center">
-<a href="https://mulkymalikuldhrs.github.io/mulkymalikuldhrs/chatbot/"><img src="https://img.shields.io/badge/🤖_CHAT_WITH_AI-Ask_Me_Anything-06b6d4?style=for-the-badge&logo=robot&logoColor=white&labelColor=7c3aed"/></a>
+<a href="https://mulkymalikuldhrs.github.io/mulkymalikuldhrs/chatbot/" target="_blank">
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:7c3aed,100:6d28d9&height=44&text=🤖%20Chat%20with%20Mulky%20AI%20—%20Ask%20Anything%20about%2033%20Repos&fontColor=ffffff&fontSize=15&fontAlign=50&animation=blinking&descAlign=50&descSize=0" width="100%"/>
+</a>
 </p>
 
 <p align="center">
@@ -77,8 +79,6 @@ class Mulky:
 > Halo, saya **Mulky** dari Indonesia. Saya belajar dan membangun proyek open source — fokus di web systems, AI agents, dan quantitative decision intelligence.
 >
 > Hi, I'm **Mulky** from Indonesia. I learn and build open source projects — focused on web systems, AI agents, and quantitative decision intelligence. Repeatable systems over hype.
->
-> 你好，我是来自印度尼西亚的 **Mulky**。我学习和构建开源项目——专注于Web系统、AI代理和量化决策智能。
 
 </td>
 </tr></table>
@@ -527,8 +527,6 @@ graph TD
 > **For Education Purpose Only.** All content is for educational and research purposes.
 >
 > **Hanya untuk Tujuan Pendidikan.** Risiko apapun tidak kita tanggung.
->
-> **仅用于教育目的。** 作者对任何损失不承担责任。
 
 <p align="center"><strong>Mulky Malikul Dhaher</strong> &mdash; <a href="mailto:mulkymalikudhr@mail.com">mulkymalikudhr@mail.com</a></p>
 
@@ -561,20 +559,20 @@ Every project has `good first issue` labels, CONTRIBUTING.md guides, issue templ
 
 ## 🤖 AI Ecosystem Assistant
 
-> Chat with an AI that knows all 33 repos! Powered by Puter.js — free, no API key needed.
+> Chat with an AI that knows all 33 repos! Powered by [Puter.js](https://puter.com) — free, no API key needed.
 
 <p align="center">
-<a href="https://mulkymalikuldhrs.github.io/mulkymalikuldhrs/chatbot/">
-<img src="https://img.shields.io/badge/💬_OPEN_CHATBOT-Live_Now-7c3aed?style=for-the-badge&logo=rocket&logoColor=white&labelColor=0F172A"/>
+<a href="https://mulkymalikuldhrs.github.io/mulkymalikuldhrs/chatbot/" target="_blank">
+  <img src="https://capsule-render.vercel.app/api?type=rect&color=0:7c3aed,100:06b6d4&height=50&text=💬%20Open%20Chatbot%20—%20Live%20AI%20Assistant&fontColor=ffffff&fontSize=16&fontAlign=50&animation=blinking" width="80%"/>
 </a>
 </p>
 
 ```mermaid
 graph LR
-    subgraph CHATBOT["🤖 AI Ecosystem Assistant"]
-        VISITOR["👤 Visitor"] -->|"Ask about projects"| AI["🧠 Mulky AI<br/>Puter.js Powered"]
-        AI -->|"Local knowledge"| KB["📚 Repo Database<br/>33 Projects"]
-        AI -->|"Complex questions"| LLM["🔮 Free LLM<br/>via Puter.js"]
+    subgraph CHATBOT["AI Ecosystem Assistant"]
+        VISITOR["Visitor"] -->|"Ask about projects"| AI["Mulky AI<br/>Puter.js Powered"]
+        AI -->|"Local knowledge"| KB["Repo Database<br/>33 Projects"]
+        AI -->|"Complex questions"| LLM["Free LLM<br/>via Puter.js"]
         KB -->|"Repo cards, stats,<br/>tech stacks, status"| VISITOR
         LLM -->|"Rich answers"| VISITOR
     end
@@ -585,9 +583,9 @@ graph LR
 ```
 
 **Features:**
-- 🗂️ Browse all 33 repos by category (Trading, AI, Security, IoT, Web, Mobile)
-- 📊 Ecosystem stats, tech stack distribution, project maturity
-- 🔍 Search repos by name, tech, or category
-- 🤝 Contribution guidance and priority project recommendations
-- 💬 Free AI chat via Puter.js — no API key needed
-- 🎨 Beautiful animated dark-theme chat interface
+- Browse all 33 repos by category (Trading, AI, Security, IoT, Web, Mobile)
+- Ecosystem stats, tech stack distribution, project maturity
+- Search repos by name, tech, or category
+- Contribution guidance and priority project recommendations
+- Free AI chat via Puter.js — no API key needed
+- Beautiful animated dark-theme chat interface

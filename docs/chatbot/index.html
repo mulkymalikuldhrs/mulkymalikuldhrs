@@ -60,7 +60,7 @@
   .bg-animation .orb:nth-child(2) {
     width: 300px; height: 300px;
     background: #06b6d4;
-    bottom: -80px; right: -80px;
+    bottom: -50px; right: -50px;
     animation-delay: -7s;
   }
 
@@ -68,73 +68,74 @@
     width: 250px; height: 250px;
     background: #8b5cf6;
     top: 50%; left: 50%;
-    transform: translate(-50%, -50%);
     animation-delay: -14s;
   }
 
   @keyframes float {
     0%, 100% { transform: translate(0, 0) scale(1); }
-    25% { transform: translate(30px, -30px) scale(1.1); }
-    50% { transform: translate(-20px, 20px) scale(0.95); }
-    75% { transform: translate(20px, 10px) scale(1.05); }
+    25% { transform: translate(50px, -30px) scale(1.1); }
+    50% { transform: translate(-20px, 50px) scale(0.95); }
+    75% { transform: translate(-40px, -20px) scale(1.05); }
   }
 
-  /* Main Chat Container */
+  /* Chat Container */
   .chat-container {
     position: relative;
     z-index: 1;
+    max-width: 800px;
+    margin: 0 auto;
+    height: 100vh;
     display: flex;
     flex-direction: column;
-    height: 100vh;
-    max-width: 900px;
-    margin: 0 auto;
+    background: rgba(10, 10, 15, 0.6);
+    backdrop-filter: blur(10px);
   }
 
   /* Header */
   .chat-header {
     padding: 16px 24px;
-    background: rgba(18, 18, 26, 0.8);
-    backdrop-filter: blur(20px);
-    border-bottom: 1px solid var(--border-color);
     display: flex;
     align-items: center;
-    gap: 16px;
+    gap: 12px;
+    border-bottom: 1px solid var(--border-color);
+    background: rgba(18, 18, 26, 0.8);
+    backdrop-filter: blur(20px);
   }
 
   .avatar-container {
     position: relative;
-    width: 48px; height: 48px;
   }
 
   .avatar {
-    width: 48px; height: 48px;
+    width: 42px; height: 42px;
     border-radius: 50%;
     background: linear-gradient(135deg, var(--accent-primary), #06b6d4);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 20px;
     font-weight: 700;
+    font-size: 16px;
     color: white;
   }
 
   .avatar-pulse {
     position: absolute;
-    inset: -3px;
+    top: -2px; left: -2px;
+    width: 46px; height: 46px;
     border-radius: 50%;
     border: 2px solid var(--accent-primary);
     animation: pulse 2s ease-in-out infinite;
   }
 
   @keyframes pulse {
-    0%, 100% { opacity: 0.5; transform: scale(1); }
-    50% { opacity: 0; transform: scale(1.3); }
+    0%, 100% { transform: scale(1); opacity: 0.5; }
+    50% { transform: scale(1.15); opacity: 0; }
   }
 
   .header-info h1 {
     font-size: 16px;
     font-weight: 600;
-    background: linear-gradient(135deg, var(--accent-secondary), #06b6d4);
+    background: linear-gradient(135deg, var(--text-primary), var(--accent-secondary));
     -webkit-background-clip: text;
     -webkit-text-fill-color: transparent;
   }
@@ -144,15 +145,16 @@
     color: var(--success);
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 4px;
   }
 
   .header-info .status::before {
     content: '';
     width: 6px; height: 6px;
-    background: var(--success);
     border-radius: 50%;
-    animation: blink 2s ease-in-out infinite;
+    background: var(--success);
+    display: inline-block;
+    animation: blink 2s infinite;
   }
 
   @keyframes blink {
@@ -164,38 +166,39 @@
     margin-left: auto;
     background: var(--bg-tertiary);
     border: 1px solid var(--border-color);
+    padding: 4px 12px;
     border-radius: 20px;
-    padding: 6px 14px;
     font-size: 12px;
-    color: var(--accent-secondary);
     font-weight: 500;
+    color: var(--accent-secondary);
   }
 
-  /* Messages Area */
+  /* Messages */
   .messages {
     flex: 1;
     overflow-y: auto;
-    padding: 24px;
-    scroll-behavior: smooth;
+    padding: 20px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent-primary) transparent;
   }
 
   .messages::-webkit-scrollbar { width: 4px; }
   .messages::-webkit-scrollbar-track { background: transparent; }
-  .messages::-webkit-scrollbar-thumb { background: var(--accent-primary); border-radius: 2px; }
+  .messages::-webkit-scrollbar-thumb { background: var(--accent-primary); border-radius: 4px; }
 
   .message {
     display: flex;
     gap: 12px;
-    margin-bottom: 20px;
-    animation: slideIn 0.4s ease-out;
+    animation: slideIn 0.3s ease;
   }
 
   @keyframes slideIn {
     from { opacity: 0; transform: translateY(10px); }
     to { opacity: 1; transform: translateY(0); }
   }
-
-  .message.user { flex-direction: row-reverse; }
 
   .message-avatar {
     width: 32px; height: 32px;
@@ -216,9 +219,7 @@
     border: 1px solid var(--border-color);
   }
 
-  .message-content {
-    max-width: 75%;
-  }
+  .message-content { max-width: 75%; }
 
   .message-bubble {
     padding: 12px 16px;
@@ -407,59 +408,20 @@
     box-shadow: 0 2px 8px var(--accent-glow);
   }
 
-  .repo-card h4 {
-    font-size: 13px;
-    color: var(--accent-secondary);
-    margin-bottom: 4px;
-  }
-
-  .repo-card p {
-    font-size: 12px;
-    color: var(--text-secondary);
-    line-height: 1.4;
-  }
-
-  .repo-card .tags {
-    display: flex;
-    gap: 4px;
-    margin-top: 6px;
-    flex-wrap: wrap;
-  }
-
-  .repo-card .tag {
-    font-size: 10px;
-    padding: 2px 8px;
-    border-radius: 10px;
-    background: rgba(124, 58, 237, 0.15);
-    color: var(--accent-secondary);
-  }
+  .repo-card h4 { font-size: 13px; color: var(--accent-secondary); margin-bottom: 4px; }
+  .repo-card p { font-size: 12px; color: var(--text-secondary); line-height: 1.4; }
+  .repo-card .tags { display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
+  .repo-card .tag { font-size: 10px; padding: 2px 8px; border-radius: 10px; background: rgba(124, 58, 237, 0.15); color: var(--accent-secondary); }
 
   /* Stats Grid */
-  .stats-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 8px;
-    margin-top: 8px;
-  }
+  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+  .stat-item { background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 8px; padding: 8px; text-align: center; }
+  .stat-item .value { font-size: 18px; font-weight: 700; color: var(--accent-secondary); }
+  .stat-item .label { font-size: 10px; color: var(--text-muted); }
 
-  .stat-item {
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border-color);
-    border-radius: 8px;
-    padding: 8px;
-    text-align: center;
-  }
-
-  .stat-item .value {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--accent-secondary);
-  }
-
-  .stat-item .label {
-    font-size: 10px;
-    color: var(--text-muted);
-  }
+  /* Error/Loading states */
+  .error-msg { color: var(--danger); font-style: italic; }
+  .loading-msg { color: var(--text-muted); font-style: italic; }
 
   /* Mobile */
   @media (max-width: 640px) {
@@ -485,7 +447,7 @@
     </div>
     <div class="header-info">
       <h1>Mulky AI Assistant</h1>
-      <div class="status">Online - Ecosystem Explorer</div>
+      <div class="status" id="statusIndicator">Connecting...</div>
     </div>
     <div class="repo-count">33 Repos</div>
   </div>
@@ -522,10 +484,10 @@
   </div>
 </div>
 
-<script type="module">
-  // Puter.js integration
-  import 'https://js.puter.com/v2/';
+<!-- Load Puter.js as a regular script (NOT module) -->
+<script src="https://js.puter.com/v2/"></script>
 
+<script>
   // === REPO DATABASE ===
   const REPOS = {
     'AI-MultiColony-Ecosystem': {
@@ -533,7 +495,6 @@
       tech: ['Python', 'FastAPI', 'Next.js 16', 'TypeScript', 'Docker', 'PostgreSQL', 'Redis'],
       status: 'Alpha',
       category: 'Core',
-      stars: 0,
       url: 'https://github.com/mulkymalikuldhrs/AI-MultiColony-Ecosystem'
     },
     'Quant-Nanggroe-AI': {
@@ -541,7 +502,6 @@
       tech: ['Python', 'Flask', 'Next.js', 'React 19', 'OpenAI', 'Anthropic', 'Binance API'],
       status: 'Alpha',
       category: 'Trading',
-      stars: 0,
       url: 'https://github.com/mulkymalikuldhrs/Quant-Nanggroe-AI'
     },
     'ProxyGateLLM': {
@@ -549,7 +509,6 @@
       tech: ['Node.js', 'Express 5', 'Puter.js', 'Docker'],
       status: 'Production',
       category: 'AI Gateway',
-      stars: 36,
       url: 'https://github.com/mulkymalikuldhrs/ProxyGateLLM'
     },
     'cyber-shell-x-nexus': {
@@ -557,7 +516,6 @@
       tech: ['TypeScript', 'Express', 'React', 'Gemini AI', 'Supabase', 'Android/Kotlin'],
       status: 'Beta',
       category: 'Security',
-      stars: 0,
       url: 'https://github.com/mulkymalikuldhrs/cyber-shell-x-nexus'
     },
     'mnemosyne': {
@@ -565,7 +523,6 @@
       tech: ['Next.js 16', 'React 19', 'Puter.js', 'Prisma', 'D3.js', 'Tiptap'],
       status: 'Beta',
       category: 'AI Hub',
-      stars: 0,
       url: 'https://github.com/mulkymalikuldhrs/mnemosyne'
     },
     'ghoststudio-ai': {
@@ -573,7 +530,6 @@
       tech: ['Next.js 16', 'Python Engine', 'Puppeteer', 'Docker', 'Stripe'],
       status: 'Beta',
       category: 'Creative AI',
-      stars: 0,
       url: 'https://github.com/mulkymalikuldhrs/ghoststudio-ai'
     },
     'kalen': {
@@ -581,7 +537,6 @@
       tech: ['TypeScript', 'Turborepo', 'pnpm', 'Jest', 'WebAuthn', 'NestJS'],
       status: 'Pre-alpha',
       category: 'Communication',
-      stars: 0,
       url: 'https://github.com/mulkymalikuldhrs/kalen'
     },
     'famlyzer-ai': {
@@ -589,7 +544,6 @@
       tech: ['Next.js 16', 'TypeScript', 'Prisma', 'Stripe', 'next-auth'],
       status: 'Alpha',
       category: 'AI Life',
-      stars: 0,
       url: 'https://github.com/mulkymalikuldhrs/famlyzer-ai'
     },
     'HermesQuantOS': {
@@ -597,7 +551,6 @@
       tech: ['Python', 'Flask', 'aiohttp', 'yfinance', 'pandas'],
       status: 'Alpha',
       category: 'Trading',
-      stars: 0,
       url: 'https://github.com/mulkymalikuldhrs/HermesQuantOS'
     },
     'Misi-Screener': {
@@ -605,7 +558,6 @@
       tech: ['FastAPI', 'Python', 'pandas', 'Alpaca API', 'React'],
       status: 'Beta',
       category: 'Trading',
-      stars: 0,
       url: 'https://github.com/mulkymalikuldhrs/Misi-Screener'
     },
     'SolSniperX': {
@@ -613,7 +565,6 @@
       tech: ['Python', 'Flask', 'Solana Web3', 'React', 'Vite'],
       status: 'Alpha',
       category: 'Trading',
-      stars: 0,
       url: 'https://github.com/mulkymalikuldhrs/SolSniperX'
     },
     'Trading-Plan-AI-Interactive': {
@@ -621,7 +572,6 @@
       tech: ['Flutter', 'Dart', 'Python', 'Node.js', 'WhatsApp API'],
       status: 'Alpha',
       category: 'Trading',
-      stars: 0,
       url: 'https://github.com/mulkymalikuldhrs/Trading-Plan-AI-Interactive'
     },
     'BioWallet': {
@@ -629,7 +579,6 @@
       tech: ['TypeScript', 'Turborepo', 'Next.js', 'React Native', 'Prisma'],
       status: 'Research',
       category: 'Crypto',
-      stars: 0,
       url: 'https://github.com/mulkymalikuldhrs/BioWallet'
     },
     'GlowPilot': {
@@ -637,7 +586,6 @@
       tech: ['Next.js 15', 'Genkit', 'Firebase', 'React 19'],
       status: 'Beta',
       category: 'Health AI',
-      stars: 0,
       url: 'https://github.com/mulkymalikuldhrs/GlowPilot'
     },
     'PromptForgeAI': {
@@ -645,7 +593,6 @@
       tech: ['Next.js 14', 'Supabase', 'Stripe', 'Ethers.js'],
       status: 'Alpha',
       category: 'AI Tools',
-      stars: 0,
       url: 'https://github.com/mulkymalikuldhrs/PromptForgeAI'
     },
     'WifiToolX': {
@@ -653,7 +600,6 @@
       tech: ['Next.js 15', 'Python', 'Firebase Genkit', 'WebSocket'],
       status: 'Alpha',
       category: 'Security',
-      stars: 0,
       url: 'https://github.com/mulkymalikuldhrs/WifiToolX'
     },
     'ZeroInject': {
@@ -661,7 +607,6 @@
       tech: ['Flutter', 'Dart', 'Node.js', 'Android Native'],
       status: 'Alpha',
       category: 'Mobile',
-      stars: 0,
       url: 'https://github.com/mulkymalikuldhrs/ZeroInject'
     },
     'autonomous-organism': {
@@ -669,7 +614,6 @@
       tech: ['React', 'TypeScript', 'Vite', 'Supabase', 'Puter AI'],
       status: 'Alpha',
       category: 'AI Research',
-      stars: 0,
       url: 'https://github.com/mulkymalikuldhrs/autonomous-organism'
     },
     'nanggroe-iot': {
@@ -677,7 +621,6 @@
       tech: ['Next.js 16', 'Capacitor', 'Tauri', 'Socket.io', 'serialport'],
       status: 'Alpha',
       category: 'IoT',
-      stars: 0,
       url: 'https://github.com/mulkymalikuldhrs/nanggroe-iot'
     },
     'opencode-android': {
@@ -685,7 +628,6 @@
       tech: ['Kotlin', 'Android SDK', 'Material Design 3', 'OkHttp'],
       status: 'Alpha',
       category: 'Mobile',
-      stars: 0,
       url: 'https://github.com/mulkymalikuldhrs/opencode-android'
     },
     'AI-Trader': {
@@ -693,7 +635,6 @@
       tech: ['FastAPI', 'React', 'PostgreSQL', 'Redis', 'yfinance'],
       status: 'Fork',
       category: 'Trading',
-      stars: 0,
       fork: true,
       url: 'https://github.com/mulkymalikuldhrs/AI-Trader'
     },
@@ -702,7 +643,6 @@
       tech: ['Python', 'LangGraph', 'LangChain', 'yfinance', 'PyPI'],
       status: 'Fork',
       category: 'Trading',
-      stars: 0,
       fork: true,
       url: 'https://github.com/mulkymalikuldhrs/TradingAgents'
     },
@@ -711,7 +651,6 @@
       tech: ['Python', 'FastAPI', 'LangChain', 'DuckDB', 'React'],
       status: 'Fork',
       category: 'Trading',
-      stars: 0,
       fork: true,
       url: 'https://github.com/mulkymalikuldhrs/Vibe-Trading'
     },
@@ -720,7 +659,6 @@
       tech: ['React 19', 'Vite', 'Framer Motion', 'Tailwind CSS'],
       status: 'Alpha',
       category: 'Web',
-      stars: 0,
       url: 'https://github.com/mulkymalikuldhrs/berlin-spa'
     },
     'narae': {
@@ -728,7 +666,6 @@
       tech: ['Next.js 16', 'React 19', 'Tailwind CSS', 'Stripe'],
       status: 'Alpha',
       category: 'E-Commerce',
-      stars: 0,
       url: 'https://github.com/mulkymalikuldhrs/narae'
     },
     'oke-mekanik-mobile-service': {
@@ -736,7 +673,6 @@
       tech: ['Vite', 'React 19', 'Express 5', 'Socket.io', 'Leaflet'],
       status: 'Beta',
       category: 'Service',
-      stars: 0,
       url: 'https://github.com/mulkymalikuldhrs/oke-mekanik-mobile-service'
     },
     'pase-fx': {
@@ -744,7 +680,6 @@
       tech: ['Vite', 'React', 'Express 5', 'Puter LLM', 'Recharts'],
       status: 'Alpha',
       category: 'Trading',
-      stars: 0,
       url: 'https://github.com/mulkymalikuldhrs/pase-fx'
     },
     'yoga-wibawa-mandiri': {
@@ -752,7 +687,6 @@
       tech: ['Vite', 'React', 'Express 5', 'Supabase', 'EmailJS'],
       status: 'Alpha',
       category: 'Web',
-      stars: 0,
       url: 'https://github.com/mulkymalikuldhrs/yoga-wibawa-mandiri'
     },
     'Clipper-AI': {
@@ -760,7 +694,6 @@
       tech: ['Planned: TypeScript', 'Electron'],
       status: 'Vaporware',
       category: 'Tools',
-      stars: 0,
       url: 'https://github.com/mulkymalikuldhrs/Clipper-AI'
     },
     'Dhaher-Corporation': {
@@ -768,7 +701,6 @@
       tech: ['HTML', 'CSS', 'Python', 'Shell Scripts'],
       status: 'Concept',
       category: 'Vision',
-      stars: 0,
       url: 'https://github.com/mulkymalikuldhrs/Dhaher-Corporation'
     },
     'Agentic-AI-System_OLD': {
@@ -776,7 +708,6 @@
       tech: ['Python', 'Flask', 'Flask-SocketIO'],
       status: 'Archived',
       category: 'Legacy',
-      stars: 0,
       url: 'https://github.com/mulkymalikuldhrs/Agentic-AI-System_OLD'
     }
   };
@@ -808,6 +739,33 @@
   const typingDiv = document.getElementById('typing');
   const chatInput = document.getElementById('chatInput');
   const sendBtn = document.getElementById('sendBtn');
+  const statusIndicator = document.getElementById('statusIndicator');
+
+  let puterReady = false;
+
+  // Check if Puter.js loaded
+  function checkPuter() {
+    if (typeof puter !== 'undefined' && puter.ai && puter.ai.chat) {
+      puterReady = true;
+      statusIndicator.textContent = 'Online — AI Powered';
+      statusIndicator.style.color = 'var(--success)';
+      console.log('Puter.js is ready!');
+    } else {
+      statusIndicator.textContent = 'Local Mode — AI Loading...';
+      statusIndicator.style.color = 'var(--warning)';
+      console.log('Puter.js not ready yet, retrying...');
+      setTimeout(checkPuter, 2000);
+    }
+  }
+
+  // Wait for Puter.js to load
+  if (typeof puter !== 'undefined') {
+    checkPuter();
+  } else {
+    window.addEventListener('load', () => {
+      setTimeout(checkPuter, 1000);
+    });
+  }
 
   function getTime() {
     return new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
@@ -817,7 +775,7 @@
     const div = document.createElement('div');
     div.className = `message ${isUser ? 'user' : 'bot'}`;
     div.innerHTML = `
-      <div class="message-avatar">${isUser ? '👤' : 'M'}</div>
+      <div class="message-avatar">${isUser ? '&#x1F464;' : 'M'}</div>
       <div class="message-content">
         <div class="message-bubble">${content}</div>
         <div class="message-time">${getTime()}</div>
@@ -837,9 +795,7 @@
   }
 
   // === KNOWLEDGE BASE ===
-  function getRepoInfo(name) {
-    return REPOS[name] || null;
-  }
+  function getRepoInfo(name) { return REPOS[name] || null; }
 
   function searchRepos(query) {
     query = query.toLowerCase();
@@ -855,7 +811,7 @@
     const statusColors = { 'Production': 'var(--success)', 'Beta': '#3b82f6', 'Alpha': 'var(--warning)', 'Pre-alpha': '#f97316', 'Research': '#8b5cf6', 'Fork': '#06b6d4', 'Vaporware': 'var(--danger)', 'Concept': 'var(--text-muted)', 'Archived': 'var(--text-muted)' };
     const color = statusColors[data.status] || 'var(--text-secondary)';
     return `<div class="repo-card">
-      <h4><a href="${data.url}" target="_blank">${name}</a> <span style="color:${color}; font-size:11px;">${data.status}</span></h4>
+      <h4><a href="${data.url}" target="_blank">${name}</a> <span style="color:${color}; font-size:11px;">[${data.status}]</span></h4>
       <p>${data.desc}</p>
       <div class="tags">${data.tech.map(t => `<span class="tag">${t}</span>`).join('')}</div>
     </div>`;
@@ -865,8 +821,8 @@
     const msg = userMsg.toLowerCase();
 
     // Greeting
-    if (/^(hi|hello|hey|sup|yo|hola|assalam|salam)/.test(msg)) {
-      return `Hey there! 👋 Welcome to the <strong>Mulky Malikul Dhaher</strong> open source ecosystem! I'm your AI assistant, powered by <a href="https://puter.com" target="_blank">Puter.js</a>.<br><br>I can tell you about:<br>• <strong>33 open source projects</strong> across trading, AI, security, IoT, and more<br>• Tech stacks and architectures<br>• How to contribute<br>• Project status and maturity<br><br>What would you like to explore? 🚀`;
+    if (/^(hi|hello|hey|sup|yo|hola|assalam|salam|halo|halo|apa kabar)/.test(msg)) {
+      return `Hey there! Welcome to the <strong>Mulky Malikul Dhaher</strong> open source ecosystem!<br><br>I'm your AI assistant, powered by <a href="https://puter.com" target="_blank">Puter.js</a>. I can tell you about:<br>• <strong>33 open source projects</strong> across trading, AI, security, IoT, and more<br>• Tech stacks and architectures<br>• How to contribute<br>• Project status and maturity<br><br>What would you like to explore?`;
     }
 
     // All projects
@@ -879,9 +835,7 @@
       let html = `Here's the complete ecosystem — <strong>33 repos</strong> across ${Object.keys(categories).length} categories:<br><br>`;
       Object.entries(categories).forEach(([cat, repos]) => {
         html += `<strong>${cat}</strong> (${repos.length})<br>`;
-        repos.forEach(([name, data]) => {
-          html += formatRepoCard(name, data);
-        });
+        repos.forEach(([name, data]) => { html += formatRepoCard(name, data); });
       });
       return html;
     }
@@ -904,7 +858,7 @@
     );
     if (repoMatch) {
       const data = REPOS[repoMatch];
-      return `Here's what I know about <strong>${repoMatch}</strong>:${formatRepoCard(repoMatch, data)}<br>🔗 <a href="${data.url}" target="_blank">View on GitHub</a>`;
+      return `Here's what I know about <strong>${repoMatch}</strong>:${formatRepoCard(repoMatch, data)}<br>View on GitHub: <a href="${data.url}" target="_blank">${data.url}</a>`;
     }
 
     // Trading projects
@@ -916,7 +870,7 @@
     }
 
     // AI projects
-    if (/ai|agent|llm|machine learning|ml|model/.test(msg)) {
+    if (/\bai\b|agent|llm|machine learning|ml model/.test(msg)) {
       const aiRepos = Object.entries(REPOS).filter(([, d]) =>
         ['AI Gateway', 'AI Hub', 'AI Life', 'AI Research', 'AI Tools', 'Creative AI', 'Health AI', 'Core'].includes(d.category)
       );
@@ -963,24 +917,24 @@ Key areas needing help:<br>
 • Backend API development (Python, FastAPI)<br>
 • Documentation and testing<br>
 • Docker and DevOps<br><br>
-All skill levels welcome! 🤝`;
+All skill levels welcome!`;
     }
 
     // Who is Mulky
     if (/who|about you|about mulky|developer|creator|author/.test(msg)) {
-      return `<strong>Mulky Malikul Dhaher</strong> is an open source developer from North Aceh, Indonesia 🇮🇩<br><br>
+      return `<strong>Mulky Malikul Dhaher</strong> is an open source developer from North Aceh, Indonesia.<br><br>
 He builds AI-native applications across trading, security, creative tools, and IoT domains. With 33 open source projects, the ecosystem spans:<br>
 • Multi-agent AI systems<br>
 • Quantitative trading platforms<br>
 • Cybersecurity tools<br>
 • Creative content generation<br>
 • IoT and robotics<br><br>
-🔗 <a href="https://github.com/mulkymalikuldhrs" target="_blank">GitHub Profile</a><br>
-🤝 <a href="https://github.com/mulkymalikuldhrs/contribute-to-our-projects" target="_blank">Contributor Hub</a>`;
+GitHub: <a href="https://github.com/mulkymalikuldhrs" target="_blank">mulkymalikuldhrs</a><br>
+Contributor Hub: <a href="https://github.com/mulkymalikuldhrs/contribute-to-our-projects" target="_blank">contribute-to-our-projects</a>`;
     }
 
-    // Fallback - use Puter.js AI
-    return null; // Will trigger AI call
+    // No local match found - return null to trigger AI call
+    return null;
   }
 
   // === SEND MESSAGE ===
@@ -990,44 +944,59 @@ He builds AI-native applications across trading, security, creative tools, and I
 
     chatInput.value = '';
     addMessage(text, true);
-
     showTyping();
+    sendBtn.disabled = true;
 
     // Try local knowledge base first
     const localResponse = generateResponse(text);
 
     if (localResponse) {
-      await new Promise(r => setTimeout(r, 800 + Math.random() * 800));
+      await new Promise(r => setTimeout(r, 600 + Math.random() * 600));
       hideTyping();
       addMessage(localResponse);
+      sendBtn.disabled = false;
       return;
     }
 
     // Use Puter.js AI for complex questions
-    try {
-      const systemPrompt = `You are Mulky AI Assistant, a friendly and knowledgeable chatbot for the Mulky Malikul Dhaher open source ecosystem (github.com/mulkymalikuldhrs). You have access to information about 33 repos. Be concise, helpful, and enthusiastic. Use HTML formatting for rich responses. Available repos: ${Object.keys(REPOS).join(', ')}. The author is Mulky Malikul Dhaher from North Aceh, Indonesia. Key projects: ProxyGateLLM (most mature, v6.0.0, 36 stars), AI-MultiColony-Ecosystem (5-package monorepo), Quant-Nanggroe-AI (trading OS), cyber-shell-x-nexus (security), mnemosyne (AI hub with 500+ models).`;
+    if (puterReady) {
+      try {
+        const systemPrompt = `You are Mulky AI Assistant, a friendly and knowledgeable chatbot for the Mulky Malikul Dhaher open source ecosystem (github.com/mulkymalikuldhrs). You have access to information about 33 repos. Be concise, helpful, and enthusiastic. Use HTML formatting for rich responses. Available repos: ${Object.keys(REPOS).join(', ')}. The author is Mulky Malikul Dhaher from North Aceh, Indonesia. Key projects: ProxyGateLLM (most mature, v6.0.0), AI-MultiColony-Ecosystem (5-package monorepo), Quant-Nanggroe-AI (trading OS), cyber-shell-x-nexus (security), mnemosyne (AI hub with 500+ models).`;
 
-      const response = await puter.ai.chat(
-        text,
-        { model: 'gpt-4o-mini', systemPrompt }
-      );
+        const response = await puter.ai.chat(text, {
+          model: 'gpt-4o-mini',
+          systemPrompt: systemPrompt
+        });
 
-      hideTyping();
+        hideTyping();
 
-      if (response?.message?.content) {
-        addMessage(response.message.content.replace(/\n/g, '<br>'));
-      } else if (typeof response === 'string') {
-        addMessage(response.replace(/\n/g, '<br>'));
-      } else {
-        addMessage("I'm not sure about that. Try asking about specific projects, the tech stack, or how to contribute! 😊");
+        if (response && response.message && response.message.content) {
+          addMessage(response.message.content.replace(/\n/g, '<br>'));
+        } else if (typeof response === 'string') {
+          addMessage(response.replace(/\n/g, '<br>'));
+        } else if (response && typeof response === 'object' && response.toString) {
+          // Sometimes puter.ai.chat returns the text directly
+          const text = response?.message?.content || response?.text || JSON.stringify(response);
+          addMessage(String(text).replace(/\n/g, '<br>'));
+        } else {
+          addMessage("I found some information but couldn't format it properly. Try asking about specific projects!");
+        }
+      } catch (error) {
+        hideTyping();
+        console.error('Puter AI error:', error);
+        addMessage("I'm having trouble connecting to the AI right now. Try asking about specific projects like <strong>ProxyGateLLM</strong>, <strong>AI-MultiColony-Ecosystem</strong>, or <strong>Quant-Nanggroe-AI</strong> using the quick buttons above!");
       }
-    } catch (error) {
+    } else {
+      // Puter not ready - provide a helpful fallback
       hideTyping();
-      console.error('AI error:', error);
-      addMessage("I'm having trouble connecting to the AI right now. Try asking about specific projects like <strong>ProxyGateLLM</strong>, <strong>AI-MultiColony-Ecosystem</strong>, or <strong>Quant-Nanggroe-AI</strong>! 🔧");
+      addMessage("The AI service is still loading. In the meantime, I can help with specific topics using my local knowledge! Try the quick buttons above or ask about:<br>• <strong>All projects</strong> — list all 33 repos<br>• <strong>Trading</strong> — trading-related projects<br>• <strong>AI projects</strong> — AI-focused repos<br>• <strong>Tech stack</strong> — technology distribution<br>• <strong>Contribute</strong> — how to get involved");
     }
+
+    sendBtn.disabled = false;
   }
 
+  // Expose to global scope
+  window.sendMessage = sendMessage;
   window.sendQuick = function(text) {
     chatInput.value = text;
     sendMessage();
@@ -1039,7 +1008,7 @@ He builds AI-native applications across trading, security, creative tools, and I
 
   // === WELCOME MESSAGE ===
   setTimeout(() => {
-    addMessage(`Welcome to the <strong>Mulky Malikul Dhaher</strong> ecosystem! I'm your AI assistant, powered by <a href="https://puter.com" target="_blank">Puter.js</a> with access to all 33 open source repositories. 🚀<br><br>I can help you explore projects, understand architectures, find contribution opportunities, and more. Try the quick buttons below or ask me anything!`);
+    addMessage(`Welcome to the <strong>Mulky Malikul Dhaher</strong> ecosystem! I'm your AI assistant, powered by <a href="https://puter.com" target="_blank">Puter.js</a> with access to all 33 open source repositories.<br><br>I can help you explore projects, understand architectures, find contribution opportunities, and more. Try the quick buttons below or ask me anything!`);
   }, 500);
 
 </script>
