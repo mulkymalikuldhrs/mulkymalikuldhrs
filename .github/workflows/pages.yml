@@ -3,7 +3,7 @@ name: Deploy Chatbot to Pages
 on:
   push:
     branches: [main]
-    paths: ['chatbot/**', '.github/workflows/pages.yml']
+    paths: ['docs/chatbot/**', '.github/workflows/pages.yml']
   workflow_dispatch:
 
 permissions:
@@ -26,7 +26,7 @@ jobs:
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: './chatbot'
+          path: './docs/chatbot'
   deploy:
     environment:
       name: github-pages
