@@ -1,435 +1,717 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mulky AI - Repository Assistant</title>
-<style>
-  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mulky AI Copilot - Repository Assistant</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 
-  * { margin: 0; padding: 0; box-sizing: border-box; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-  :root {
-    --bg-primary: #0a0a0f;
-    --bg-secondary: #12121a;
-    --bg-tertiary: #1a1a2e;
-    --accent-primary: #7c3aed;
-    --accent-secondary: #a855f7;
-    --accent-glow: rgba(124, 58, 237, 0.3);
-    --text-primary: #e2e8f0;
-    --text-secondary: #94a3b8;
-    --text-muted: #64748b;
-    --border-color: rgba(124, 58, 237, 0.2);
-    --success: #22c55e;
-    --warning: #f59e0b;
-    --danger: #ef4444;
-  }
+    :root {
+      --bg-primary: #0a0a0f;
+      --bg-secondary: #12121a;
+      --bg-tertiary: #1a1a2e;
+      --accent-primary: #7c3aed;
+      --accent-secondary: #a855f7;
+      --accent-glow: rgba(124, 58, 237, 0.3);
+      --text-primary: #e2e8f0;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --border-color: rgba(124, 58, 237, 0.2);
+      --success: #22c55e;
+      --warning: #f59e0b;
+      --danger: #ef4444;
+    }
 
-  body {
-    font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: var(--bg-primary);
-    color: var(--text-primary);
-    min-height: 100vh;
-    overflow: hidden;
-  }
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
 
-  /* Animated Background */
-  .bg-animation {
-    position: fixed;
-    top: 0; left: 0;
-    width: 100%; height: 100%;
-    z-index: 0;
-    overflow: hidden;
-  }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      overflow: hidden;
+    }
 
-  .bg-animation .orb {
-    position: absolute;
-    border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.15;
-    animation: float 20s ease-in-out infinite;
-  }
+    /* Animated Background */
+    .bg-animation {
+      position: fixed;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      z-index: 0;
+      overflow: hidden;
+    }
 
-  .bg-animation .orb:nth-child(1) {
-    width: 400px; height: 400px;
-    background: var(--accent-primary);
-    top: -100px; left: -100px;
-    animation-delay: 0s;
-  }
+    .bg-animation .orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.15;
+      animation: float 20s ease-in-out infinite;
+    }
 
-  .bg-animation .orb:nth-child(2) {
-    width: 300px; height: 300px;
-    background: #06b6d4;
-    bottom: -50px; right: -50px;
-    animation-delay: -7s;
-  }
+    .bg-animation .orb:nth-child(1) {
+      width: 400px; height: 400px;
+      background: var(--accent-primary);
+      top: -100px; left: -100px;
+      animation-delay: 0s;
+    }
 
-  .bg-animation .orb:nth-child(3) {
-    width: 250px; height: 250px;
-    background: #8b5cf6;
-    top: 50%; left: 50%;
-    animation-delay: -14s;
-  }
+    .bg-animation .orb:nth-child(2) {
+      width: 300px; height: 300px;
+      background: #06b6d4;
+      bottom: -50px; right: -50px;
+      animation-delay: -7s;
+    }
 
-  @keyframes float {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    25% { transform: translate(50px, -30px) scale(1.1); }
-    50% { transform: translate(-20px, 50px) scale(0.95); }
-    75% { transform: translate(-40px, -20px) scale(1.05); }
-  }
+    .bg-animation .orb:nth-child(3) {
+      width: 250px; height: 250px;
+      background: #8b5cf6;
+      top: 50%; left: 50%;
+      animation-delay: -14s;
+    }
 
-  /* Chat Container */
-  .chat-container {
-    position: relative;
-    z-index: 1;
-    max-width: 800px;
-    margin: 0 auto;
-    height: 200vh;
-    display: flex;
-    flex-direction: column;
-    background: rgba(10, 10, 15, 0.6);
-    backdrop-filter: blur(10px);
-  }
+    @keyframes float {
+      0%, 100% { transform: translate(0, 0) scale(1); }
+      25% { transform: translate(50px, -30px) scale(1.1); }
+      50% { transform: translate(-20px, 50px) scale(0.95); }
+      75% { transform: translate(-40px, -20px) scale(1.05); }
+    }
 
-  /* Header */
-  .chat-header {
-    padding: 16px 24px;
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    border-bottom: 1px solid var(--border-color);
-    background: rgba(18, 18, 26, 0.8);
-    backdrop-filter: blur(20px);
-  }
+    /* Main Container */
+    .main-wrapper {
+      position: relative;
+      z-index: 1;
+      width: 100vw;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
 
-  .avatar-container {
-    position: relative;
-  }
+    /* Chat Container - Responsive */
+    .chat-container {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 100%;
+      max-width: 100%;
+      background: rgba(10, 10, 15, 0.7);
+      backdrop-filter: blur(10px);
+    }
 
-  .avatar {
-    width: 42px; height: 42px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, var(--accent-primary), #06b6d4);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    font-size: 16px;
-    color: white;
-  }
+    /* Header */
+    .chat-header {
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--border-color);
+      background: rgba(18, 18, 26, 0.9);
+      backdrop-filter: blur(20px);
+      flex-shrink: 0;
+      flex-wrap: wrap;
+    }
 
-  .avatar-pulse {
-    position: absolute;
-    top: -2px; left: -2px;
-    width: 46px; height: 46px;
-    border-radius: 50%;
-    border: 2px solid var(--accent-primary);
-    animation: pulse 2s ease-in-out infinite;
-  }
+    .avatar-container {
+      position: relative;
+      flex-shrink: 0;
+    }
 
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); opacity: 0.5; }
-    50% { transform: scale(1.15); opacity: 0; }
-  }
+    .avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--accent-primary), #06b6d4);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 700;
+      font-size: 16px;
+      color: white;
+    }
 
-  .header-info h1 {
-    font-size: 16px;
-    font-weight: 600;
-    background: linear-gradient(135deg, var(--text-primary), var(--accent-secondary));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-  }
+    .avatar-pulse {
+      position: absolute;
+      top: -2px; left: -2px;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 2px solid var(--accent-primary);
+      animation: pulse 2s ease-in-out infinite;
+    }
 
-  .header-info .status {
-    font-size: 12px;
-    color: var(--success);
-    display: flex;
-    align-items: center;
-    gap: 4px;
-  }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 0.5; }
+      50% { transform: scale(1.15); opacity: 0; }
+    }
 
-  .header-info .status::before {
-    content: '';
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--success);
-    display: inline-block;
-    animation: blink 2s infinite;
-  }
+    .header-info {
+      flex: 1;
+      min-width: 150px;
+    }
 
-  @keyframes blink {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.3; }
-  }
+    .header-info h1 {
+      font-size: 14px;
+      font-weight: 600;
+      background: linear-gradient(135deg, var(--text-primary), var(--accent-secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 0;
+    }
 
-  .repo-count {
-    margin-left: auto;
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border-color);
-    padding: 4px 12px;
-    border-radius: 20px;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--accent-secondary);
-  }
+    .header-info .status {
+      font-size: 11px;
+      color: var(--success);
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
 
-  /* Messages */
-  .messages {
-    flex: 1;
-    overflow-y: auto;
-    padding: 20px 24px;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-    scrollbar-width: thin;
-    scrollbar-color: var(--accent-primary) transparent;
-  }
+    .header-info .status::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--success);
+      display: inline-block;
+      animation: blink 2s infinite;
+    }
 
-  .messages::-webkit-scrollbar { width: 4px; }
-  .messages::-webkit-scrollbar-track { background: transparent; }
-  .messages::-webkit-scrollbar-thumb { background: var(--accent-primary); border-radius: 4px; }
+    @keyframes blink {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
 
-  .message {
-    display: flex;
-    gap: 12px;
-    animation: slideIn 0.3s ease;
-  }
+    .header-controls {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
 
-  @keyframes slideIn {
-    from { opacity: 0; transform: translateY(10px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
+    .repo-count {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--accent-secondary);
+      white-space: nowrap;
+    }
 
-  .message-avatar {
-    width: 32px; height: 32px;
-    border-radius: 50%;
-    flex-shrink: 0;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-  }
+    .control-btn {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      font-size: 14px;
+    }
 
-  .message.bot .message-avatar {
-    background: linear-gradient(135deg, var(--accent-primary), #06b6d4);
-  }
+    .control-btn:hover {
+      background: var(--accent-primary);
+      color: white;
+      border-color: var(--accent-primary);
+    }
 
-  .message.user .message-avatar {
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border-color);
-  }
+    /* Messages Container */
+    .messages-wrapper {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
 
-  .message-content { max-width: 75%; }
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      scrollbar-width: thin;
+      scrollbar-color: var(--accent-primary) transparent;
+    }
 
-  .message-bubble {
-    padding: 12px 16px;
-    border-radius: 16px;
-    font-size: 14px;
-    line-height: 1.6;
-  }
+    .messages::-webkit-scrollbar { width: 6px; }
+    .messages::-webkit-scrollbar-track { background: transparent; }
+    .messages::-webkit-scrollbar-thumb { background: var(--accent-primary); border-radius: 4px; }
 
-  .message.bot .message-bubble {
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-top-left-radius: 4px;
-  }
+    .message {
+      display: flex;
+      gap: 10px;
+      animation: slideIn 0.3s ease;
+      word-wrap: break-word;
+      max-width: 100%;
+    }
 
-  .message.user .message-bubble {
-    background: linear-gradient(135deg, var(--accent-primary), #6d28d9);
-    border-top-right-radius: 4px;
-  }
+    @keyframes slideIn {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
 
-  .message-bubble code {
-    font-family: 'JetBrains Mono', monospace;
-    background: rgba(124, 58, 237, 0.15);
-    padding: 2px 6px;
-    border-radius: 4px;
-    font-size: 13px;
-  }
+    .message-avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 600;
+    }
 
-  .message-bubble a {
-    color: var(--accent-secondary);
-    text-decoration: none;
-    border-bottom: 1px dashed var(--accent-secondary);
-  }
+    .message.bot .message-avatar {
+      background: linear-gradient(135deg, var(--accent-primary), #06b6d4);
+    }
 
-  .message-bubble a:hover { border-bottom-style: solid; }
+    .message.user .message-avatar {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+    }
 
-  .message-time {
-    font-size: 10px;
-    color: var(--text-muted);
-    margin-top: 4px;
-    padding: 0 4px;
-  }
+    .message-content {
+      flex: 1;
+      min-width: 0;
+    }
 
-  .message.user .message-time { text-align: right; }
+    .message-bubble {
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      line-height: 1.5;
+      word-wrap: break-word;
+    }
 
-  /* Typing Indicator */
-  .typing-indicator {
-    display: none;
-    gap: 12px;
-    margin-bottom: 20px;
-    align-items: flex-end;
-  }
+    .message.bot .message-bubble {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-top-left-radius: 4px;
+    }
 
-  .typing-indicator.active { display: flex; }
+    .message.user .message-bubble {
+      background: linear-gradient(135deg, var(--accent-primary), #6d28d9);
+      border-top-right-radius: 4px;
+    }
 
-  .typing-dots {
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    border-top-left-radius: 4px;
-    padding: 12px 18px;
-    display: flex;
-    gap: 4px;
-  }
+    .message-bubble code {
+      font-family: 'JetBrains Mono', monospace;
+      background: rgba(124, 58, 237, 0.15);
+      padding: 2px 4px;
+      border-radius: 4px;
+      font-size: 12px;
+    }
 
-  .typing-dots span {
-    width: 6px; height: 6px;
-    background: var(--accent-secondary);
-    border-radius: 50%;
-    animation: typingBounce 1.4s ease-in-out infinite;
-  }
+    .message-bubble a {
+      color: var(--accent-secondary);
+      text-decoration: none;
+      border-bottom: 1px dashed var(--accent-secondary);
+    }
 
-  .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
-  .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
+    .message-bubble a:hover { border-bottom-style: solid; }
 
-  @keyframes typingBounce {
-    0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
-    30% { transform: translateY(-8px); opacity: 1; }
-  }
+    .message-actions {
+      display: flex;
+      gap: 6px;
+      margin-top: 6px;
+      flex-wrap: wrap;
+    }
 
-  /* Quick Actions */
-  .quick-actions {
-    padding: 8px 24px;
-    display: flex;
-    gap: 8px;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
+    .msg-action-btn {
+      background: rgba(124, 58, 237, 0.2);
+      border: 1px solid var(--border-color);
+      color: var(--accent-secondary);
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 11px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
 
-  .quick-actions::-webkit-scrollbar { display: none; }
+    .msg-action-btn:hover {
+      background: var(--accent-primary);
+      color: white;
+    }
 
-  .quick-btn {
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border-color);
-    color: var(--text-secondary);
-    padding: 8px 16px;
-    border-radius: 20px;
-    font-size: 13px;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: all 0.3s ease;
-    font-family: 'Inter', sans-serif;
-  }
+    .message-time {
+      font-size: 10px;
+      color: var(--text-muted);
+      margin-top: 4px;
+      padding: 0 4px;
+    }
 
-  .quick-btn:hover {
-    background: var(--accent-primary);
-    color: white;
-    border-color: var(--accent-primary);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 12px var(--accent-glow);
-  }
+    /* Typing Indicator */
+    .typing-indicator {
+      display: none;
+      gap: 10px;
+      margin: 0 16px;
+      align-items: flex-end;
+    }
 
-  /* Input Area */
-  .input-area {
-    padding: 16px 24px;
-    background: rgba(18, 18, 26, 0.8);
-    backdrop-filter: blur(20px);
-    border-top: 1px solid var(--border-color);
-  }
+    .typing-indicator.active { display: flex; }
 
-  .input-wrapper {
-    display: flex;
-    gap: 12px;
-    align-items: center;
-    background: var(--bg-secondary);
-    border: 1px solid var(--border-color);
-    border-radius: 16px;
-    padding: 4px 4px 4px 18px;
-    transition: border-color 0.3s;
-  }
+    .typing-dots {
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      border-top-left-radius: 4px;
+      padding: 10px 14px;
+      display: flex;
+      gap: 4px;
+    }
 
-  .input-wrapper:focus-within {
-    border-color: var(--accent-primary);
-    box-shadow: 0 0 20px var(--accent-glow);
-  }
+    .typing-dots span {
+      width: 5px; height: 5px;
+      background: var(--accent-secondary);
+      border-radius: 50%;
+      animation: typingBounce 1.4s ease-in-out infinite;
+    }
 
-  .input-wrapper input {
-    flex: 1;
-    background: none;
-    border: none;
-    color: var(--text-primary);
-    font-size: 14px;
-    font-family: 'Inter', sans-serif;
-    outline: none;
-  }
+    .typing-dots span:nth-child(2) { animation-delay: 0.2s; }
+    .typing-dots span:nth-child(3) { animation-delay: 0.4s; }
 
-  .input-wrapper input::placeholder { color: var(--text-muted); }
+    @keyframes typingBounce {
+      0%, 60%, 100% { transform: translateY(0); opacity: 0.4; }
+      30% { transform: translateY(-6px); opacity: 1; }
+    }
 
-  .send-btn {
-    width: 40px; height: 40px;
-    border-radius: 12px;
-    background: linear-gradient(135deg, var(--accent-primary), #6d28d9);
-    border: none;
-    color: white;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.3s ease;
-  }
+    /* Quick Actions - Horizontal Scrollable */
+    .quick-actions {
+      padding: 8px 16px;
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      flex-shrink: 0;
+      flex-wrap: nowrap;
+    }
 
-  .send-btn:hover {
-    transform: scale(1.05);
-    box-shadow: 0 4px 12px var(--accent-glow);
-  }
+    .quick-actions::-webkit-scrollbar { display: none; }
 
-  .send-btn:disabled {
-    opacity: 0.4;
-    cursor: not-allowed;
-    transform: none;
-  }
+    .quick-btn {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      border-radius: 18px;
+      font-size: 12px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s;
+      font-family: 'Inter', sans-serif;
+      flex-shrink: 0;
+    }
 
-  .send-btn svg { width: 18px; height: 18px; }
+    .quick-btn:hover {
+      background: var(--accent-primary);
+      color: white;
+      border-color: var(--accent-primary);
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px var(--accent-glow);
+    }
 
-  /* Repo Cards */
-  .repo-card {
-    background: var(--bg-tertiary);
-    border: 1px solid var(--border-color);
-    border-radius: 10px;
-    padding: 10px 14px;
-    margin-top: 8px;
-    transition: all 0.3s;
-  }
+    /* Input Area */
+    .input-area {
+      padding: 12px 16px;
+      background: rgba(18, 18, 26, 0.9);
+      backdrop-filter: blur(20px);
+      border-top: 1px solid var(--border-color);
+      flex-shrink: 0;
+    }
 
-  .repo-card:hover {
-    border-color: var(--accent-primary);
-    box-shadow: 0 2px 8px var(--accent-glow);
-  }
+    .input-wrapper {
+      display: flex;
+      gap: 8px;
+      align-items: flex-end;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 4px;
+      transition: border-color 0.3s;
+    }
 
-  .repo-card h4 { font-size: 13px; color: var(--accent-secondary); margin-bottom: 4px; }
-  .repo-card p { font-size: 12px; color: var(--text-secondary); line-height: 1.4; }
-  .repo-card .tags { display: flex; gap: 4px; margin-top: 6px; flex-wrap: wrap; }
-  .repo-card .tag { font-size: 10px; padding: 2px 8px; border-radius: 10px; background: rgba(124, 58, 237, 0.15); color: var(--accent-secondary); }
+    .input-wrapper:focus-within {
+      border-color: var(--accent-primary);
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
 
-  /* Stats Grid */
-  .stats-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
-  .stat-item { background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: 8px; padding: 8px; text-align: center; }
-  .stat-item .value { font-size: 18px; font-weight: 700; color: var(--accent-secondary); }
-  .stat-item .label { font-size: 10px; color: var(--text-muted); }
+    .input-wrapper input {
+      flex: 1;
+      background: none;
+      border: none;
+      color: var(--text-primary);
+      font-size: 13px;
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      padding: 8px 12px;
+      min-height: 36px;
+      resize: none;
+    }
 
-  /* Error/Loading states */
-  .error-msg { color: var(--danger); font-style: italic; }
-  .loading-msg { color: var(--text-muted); font-style: italic; }
+    .input-wrapper input::placeholder { color: var(--text-muted); }
 
-  /* Mobile */
-  @media (max-width: 640px) {
-    .chat-container { max-width: 100%; }
-    .message-content { max-width: 85%; }
-    .stats-grid { grid-template-columns: repeat(2, 1fr); }
-  }
-</style>
+    .input-buttons {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      padding-right: 4px;
+    }
+
+    .action-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.2s;
+      font-size: 16px;
+    }
+
+    .action-btn:hover {
+      background: var(--accent-primary);
+      color: white;
+      border-color: var(--accent-primary);
+    }
+
+    .action-btn.active {
+      background: var(--accent-primary);
+      color: white;
+      border-color: var(--accent-primary);
+    }
+
+    /* Repo Cards */
+    .repo-card {
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      border-radius: 8px;
+      padding: 10px;
+      margin-top: 8px;
+      transition: all 0.3s;
+      word-wrap: break-word;
+    }
+
+    .repo-card:hover {
+      border-color: var(--accent-primary);
+      box-shadow: 0 2px 8px var(--accent-glow);
+    }
+
+    .repo-card h4 { 
+      font-size: 12px; 
+      color: var(--accent-secondary); 
+      margin-bottom: 4px;
+      word-break: break-word;
+    }
+
+    .repo-card p { 
+      font-size: 11px; 
+      color: var(--text-secondary); 
+      line-height: 1.4;
+      word-break: break-word;
+    }
+
+    .repo-card .tags { 
+      display: flex; 
+      gap: 4px; 
+      margin-top: 6px; 
+      flex-wrap: wrap; 
+    }
+
+    .repo-card .tag { 
+      font-size: 10px; 
+      padding: 2px 6px; 
+      border-radius: 8px; 
+      background: rgba(124, 58, 237, 0.15); 
+      color: var(--accent-secondary);
+      word-break: break-word;
+    }
+
+    /* Stats Grid */
+    .stats-grid { 
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(80px, 1fr)); 
+      gap: 6px; 
+      margin-top: 8px; 
+    }
+
+    .stat-item { 
+      background: var(--bg-tertiary); 
+      border: 1px solid var(--border-color); 
+      border-radius: 6px; 
+      padding: 6px; 
+      text-align: center; 
+    }
+
+    .stat-item .value { 
+      font-size: 16px; 
+      font-weight: 700; 
+      color: var(--accent-secondary); 
+    }
+
+    .stat-item .label { 
+      font-size: 9px; 
+      color: var(--text-muted);
+      word-break: break-word;
+    }
+
+    /* Settings Panel */
+    .settings-panel {
+      position: fixed;
+      top: 0;
+      right: -350px;
+      width: 350px;
+      height: 100vh;
+      background: var(--bg-secondary);
+      border-left: 1px solid var(--border-color);
+      padding: 16px;
+      z-index: 1000;
+      overflow-y: auto;
+      transition: right 0.3s ease;
+    }
+
+    .settings-panel.open {
+      right: 0;
+    }
+
+    .settings-close {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: transparent;
+      border: none;
+      color: var(--text-primary);
+      cursor: pointer;
+      font-size: 20px;
+    }
+
+    .settings-section {
+      margin-top: 20px;
+    }
+
+    .settings-section h3 {
+      font-size: 12px;
+      color: var(--accent-secondary);
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .setting-item {
+      margin-bottom: 12px;
+    }
+
+    .setting-item label {
+      font-size: 12px;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+    }
+
+    .setting-item input[type="checkbox"],
+    .setting-item input[type="range"],
+    .setting-item select {
+      cursor: pointer;
+    }
+
+    .setting-item select, .setting-item input[type="text"], .setting-item input[type="password"] {
+      width: 100%;
+      padding: 6px;
+      background: var(--bg-tertiary);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      border-radius: 6px;
+      font-family: 'Inter', sans-serif;
+      font-size: 11px;
+    }
+
+    /* Mobile Responsive */
+    @media (max-width: 768px) {
+      .chat-header {
+        padding: 10px 12px;
+      }
+
+      .header-info h1 {
+        font-size: 12px;
+      }
+
+      .quick-btn {
+        padding: 4px 10px;
+        font-size: 11px;
+      }
+
+      .messages {
+        padding: 12px;
+        gap: 10px;
+      }
+
+      .message-bubble {
+        font-size: 12px;
+        padding: 8px 10px;
+      }
+
+      .input-wrapper input {
+        font-size: 12px;
+        padding: 6px 10px;
+      }
+
+      .settings-panel {
+        width: 100%;
+        right: -100%;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .repo-count {
+        display: none;
+      }
+
+      .header-controls {
+        width: 100%;
+        justify-content: flex-end;
+      }
+
+      .quick-btn {
+        padding: 4px 8px;
+        font-size: 10px;
+      }
+
+      .stats-grid { 
+        grid-template-columns: repeat(2, 1fr); 
+      }
+
+      .message {
+        gap: 8px;
+      }
+
+      .message-avatar {
+        width: 24px;
+        height: 24px;
+        font-size: 10px;
+      }
+
+      .message-bubble {
+        font-size: 11px;
+        padding: 6px 8px;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -439,55 +721,152 @@
   <div class="orb"></div>
 </div>
 
-<div class="chat-container">
-  <div class="chat-header">
-    <div class="avatar-container">
-      <div class="avatar">M</div>
-      <div class="avatar-pulse"></div>
+<div class="main-wrapper">
+  <div class="chat-container">
+    <!-- Header -->
+    <div class="chat-header">
+      <div class="avatar-container">
+        <div class="avatar">M</div>
+        <div class="avatar-pulse"></div>
+      </div>
+      <div class="header-info">
+        <h1>Mulky AI Copilot</h1>
+        <div class="status" id="statusIndicator">Connecting...</div>
+      </div>
+      <div class="header-controls">
+        <div class="repo-count" id="repoCount">33 Repos</div>
+        <button class="control-btn" id="settingsBtn" title="Settings">⚙️</button>
+        <button class="control-btn" id="clearBtn" title="Clear Chat">🗑️</button>
+      </div>
     </div>
-    <div class="header-info">
-      <h1>Mulky AI Assistant</h1>
-      <div class="status" id="statusIndicator">Connecting...</div>
+
+    <!-- Messages -->
+    <div class="messages-wrapper">
+      <div class="messages" id="messages"></div>
+      
+      <div class="typing-indicator" id="typing">
+        <div class="message-avatar" style="background: linear-gradient(135deg, var(--accent-primary), #06b6d4);">M</div>
+        <div class="typing-dots">
+          <span></span><span></span><span></span>
+        </div>
+      </div>
     </div>
-    <div class="repo-count">33 Repos</div>
-  </div>
 
-  <div class="messages" id="messages"></div>
-
-  <div class="typing-indicator" id="typing">
-    <div class="message-avatar" style="background: linear-gradient(135deg, var(--accent-primary), #06b6d4); width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:14px;">M</div>
-    <div class="typing-dots">
-      <span></span><span></span><span></span>
+    <!-- Quick Actions -->
+    <div class="quick-actions" id="quickActions">
+      <button class="quick-btn" onclick="sendQuick('📚 Semua project')">📚 All Projects</button>
+      <button class="quick-btn" onclick="sendQuick('🤖 AI-MultiColony-Ecosystem')">🤖 AI MultiColony</button>
+      <button class="quick-btn" onclick="sendQuick('📈 Trading projects')">📈 Trading</button>
+      <button class="quick-btn" onclick="sendQuick('🧠 AI projects')">🧠 AI Projects</button>
+      <button class="quick-btn" onclick="sendQuick('⚙️ Tech stack')">⚙️ Tech Stack</button>
+      <button class="quick-btn" onclick="sendQuick('🤝 Berkontribusi')">🤝 Contribute</button>
+      <button class="quick-btn" onclick="sendQuick('📊 Stats')">📊 Stats</button>
     </div>
-  </div>
 
-  <div class="quick-actions" id="quickActions">
-    <button class="quick-btn" onclick="sendQuick('Tell me about all projects')">All Projects</button>
-    <button class="quick-btn" onclick="sendQuick('What is AI-MultiColony-Ecosystem?')">AI MultiColony</button>
-    <button class="quick-btn" onclick="sendQuick('Show me trading projects')">Trading</button>
-    <button class="quick-btn" onclick="sendQuick('Show me AI projects')">AI Projects</button>
-    <button class="quick-btn" onclick="sendQuick('What tech stack is used?')">Tech Stack</button>
-    <button class="quick-btn" onclick="sendQuick('How can I contribute?')">Contribute</button>
-    <button class="quick-btn" onclick="sendQuick('Show ecosystem stats')">Stats</button>
-  </div>
-
-  <div class="input-area">
-    <div class="input-wrapper">
-      <input type="text" id="chatInput" placeholder="Ask about any project, tech stack, or how to contribute..." autocomplete="off" />
-      <button class="send-btn" id="sendBtn" onclick="sendMessage()">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M22 2L11 13"></path>
-          <path d="M22 2l-7 20-4-9-9-4 20-7z"></path>
-        </svg>
-      </button>
+    <!-- Input Area -->
+    <div class="input-area">
+      <div class="input-wrapper">
+        <input type="text" id="chatInput" placeholder="Tanya tentang projects, buat issues, atau perbaiki bugs..." autocomplete="off" />
+        <div class="input-buttons">
+          <button class="action-btn" id="voiceBtn" title="Voice Input">🎤</button>
+          <button class="action-btn" id="attachBtn" title="Attach File">📎</button>
+          <button class="action-btn" id="sendBtn" title="Send (Enter)">➤</button>
+        </div>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- Load Puter.js as a regular script (NOT module) -->
+<!-- Settings Panel -->
+<div class="settings-panel" id="settingsPanel">
+  <button class="settings-close" onclick="toggleSettings()">✕</button>
+  <h2 style="font-size: 16px; margin-top: 0;">Settings</h2>
+
+  <div class="settings-section">
+    <h3>🎵 Voice Settings</h3>
+    <div class="setting-item">
+      <label>
+        <input type="checkbox" id="enableTTS" checked> Enable Text-to-Speech
+      </label>
+    </div>
+    <div class="setting-item">
+      <label>
+        <input type="checkbox" id="enableSTT" checked> Enable Speech-to-Text
+      </label>
+    </div>
+    <div class="setting-item">
+      <label>Voice Volume:</label>
+      <input type="range" id="ttsVolume" min="0" max="100" value="80" style="width: 100%;">
+    </div>
+    <div class="setting-item">
+      <label>Voice Speed:</label>
+      <select id="ttsRate">
+        <option value="0.8">Slow</option>
+        <option value="1" selected>Normal</option>
+        <option value="1.5">Fast</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <h3>🐙 GitHub Integration</h3>
+    <div class="setting-item">
+      <label>GitHub Token:</label>
+      <input type="password" id="githubToken" placeholder="ghp_...">
+    </div>
+    <div class="setting-item">
+      <label>Repository:</label>
+      <input type="text" id="repoPath" placeholder="owner/repo">
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <h3>🤖 AI Model</h3>
+    <div class="setting-item">
+      <label>Model:</label>
+      <select id="aiModel">
+        <option value="gpt-4o-mini" selected>GPT-4o Mini</option>
+        <option value="gpt-4">GPT-4</option>
+        <option value="gpt-3.5-turbo">GPT-3.5 Turbo</option>
+      </select>
+    </div>
+    <div class="setting-item">
+      <label>Temperature (0-1):</label>
+      <input type="range" id="aiTemp" min="0" max="100" value="70" style="width: 100%;">
+    </div>
+  </div>
+
+  <div class="settings-section">
+    <h3>💬 Chat Settings</h3>
+    <div class="setting-item">
+      <label>
+        <input type="checkbox" id="autoScroll" checked> Auto-scroll Messages
+      </label>
+    </div>
+    <div class="setting-item">
+      <label>
+        <input type="checkbox" id="showTimestamps" checked> Show Timestamps
+      </label>
+    </div>
+  </div>
+</div>
+
+<!-- Load Puter.js -->
 <script src="https://js.puter.com/v2/"></script>
 
 <script>
+  // === CONFIGURATION ===
+  const CONFIG = {
+    enableTTS: true,
+    enableSTT: true,
+    ttsVolume: 0.8,
+    ttsRate: 1,
+    autoScroll: true,
+    showTimestamps: true,
+    githubToken: localStorage.getItem('githubToken') || '',
+    repoPath: localStorage.getItem('repoPath') || 'mulkymalikuldhrs/mulkymalikuldhrs',
+  };
+
   // === REPO DATABASE ===
   const REPOS = {
     'AI-MultiColony-Ecosystem': {
@@ -734,31 +1113,37 @@
     }
   };
 
-  // === CHAT SYSTEM ===
+  // === DOM ELEMENTS ===
   const messagesDiv = document.getElementById('messages');
   const typingDiv = document.getElementById('typing');
   const chatInput = document.getElementById('chatInput');
   const sendBtn = document.getElementById('sendBtn');
+  const voiceBtn = document.getElementById('voiceBtn');
+  const attachBtn = document.getElementById('attachBtn');
   const statusIndicator = document.getElementById('statusIndicator');
+  const settingsPanel = document.getElementById('settingsPanel');
+  const settingsBtn = document.getElementById('settingsBtn');
+  const clearBtn = document.getElementById('clearBtn');
 
   let puterReady = false;
+  let isListening = false;
+  let currentSpeaking = false;
+  const synth = window.speechSynthesis;
 
-  // Check if Puter.js loaded
+  // === INITIALIZATION ===
   function checkPuter() {
     if (typeof puter !== 'undefined' && puter.ai && puter.ai.chat) {
       puterReady = true;
-      statusIndicator.textContent = 'Online — AI Powered';
+      statusIndicator.textContent = '✓ Online — AI Powered';
       statusIndicator.style.color = 'var(--success)';
-      console.log('Puter.js is ready!');
+      console.log('✓ Puter.js ready');
     } else {
-      statusIndicator.textContent = 'Local Mode — AI Loading...';
+      statusIndicator.textContent = '⟳ Local Mode';
       statusIndicator.style.color = 'var(--warning)';
-      console.log('Puter.js not ready yet, retrying...');
       setTimeout(checkPuter, 2000);
     }
   }
 
-  // Wait for Puter.js to load
   if (typeof puter !== 'undefined') {
     checkPuter();
   } else {
@@ -767,51 +1152,208 @@
     });
   }
 
+  // === UTILITIES ===
   function getTime() {
-    return new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+    const now = new Date();
+    return now.toLocaleTimeString('id-ID', { hour: '2-digit', minute: '2-digit' });
   }
 
-  function addMessage(content, isUser = false) {
+  function addMessage(content, isUser = false, includeActions = false) {
     const div = document.createElement('div');
     div.className = `message ${isUser ? 'user' : 'bot'}`;
-    div.innerHTML = `
-      <div class="message-avatar">${isUser ? '&#x1F464;' : 'M'}</div>
+    
+    const timeStr = CONFIG.showTimestamps ? getTime() : '';
+    const avatar = isUser ? '👤' : 'M';
+    
+    let html = `
+      <div class="message-avatar">${avatar}</div>
       <div class="message-content">
         <div class="message-bubble">${content}</div>
-        <div class="message-time">${getTime()}</div>
+    `;
+    
+    if (includeActions && !isUser) {
+      html += `
+        <div class="message-actions">
+          <button class="msg-action-btn" onclick="copyToClipboard(this)">📋 Copy</button>
+          <button class="msg-action-btn" onclick="speakMessage(this)">🔊 Read</button>
+        </div>
+      `;
+    }
+    
+    html += `
+        <div class="message-time">${timeStr}</div>
       </div>
     `;
+    
+    div.innerHTML = html;
     messagesDiv.appendChild(div);
-    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    
+    if (CONFIG.autoScroll) {
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
   }
 
   function showTyping() {
     typingDiv.classList.add('active');
-    messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    if (CONFIG.autoScroll) {
+      messagesDiv.scrollTop = messagesDiv.scrollHeight;
+    }
   }
 
   function hideTyping() {
     typingDiv.classList.remove('active');
   }
 
-  // === KNOWLEDGE BASE ===
-  function getRepoInfo(name) { return REPOS[name] || null; }
-
-  function searchRepos(query) {
-    query = query.toLowerCase();
-    return Object.entries(REPOS).filter(([name, data]) =>
-      name.toLowerCase().includes(query) ||
-      data.desc.toLowerCase().includes(query) ||
-      data.tech.some(t => t.toLowerCase().includes(query)) ||
-      data.category.toLowerCase().includes(query)
-    );
+  // === TEXT-TO-SPEECH ===
+  function speak(text) {
+    if (!CONFIG.enableTTS || !synth) return;
+    
+    synth.cancel();
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.rate = parseFloat(CONFIG.ttsRate);
+    utterance.volume = CONFIG.ttsVolume;
+    utterance.lang = 'id-ID';
+    
+    synth.speak(utterance);
+    currentSpeaking = true;
   }
 
+  function speakMessage(btn) {
+    const bubble = btn.closest('.message-content').querySelector('.message-bubble');
+    const text = bubble.innerText;
+    speak(text);
+  }
+
+  function copyToClipboard(btn) {
+    const bubble = btn.closest('.message-content').querySelector('.message-bubble');
+    navigator.clipboard.writeText(bubble.innerText).then(() => {
+      btn.textContent = '✓ Copied';
+      setTimeout(() => { btn.textContent = '📋 Copy'; }, 2000);
+    });
+  }
+
+  // === SPEECH-TO-TEXT ===
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const recognition = SpeechRecognition ? new SpeechRecognition() : null;
+
+  if (recognition) {
+    recognition.continuous = false;
+    recognition.interimResults = true;
+    recognition.lang = 'id-ID';
+
+    recognition.onstart = () => {
+      isListening = true;
+      voiceBtn.classList.add('active');
+    };
+
+    recognition.onresult = (event) => {
+      let interim = '';
+      for (let i = event.resultIndex; i < event.results.length; i++) {
+        const transcript = event.results[i][0].transcript;
+        if (event.results[i].isFinal) {
+          chatInput.value = transcript;
+        } else {
+          interim += transcript;
+        }
+      }
+      if (interim) chatInput.placeholder = `🎤 Mendengarkan: ${interim}...`;
+    };
+
+    recognition.onend = () => {
+      isListening = false;
+      voiceBtn.classList.remove('active');
+      chatInput.placeholder = 'Tanya tentang projects, buat issues, atau perbaiki bugs...';
+    };
+
+    recognition.onerror = (event) => {
+      console.error('Speech recognition error:', event.error);
+      isListening = false;
+      voiceBtn.classList.remove('active');
+    };
+  }
+
+  // === SETTINGS ===
+  function toggleSettings() {
+    settingsPanel.classList.toggle('open');
+  }
+
+  document.getElementById('enableTTS').addEventListener('change', (e) => {
+    CONFIG.enableTTS = e.target.checked;
+    localStorage.setItem('enableTTS', CONFIG.enableTTS);
+  });
+
+  document.getElementById('enableSTT').addEventListener('change', (e) => {
+    CONFIG.enableSTT = e.target.checked;
+    localStorage.setItem('enableSTT', CONFIG.enableSTT);
+  });
+
+  document.getElementById('ttsVolume').addEventListener('change', (e) => {
+    CONFIG.ttsVolume = e.target.value / 100;
+    localStorage.setItem('ttsVolume', CONFIG.ttsVolume);
+  });
+
+  document.getElementById('ttsRate').addEventListener('change', (e) => {
+    CONFIG.ttsRate = e.target.value;
+    localStorage.setItem('ttsRate', CONFIG.ttsRate);
+  });
+
+  document.getElementById('autoScroll').addEventListener('change', (e) => {
+    CONFIG.autoScroll = e.target.checked;
+    localStorage.setItem('autoScroll', CONFIG.autoScroll);
+  });
+
+  document.getElementById('showTimestamps').addEventListener('change', (e) => {
+    CONFIG.showTimestamps = e.target.checked;
+    localStorage.setItem('showTimestamps', CONFIG.showTimestamps);
+  });
+
+  document.getElementById('githubToken').addEventListener('change', (e) => {
+    CONFIG.githubToken = e.target.value;
+    localStorage.setItem('githubToken', CONFIG.githubToken);
+  });
+
+  document.getElementById('repoPath').addEventListener('change', (e) => {
+    CONFIG.repoPath = e.target.value;
+    localStorage.setItem('repoPath', CONFIG.repoPath);
+  });
+
+  // Load settings from localStorage
+  function loadSettings() {
+    if (localStorage.getItem('enableTTS')) CONFIG.enableTTS = JSON.parse(localStorage.getItem('enableTTS'));
+    if (localStorage.getItem('enableSTT')) CONFIG.enableSTT = JSON.parse(localStorage.getItem('enableSTT'));
+    if (localStorage.getItem('ttsVolume')) CONFIG.ttsVolume = parseFloat(localStorage.getItem('ttsVolume'));
+    if (localStorage.getItem('ttsRate')) CONFIG.ttsRate = localStorage.getItem('ttsRate');
+    if (localStorage.getItem('autoScroll')) CONFIG.autoScroll = JSON.parse(localStorage.getItem('autoScroll'));
+    if (localStorage.getItem('showTimestamps')) CONFIG.showTimestamps = JSON.parse(localStorage.getItem('showTimestamps'));
+
+    document.getElementById('enableTTS').checked = CONFIG.enableTTS;
+    document.getElementById('enableSTT').checked = CONFIG.enableSTT;
+    document.getElementById('ttsVolume').value = CONFIG.ttsVolume * 100;
+    document.getElementById('ttsRate').value = CONFIG.ttsRate;
+    document.getElementById('autoScroll').checked = CONFIG.autoScroll;
+    document.getElementById('showTimestamps').checked = CONFIG.showTimestamps;
+    document.getElementById('githubToken').value = CONFIG.githubToken;
+    document.getElementById('repoPath').value = CONFIG.repoPath;
+  }
+
+  loadSettings();
+
+  // === KNOWLEDGE BASE & RESPONSES ===
   function formatRepoCard(name, data) {
-    const statusColors = { 'Production': 'var(--success)', 'Beta': '#3b82f6', 'Alpha': 'var(--warning)', 'Pre-alpha': '#f97316', 'Research': '#8b5cf6', 'Fork': '#06b6d4', 'Vaporware': 'var(--danger)', 'Concept': 'var(--text-muted)', 'Archived': 'var(--text-muted)' };
+    const statusColors = {
+      'Production': 'var(--success)',
+      'Beta': '#3b82f6',
+      'Alpha': 'var(--warning)',
+      'Pre-alpha': '#f97316',
+      'Research': '#8b5cf6',
+      'Fork': '#06b6d4',
+      'Vaporware': 'var(--danger)',
+      'Concept': '#f59e0b',
+      'Archived': 'var(--text-muted)'
+    };
     const color = statusColors[data.status] || 'var(--text-secondary)';
     return `<div class="repo-card">
-      <h4><a href="${data.url}" target="_blank">${name}</a> <span style="color:${color}; font-size:11px;">[${data.status}]</span></h4>
+      <h4><a href="${data.url}" target="_blank" style="color: var(--accent-secondary);">${name}</a> <span style="color:${color}; font-size:10px;">[${data.status}]</span></h4>
       <p>${data.desc}</p>
       <div class="tags">${data.tech.map(t => `<span class="tag">${t}</span>`).join('')}</div>
     </div>`;
@@ -821,18 +1363,22 @@
     const msg = userMsg.toLowerCase();
 
     // Greeting
-    if (/^(hi|hello|hey|sup|yo|hola|assalam|salam|halo|halo|apa kabar)/.test(msg)) {
-      return `Hey there! Welcome to the <strong>Mulky Malikul Dhaher</strong> open source ecosystem!<br><br>I'm your AI assistant, powered by <a href="https://puter.com" target="_blank">Puter.js</a>. I can tell you about:<br>• <strong>33 open source projects</strong> across trading, AI, security, IoT, and more<br>• Tech stacks and architectures<br>• How to contribute<br>• Project status and maturity<br><br>What would you like to explore?`;
+    if (/^(hi|hello|hey|sup|yo|hola|assalam|salam|halo|apa kabar)/.test(msg)) {
+      return `Halo! 👋 Selamat datang di ekosistem open source <strong>Mulky Malikul Dhaher</strong>!<br><br>Saya AI Copilot Mulky, powered by <a href="https://puter.com" target="_blank">Puter.js</a>. Saya bisa membantu Anda:<br>
+• 🔍 Cari info tentang 33 project di ekosistem<br>
+• 🐙 Buat dan kelola issues di GitHub<br>
+• 💻 Analisis dan perbaiki kode<br>
+• 🚀 Dan banyak lagi!<br><br>Apa yang bisa saya bantu?`;
     }
 
     // All projects
-    if (/all project|every repo|list all|show all|all repos/.test(msg)) {
+    if (/all project|every repo|list all|show all|all repos|semua project/.test(msg)) {
       const categories = {};
       Object.entries(REPOS).forEach(([name, data]) => {
         if (!categories[data.category]) categories[data.category] = [];
         categories[data.category].push([name, data]);
       });
-      let html = `Here's the complete ecosystem — <strong>33 repos</strong> across ${Object.keys(categories).length} categories:<br><br>`;
+      let html = `Ini seluruh ekosistem — <strong>33 repos</strong> di ${Object.keys(categories).length} kategori:<br><br>`;
       Object.entries(categories).forEach(([cat, repos]) => {
         html += `<strong>${cat}</strong> (${repos.length})<br>`;
         repos.forEach(([name, data]) => { html += formatRepoCard(name, data); });
@@ -841,54 +1387,54 @@
     }
 
     // Ecosystem stats
-    if (/stat|number|count|how many|overview|dashboard/.test(msg)) {
-      return `Here are the ecosystem stats:<br><div class="stats-grid">
+    if (/stat|number|count|how many|overview|dashboard|berapa/.test(msg)) {
+      return `📊 Berikut statistik ekosistem:<br><div class="stats-grid">
         <div class="stat-item"><div class="value">${ECOSYSTEM_STATS.totalRepos}</div><div class="label">Total Repos</div></div>
         <div class="stat-item"><div class="value">${ECOSYSTEM_STATS.originalRepos}</div><div class="label">Original</div></div>
         <div class="stat-item"><div class="value">${ECOSYSTEM_STATS.forkRepos}</div><div class="label">Forks</div></div>
         <div class="stat-item"><div class="value">${ECOSYSTEM_STATS.productionReady}</div><div class="label">Production</div></div>
         <div class="stat-item"><div class="value">${ECOSYSTEM_STATS.betaProjects}</div><div class="label">Beta</div></div>
         <div class="stat-item"><div class="value">${ECOSYSTEM_STATS.alphaProjects}</div><div class="label">Alpha</div></div>
-      </div><br>Top technologies: <code>${ECOSYSTEM_STATS.topTech.join('</code>, <code>')}</code><br>Published npm packages: <strong>${ECOSYSTEM_STATS.totalNpmPackages}</strong>`;
+      </div><br>⚙️ Top tech: <code>${ECOSYSTEM_STATS.topTech.join('</code>, <code>')}</code><br>📦 npm packages: <strong>${ECOSYSTEM_STATS.totalNpmPackages}</strong>`;
     }
 
-    // Specific repo query
+    // Specific repo
     const repoMatch = Object.keys(REPOS).find(name =>
       msg.includes(name.toLowerCase().replace(/-/g, ' ')) || msg.includes(name.toLowerCase())
     );
     if (repoMatch) {
       const data = REPOS[repoMatch];
-      return `Here's what I know about <strong>${repoMatch}</strong>:${formatRepoCard(repoMatch, data)}<br>View on GitHub: <a href="${data.url}" target="_blank">${data.url}</a>`;
+      return `ℹ️ Info tentang <strong>${repoMatch}</strong>:${formatRepoCard(repoMatch, data)}<br>📖 Lihat di GitHub: <a href="${data.url}" target="_blank">${data.url}</a>`;
     }
 
-    // Trading projects
+    // Trading
     if (/trading|trade|forex|crypto|stock|sniper|quant/.test(msg)) {
       const tradingRepos = Object.entries(REPOS).filter(([, d]) => d.category === 'Trading');
-      let html = `Here are the <strong>${tradingRepos.length} trading projects</strong> in the ecosystem:<br><br>`;
+      let html = `📈 <strong>${tradingRepos.length} trading projects</strong>:<br><br>`;
       tradingRepos.forEach(([name, data]) => { html += formatRepoCard(name, data); });
       return html;
     }
 
     // AI projects
-    if (/\bai\b|agent|llm|machine learning|ml model/.test(msg)) {
+    if (/\bai\b|agent|llm|machine learning|ml model|kecerdasan buatan/.test(msg)) {
       const aiRepos = Object.entries(REPOS).filter(([, d]) =>
         ['AI Gateway', 'AI Hub', 'AI Life', 'AI Research', 'AI Tools', 'Creative AI', 'Health AI', 'Core'].includes(d.category)
       );
-      let html = `Here are the <strong>${aiRepos.length} AI-focused projects</strong>:<br><br>`;
+      let html = `🤖 <strong>${aiRepos.length} AI projects</strong>:<br><br>`;
       aiRepos.forEach(([name, data]) => { html += formatRepoCard(name, data); });
       return html;
     }
 
-    // Security projects
-    if (/security|cyber|hack|pentest|wifi|vulnerability/.test(msg)) {
+    // Security
+    if (/security|cyber|hack|pentest|wifi|vulnerability|keamanan/.test(msg)) {
       const secRepos = Object.entries(REPOS).filter(([, d]) => d.category === 'Security');
-      let html = `Here are the <strong>${secRepos.length} security projects</strong>:<br><br>`;
+      let html = `🔒 <strong>${secRepos.length} security projects</strong>:<br><br>`;
       secRepos.forEach(([name, data]) => { html += formatRepoCard(name, data); });
       return html;
     }
 
     // Tech stack
-    if (/tech|stack|language|framework|tool/.test(msg)) {
+    if (/tech|stack|language|framework|tool|teknologi/.test(msg)) {
       const techCount = {};
       Object.values(REPOS).forEach(r => {
         r.tech.forEach(t => {
@@ -897,43 +1443,30 @@
         });
       });
       const sorted = Object.entries(techCount).sort((a, b) => b[1] - a[1]);
-      let html = `Tech stack distribution across all repos:<br><div class="stats-grid">`;
+      let html = `⚙️ Distribusi tech stack:<br><div class="stats-grid">`;
       sorted.slice(0, 9).forEach(([tech, count]) => {
         html += `<div class="stat-item"><div class="value">${count}</div><div class="label">${tech}</div></div>`;
       });
-      html += `</div><br>Most repos use <code>TypeScript</code> + <code>React</code> on the frontend, with <code>Python</code> or <code>Express</code> on the backend.`;
+      html += `</div><br>Frontend: <code>TypeScript + React</code><br>Backend: <code>Python/FastAPI</code> atau <code>Express</code>`;
       return html;
     }
 
     // Contribute
-    if (/contribute|contributing|help|join|collaborate|open source/.test(msg)) {
-      return `Great that you want to contribute! Here's how:<br><br>
-<strong>1. Start here:</strong> <a href="https://github.com/mulkymalikuldhrs/contribute-to-our-projects" target="_blank">Contributor Hub</a><br>
-<strong>2. Priority projects:</strong> ProxyGateLLM (production), Quant-Nanggroe-AI, AI-MultiColony-Ecosystem<br>
-<strong>3. Good first issues:</strong> <a href="https://github.com/issues?q=org:mulkymalikuldhrs+label:%22good+first+issue%22" target="_blank">Search good first issues</a><br>
-<strong>4. Each repo has</strong> CONTRIBUTING.md with guidelines<br><br>
-Key areas needing help:<br>
-• Frontend/UI improvements (React, Next.js)<br>
-• Backend API development (Python, FastAPI)<br>
-• Documentation and testing<br>
-• Docker and DevOps<br><br>
-All skill levels welcome!`;
+    if (/contribute|contributing|help|join|collaborate|open source|berkontribusi/.test(msg)) {
+      return `🤝 Mantap! Ingin berkontribusi? Berikut caranya:<br><br>
+<strong>1. Repository:</strong> <a href="https://github.com/mulkymalikuldhrs" target="_blank">github.com/mulkymalikuldhrs</a><br>
+<strong>2. Priority projects:</strong> ProxyGateLLM, Quant-Nanggroe-AI, AI-MultiColony-Ecosystem<br>
+<strong>3. Setup Development:</strong> Clone, install dependencies, create feature branch<br>
+<strong>4. Commit & Push:</strong> Follow conventional commits<br>
+<strong>5. Create PR:</strong> Deskripsi jelas + testing<br><br>
+Areas yang butuh bantuan:<br>
+• 🎨 Frontend/UI (React, Next.js)<br>
+• ⚙️ Backend API (Python, FastAPI)<br>
+• 📝 Documentation & Testing<br>
+• 🐳 Docker & DevOps<br><br>
+Semua skill level welcome! 🎉`;
     }
 
-    // Who is Mulky
-    if (/who|about you|about mulky|developer|creator|author/.test(msg)) {
-      return `<strong>Mulky Malikul Dhaher</strong> is an open source developer from North Aceh, Indonesia.<br><br>
-He builds AI-native applications across trading, security, creative tools, and IoT domains. With 33 open source projects, the ecosystem spans:<br>
-• Multi-agent AI systems<br>
-• Quantitative trading platforms<br>
-• Cybersecurity tools<br>
-• Creative content generation<br>
-• IoT and robotics<br><br>
-GitHub: <a href="https://github.com/mulkymalikuldhrs" target="_blank">mulkymalikuldhrs</a><br>
-Contributor Hub: <a href="https://github.com/mulkymalikuldhrs/contribute-to-our-projects" target="_blank">contribute-to-our-projects</a>`;
-    }
-
-    // No local match found - return null to trigger AI call
     return null;
   }
 
@@ -947,21 +1480,28 @@ Contributor Hub: <a href="https://github.com/mulkymalikuldhrs/contribute-to-our-
     showTyping();
     sendBtn.disabled = true;
 
-    // Try local knowledge base first
     const localResponse = generateResponse(text);
 
     if (localResponse) {
       await new Promise(r => setTimeout(r, 600 + Math.random() * 600));
       hideTyping();
-      addMessage(localResponse);
+      addMessage(localResponse, false, true);
+      if (CONFIG.enableTTS) speak(localResponse.replace(/<[^>]*>/g, ''));
       sendBtn.disabled = false;
       return;
     }
 
-    // Use Puter.js AI for complex questions
+    // Use Puter.js AI
     if (puterReady) {
       try {
-        const systemPrompt = `You are Mulky AI Assistant, a friendly and knowledgeable chatbot for the Mulky Malikul Dhaher open source ecosystem (github.com/mulkymalikuldhrs). You have access to information about 33 repos. Be concise, helpful, and enthusiastic. Use HTML formatting for rich responses. Available repos: ${Object.keys(REPOS).join(', ')}. The author is Mulky Malikul Dhaher from North Aceh, Indonesia. Key projects: ProxyGateLLM (most mature, v6.0.0), AI-MultiColony-Ecosystem (5-package monorepo), Quant-Nanggroe-AI (trading OS), cyber-shell-x-nexus (security), mnemosyne (AI hub with 500+ models).`;
+        const systemPrompt = `Kamu adalah Mulky AI Copilot, asisten cerdas untuk ekosistem open source Mulky Malikul Dhaher.
+Kamu bisa membantu dengan:
+- Informasi tentang 33 projects di ekosistem
+- Membuat dan mengelola GitHub issues & pull requests
+- Menganalisis dan memperbaiki kode autonomously
+- Memberikan rekomendasi teknis dan best practices
+
+Selalu responsif, helpful, dan gunakan emoji yang sesuai. Jawab dalam Bahasa Indonesia dengan style casual tapi profesional.`;
 
         const response = await puter.ai.chat(text, {
           model: 'gpt-4o-mini',
@@ -970,47 +1510,94 @@ Contributor Hub: <a href="https://github.com/mulkymalikuldhrs/contribute-to-our-
 
         hideTyping();
 
+        let responseText = '';
         if (response && response.message && response.message.content) {
-          addMessage(response.message.content.replace(/\n/g, '<br>'));
+          responseText = response.message.content;
         } else if (typeof response === 'string') {
-          addMessage(response.replace(/\n/g, '<br>'));
-        } else if (response && typeof response === 'object' && response.toString) {
-          // Sometimes puter.ai.chat returns the text directly
-          const text = response?.message?.content || response?.text || JSON.stringify(response);
-          addMessage(String(text).replace(/\n/g, '<br>'));
-        } else {
-          addMessage("I found some information but couldn't format it properly. Try asking about specific projects!");
+          responseText = response;
+        } else if (response && response.text) {
+          responseText = response.text;
+        }
+
+        if (responseText) {
+          addMessage(responseText.replace(/\n/g, '<br>'), false, true);
+          if (CONFIG.enableTTS) speak(responseText.replace(/<[^>]*>/g, ''));
         }
       } catch (error) {
         hideTyping();
-        console.error('Puter AI error:', error);
-        addMessage("I'm having trouble connecting to the AI right now. Try asking about specific projects like <strong>ProxyGateLLM</strong>, <strong>AI-MultiColony-Ecosystem</strong>, or <strong>Quant-Nanggroe-AI</strong> using the quick buttons above!");
+        console.error('AI error:', error);
+        const fallback = "Maaf, ada kesalahan koneksi AI. Coba tanya tentang specific projects atau gunakan local knowledge base!";
+        addMessage(fallback);
+        if (CONFIG.enableTTS) speak(fallback);
       }
     } else {
-      // Puter not ready - provide a helpful fallback
       hideTyping();
-      addMessage("The AI service is still loading. In the meantime, I can help with specific topics using my local knowledge! Try the quick buttons above or ask about:<br>• <strong>All projects</strong> — list all 33 repos<br>• <strong>Trading</strong> — trading-related projects<br>• <strong>AI projects</strong> — AI-focused repos<br>• <strong>Tech stack</strong> — technology distribution<br>• <strong>Contribute</strong> — how to get involved");
+      const msg = "⏳ AI masih loading... Gunakan quick buttons atau tanya tentang projects tertentu di local knowledge base!";
+      addMessage(msg);
+      if (CONFIG.enableTTS) speak(msg);
     }
 
     sendBtn.disabled = false;
   }
 
-  // Expose to global scope
+  // === EVENT LISTENERS ===
+  settingsBtn.addEventListener('click', toggleSettings);
+
+  clearBtn.addEventListener('click', () => {
+    if (confirm('Hapus semua pesan? (Tidak bisa di-undo)')) {
+      messagesDiv.innerHTML = '';
+    }
+  });
+
+  voiceBtn.addEventListener('click', () => {
+    if (!recognition) {
+      alert('⚠️ Speech Recognition tidak tersedia di browser ini. Gunakan Chrome, Edge, atau Safari.');
+      return;
+    }
+    if (CONFIG.enableSTT) {
+      if (isListening) {
+        recognition.stop();
+      } else {
+        recognition.start();
+      }
+    }
+  });
+
+  attachBtn.addEventListener('click', () => {
+    alert('📎 File upload sedang dalam pengembangan 🚀\nKomingSoon!');
+  });
+
+  chatInput.addEventListener('keypress', (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) {
+      e.preventDefault();
+      sendMessage();
+    }
+  });
+
+  sendBtn.addEventListener('click', sendMessage);
+
+  // Close settings when clicking outside
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.settings-panel') && !e.target.closest('#settingsBtn')) {
+      settingsPanel.classList.remove('open');
+    }
+  });
+
+  // Expose globally
   window.sendMessage = sendMessage;
   window.sendQuick = function(text) {
     chatInput.value = text;
     sendMessage();
   };
+  window.toggleSettings = toggleSettings;
+  window.speakMessage = speakMessage;
+  window.copyToClipboard = copyToClipboard;
 
-  chatInput.addEventListener('keydown', (e) => {
-    if (e.key === 'Enter') sendMessage();
-  });
-
-  // === WELCOME MESSAGE ===
+  // Welcome message
   setTimeout(() => {
-    addMessage(`Welcome to the <strong>Mulky Malikul Dhaher</strong> ecosystem! I'm your AI assistant, powered by <a href="https://puter.com" target="_blank">Puter.js</a> with access to all 33 open source repositories.<br><br>I can help you explore projects, understand architectures, find contribution opportunities, and more. Try the quick buttons below or ask me anything!`);
+    addMessage('👋 Halo! Saya Mulky AI Copilot. Gunakan quick buttons atau ketik pertanyaan Anda. Klik ⚙️ untuk settings & fitur lanjutan!', false, false);
   }, 500);
-
 </script>
+
 </body>
 </html>
