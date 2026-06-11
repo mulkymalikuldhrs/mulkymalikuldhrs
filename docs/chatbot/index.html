@@ -3,1125 +3,707 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mulky AI v8 - Autonomous DevSecOps Agent</title>
+<title>Mulky AI v8.1 — Autonomous DevSecOps Agent</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
-:root {
-  --bg-void: #000408; --bg-deep: #060c18; --bg-panel: #0b1120; --bg-card: #111b2e;
-  --bg-elevated: #162036; --bg-hover: #1a2844;
-  --cyan: #00e5ff; --blue: #3b82f6; --purple: #8b5cf6; --green: #10b981;
-  --red: #ef4444; --orange: #f59e0b; --pink: #ec4899; --teal: #14b8a6;
-  --text-bright: #f1f5f9; --text-main: #cbd5e1; --text-dim: #64748b; --text-muted: #475569;
-  --border: rgba(0, 229, 255, 0.08); --border-active: rgba(0, 229, 255, 0.25);
-  --glow-cyan: 0 0 20px rgba(0,229,255,0.15); --glow-purple: 0 0 20px rgba(139,92,246,0.15);
+:root{
+  --void:#000408;--deep:#060c18;--panel:#0a1120;--card:#0f1a2e;--elevated:#142040;
+  --cyan:#00e5ff;--blue:#3b82f6;--purple:#8b5cf6;--green:#10b981;--red:#ef4444;
+  --orange:#f59e0b;--teal:#14b8a6;--pink:#ec4899;
+  --txt:#f1f5f9;--txt2:#cbd5e1;--dim:#64748b;--mute:#475569;
+  --bdr:rgba(0,229,255,.07);--bdr2:rgba(0,229,255,.2);
 }
-* { margin:0; padding:0; box-sizing:border-box; }
-html,body { width:100%; height:100%; overflow:hidden; font-family:'Inter',system-ui,sans-serif; background:var(--bg-void); color:var(--text-main); }
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',system-ui,sans-serif;background:var(--void);color:var(--txt2)}
 
-/* === LAYOUT === */
-.app { display:grid; grid-template-columns:280px 1fr 320px; grid-template-rows:1fr; height:100vh; }
-.panel { background:var(--bg-panel); display:flex; flex-direction:column; border-right:1px solid var(--border); overflow:hidden; }
-.panel:last-child { border-right:none; border-left:1px solid var(--border); }
-.panel-head { padding:14px 16px; border-bottom:1px solid var(--border); display:flex; align-items:center; gap:10px; background:rgba(0,0,0,0.2); flex-shrink:0; }
-.panel-head h2 { font-size:11px; text-transform:uppercase; letter-spacing:2px; color:var(--cyan); font-weight:800; }
-.panel-body { flex:1; overflow-y:auto; padding:12px; scrollbar-width:thin; scrollbar-color:var(--cyan) transparent; }
-.panel-body::-webkit-scrollbar { width:3px; }
-.panel-body::-webkit-scrollbar-thumb { background:rgba(0,229,255,0.3); border-radius:2px; }
+/* ── GRID ── */
+.app{display:grid;grid-template-columns:260px 1fr 300px;grid-template-rows:48px 1fr;height:100vh}
 
-/* === CENTER CORE === */
-.core { display:flex; flex-direction:column; background:var(--bg-deep); position:relative; }
-.core-head { padding:12px 20px; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; background:rgba(0,0,0,0.3); flex-shrink:0; }
-.orb { width:8px; height:8px; border-radius:50%; background:var(--cyan); box-shadow:0 0 10px var(--cyan); animation:orbPulse 2.5s ease-in-out infinite; }
-@keyframes orbPulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.4;transform:scale(.7)} }
-.orb.offline { background:var(--text-muted); box-shadow:none; animation:none; }
-.orb.processing { background:var(--orange); box-shadow:0 0 10px var(--orange); }
-.orb.error { background:var(--red); box-shadow:0 0 10px var(--red); }
+/* ── TOP BAR ── */
+.topbar{grid-column:1/-1;background:var(--panel);border-bottom:1px solid var(--bdr);display:flex;align-items:center;justify-content:space-between;padding:0 16px;gap:12px;z-index:50}
+.topbar-left{display:flex;align-items:center;gap:10px}
+.topbar-left .orb-dot{width:8px;height:8px;border-radius:50%;background:var(--cyan);box-shadow:0 0 8px var(--cyan);animation:orbP 2.5s ease-in-out infinite}
+@keyframes orbP{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.3;transform:scale(.6)}}
+.topbar-left .orb-dot.off{background:var(--mute);box-shadow:none;animation:none}
+.topbar-left .orb-dot.busy{background:var(--orange);box-shadow:0 0 8px var(--orange)}
+.topbar-left .orb-dot.err{background:var(--red);box-shadow:0 0 8px var(--red)}
+.topbar-title{font-weight:800;font-size:13px;color:var(--cyan);letter-spacing:-.3px}
+.topbar-sub{font-size:9px;color:var(--dim)}
+.topbar-center{display:flex;gap:4px;align-items:center}
+.topbar-center .swarm-dot{width:6px;height:6px;border-radius:50%;background:var(--mute);transition:.3s}
+.topbar-center .swarm-dot.on{background:var(--green);box-shadow:0 0 4px var(--green)}
+.topbar-center .swarm-dot.err{background:var(--red)}
+.topbar-right{display:flex;align-items:center;gap:6px}
+.gh-status{font-size:10px;color:var(--dim);display:flex;align-items:center;gap:4px}
+.gh-status.connected{color:var(--green)}
 
-.chat-area { flex:1; overflow-y:auto; padding:20px; display:flex; flex-direction:column; gap:16px; scrollbar-width:thin; scrollbar-color:rgba(0,229,255,0.15) transparent; }
-.chat-area::-webkit-scrollbar { width:5px; }
-.chat-area::-webkit-scrollbar-thumb { background:rgba(0,229,255,0.15); border-radius:3px; }
+/* ── BUTTONS ── */
+.btn{padding:6px 12px;border-radius:5px;border:1px solid var(--bdr);background:rgba(0,229,255,.04);color:var(--txt2);font-size:10px;font-family:'Inter';cursor:pointer;display:flex;align-items:center;gap:5px;transition:.2s;font-weight:500;white-space:nowrap}
+.btn:hover{background:rgba(0,229,255,.12);border-color:var(--cyan);color:var(--cyan)}
+.btn.primary{background:rgba(0,229,255,.1);border-color:rgba(0,229,255,.25);color:var(--cyan)}
+.btn.danger{border-color:rgba(239,68,68,.25);color:var(--red)}
+.btn.gh-login{background:#238636;border-color:#2ea043;color:#fff;font-weight:600;padding:5px 14px;border-radius:4px}
+.btn.gh-login:hover{background:#2ea043}
+.btn.gh-login.connected{background:var(--card);border-color:var(--bdr2);color:var(--cyan)}
+.btn.icon-btn{padding:5px 8px;width:auto}
 
-.input-bar { padding:16px 20px; background:rgba(0,0,0,0.4); border-top:1px solid var(--border); flex-shrink:0; }
-.input-wrap { display:flex; background:var(--bg-card); border:1px solid var(--border); border-radius:10px; padding:3px; transition:all .25s; }
-.input-wrap:focus-within { border-color:var(--cyan); box-shadow:var(--glow-cyan); }
-.input-wrap textarea { flex:1; background:none; border:none; color:var(--text-bright); padding:10px 14px; font-family:'Inter'; font-size:13px; resize:none; outline:none; line-height:1.5; }
-.input-wrap textarea::placeholder { color:var(--text-muted); }
-.send-btn { background:linear-gradient(135deg,var(--cyan),var(--blue)); color:#000; border:none; border-radius:7px; width:40px; font-weight:800; cursor:pointer; display:flex; align-items:center; justify-content:center; transition:.2s; font-size:14px; }
-.send-btn:hover { transform:scale(1.08); box-shadow:0 0 12px var(--cyan); }
-.send-btn:disabled { opacity:.4; cursor:not-allowed; transform:none; }
+/* ── PANELS ── */
+.panel{background:var(--panel);display:flex;flex-direction:column;overflow:hidden;border-right:1px solid var(--bdr)}
+.panel.rgt{border-right:none;border-left:1px solid var(--bdr)}
+.panel-head{padding:10px 14px;border-bottom:1px solid var(--bdr);display:flex;align-items:center;gap:8px;background:rgba(0,0,0,.2);flex-shrink:0}
+.panel-head h2{font-size:10px;text-transform:uppercase;letter-spacing:2px;color:var(--cyan);font-weight:800}
+.panel-body{flex:1;overflow-y:auto;padding:10px;scrollbar-width:thin;scrollbar-color:rgba(0,229,255,.2) transparent}
+.panel-body::-webkit-scrollbar{width:3px}
+.panel-body::-webkit-scrollbar-thumb{background:rgba(0,229,255,.2);border-radius:2px}
 
-/* === COMPONENTS === */
-.card { background:var(--bg-card); border:1px solid var(--border); border-radius:8px; padding:12px; margin-bottom:10px; }
-.card-title { font-size:9px; text-transform:uppercase; letter-spacing:1.5px; color:var(--orange); font-weight:800; margin-bottom:8px; }
+/* ── CENTER ── */
+.core{display:flex;flex-direction:column;background:var(--deep);position:relative}
+.chat-area{flex:1;overflow-y:auto;padding:20px 24px;display:flex;flex-direction:column;gap:14px;scrollbar-width:thin;scrollbar-color:rgba(0,229,255,.1) transparent}
+.chat-area::-webkit-scrollbar{width:5px}
+.chat-area::-webkit-scrollbar-thumb{background:rgba(0,229,255,.1);border-radius:3px}
 
-.btn { width:100%; padding:9px 12px; border-radius:6px; border:1px solid var(--border); background:rgba(0,229,255,0.04); color:var(--text-main); font-size:11px; font-family:'Inter'; cursor:pointer; display:flex; align-items:center; gap:8px; transition:.2s; margin-bottom:5px; font-weight:500; }
-.btn:hover { background:rgba(0,229,255,0.12); border-color:var(--cyan); color:var(--cyan); }
-.btn.primary { background:rgba(0,229,255,0.1); border-color:rgba(0,229,255,0.3); color:var(--cyan); }
-.btn.danger { border-color:rgba(239,68,68,0.3); color:var(--red); background:rgba(239,68,68,0.05); }
-.btn.danger:hover { background:rgba(239,68,68,0.15); }
-.btn:disabled { opacity:.3; cursor:not-allowed; }
+.input-bar{padding:14px 20px;background:rgba(0,0,0,.35);border-top:1px solid var(--bdr);flex-shrink:0}
+.input-wrap{display:flex;background:var(--card);border:1px solid var(--bdr);border-radius:10px;padding:3px;transition:.25s}
+.input-wrap:focus-within{border-color:var(--cyan);box-shadow:0 0 16px rgba(0,229,255,.1)}
+.input-wrap textarea{flex:1;background:none;border:none;color:var(--txt);padding:10px 14px;font-family:'Inter';font-size:13px;resize:none;outline:none;line-height:1.5}
+.input-wrap textarea::placeholder{color:var(--mute)}
+.send-btn{background:linear-gradient(135deg,var(--cyan),var(--blue));color:#000;border:none;border-radius:7px;width:40px;font-weight:800;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:.2s;font-size:14px}
+.send-btn:hover{transform:scale(1.08);box-shadow:0 0 12px var(--cyan)}
+.send-btn:disabled{opacity:.3;cursor:not-allowed;transform:none}
 
-.field { width:100%; background:var(--bg-void); border:1px solid var(--border); border-radius:6px; padding:8px 10px; color:var(--text-bright); font-size:11px; outline:none; margin-bottom:6px; font-family:'JetBrains Mono'; transition:.2s; }
-.field:focus { border-color:var(--cyan); }
-.field::placeholder { color:var(--text-muted); }
+/* ── COMPONENTS ── */
+.card{background:var(--card);border:1px solid var(--bdr);border-radius:7px;padding:10px;margin-bottom:8px}
+.card-t{font-size:8px;text-transform:uppercase;letter-spacing:1.5px;color:var(--orange);font-weight:800;margin-bottom:6px}
+.field{width:100%;background:var(--void);border:1px solid var(--bdr);border-radius:5px;padding:7px 10px;color:var(--txt);font-size:11px;outline:none;margin-bottom:5px;font-family:'JetBrains Mono';transition:.2s}
+.field:focus{border-color:var(--cyan)}
+.field::placeholder{color:var(--mute)}
 
-/* === MESSAGES === */
-.msg { display:flex; gap:10px; animation:msgIn .3s ease; }
-@keyframes msgIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:translateY(0)} }
-.msg-icon { width:28px; height:28px; border-radius:6px; display:flex; align-items:center; justify-content:center; font-size:12px; flex-shrink:0; }
-.msg.user .msg-icon { background:var(--purple); color:#fff; }
-.msg.agent .msg-icon { background:var(--cyan); color:#000; }
-.msg.system .msg-icon { background:var(--blue); color:#fff; }
-.msg.github .msg-icon { background:#fff; color:#000; }
-.msg.error .msg-icon { background:var(--red); color:#fff; }
-.msg.success .msg-icon { background:var(--green); color:#fff; }
-.msg.swarm .msg-icon { background:var(--teal); color:#000; }
+/* ── MESSAGES ── */
+.msg{display:flex;gap:10px;animation:mIn .3s ease}
+@keyframes mIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.msg-ic{width:26px;height:26px;border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:11px;flex-shrink:0}
+.msg.user .msg-ic{background:var(--purple);color:#fff}
+.msg.agent .msg-ic{background:var(--cyan);color:#000}
+.msg.system .msg-ic{background:var(--blue);color:#fff}
+.msg.github .msg-ic{background:#fff;color:#000}
+.msg.error .msg-ic{background:var(--red);color:#fff}
+.msg.success .msg-ic{background:var(--green);color:#fff}
+.msg.swarm .msg-ic{background:var(--teal);color:#000}
+.msg-bd{flex:1;background:var(--card);border-radius:0 10px 10px 10px;padding:10px 14px;border:1px solid var(--bdr);font-size:12px;line-height:1.7}
+.msg.agent .msg-bd{border-color:rgba(0,229,255,.12)}
+.msg.error .msg-bd{border-color:rgba(239,68,68,.15);background:rgba(239,68,68,.03)}
+.msg.success .msg-bd{border-color:rgba(16,185,129,.15);background:rgba(16,185,129,.03)}
+.msg-sw{font-size:9px;color:var(--dim);margin-bottom:3px;display:flex;gap:6px}
+.msg-bd p{margin-bottom:5px}.msg-bd p:last-child{margin-bottom:0}
+.msg-bd strong{color:var(--cyan);font-weight:600}
+.msg-bd code{font-family:'JetBrains Mono';background:rgba(0,229,255,.07);padding:1px 5px;border-radius:3px;font-size:10px;color:var(--orange)}
+.msg-bd pre{background:var(--void);padding:10px;border-radius:5px;overflow-x:auto;margin:5px 0;border:1px solid var(--bdr)}
+.msg-bd pre code{background:none;padding:0;color:var(--txt2)}
 
-.msg-body { flex:1; background:var(--bg-card); border-radius:0 10px 10px 10px; padding:10px 14px; border:1px solid var(--border); font-size:12.5px; line-height:1.7; }
-.msg.agent .msg-body { border-color:rgba(0,229,255,0.15); }
-.msg.error .msg-body { border-color:rgba(239,68,68,0.2); background:rgba(239,68,68,0.04); }
-.msg.success .msg-body { border-color:rgba(16,185,129,0.2); background:rgba(16,185,129,0.04); }
+/* ── STATS ── */
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-bottom:8px}
+.stat{background:var(--void);border:1px solid var(--bdr);border-radius:5px;padding:7px;text-align:center}
+.stat-v{font-size:15px;font-weight:800;color:var(--cyan);font-family:'JetBrains Mono'}
+.stat-l{font-size:7px;color:var(--dim);text-transform:uppercase;letter-spacing:1px;margin-top:1px}
 
-.msg-meta { font-size:9px; color:var(--text-muted); margin-bottom:4px; display:flex; gap:8px; }
-.msg-text p { margin-bottom:6px; }
-.msg-text p:last-child { margin-bottom:0; }
-.msg-text strong { color:var(--cyan); font-weight:600; }
-.msg-text code { font-family:'JetBrains Mono'; background:rgba(0,229,255,0.08); padding:1px 5px; border-radius:3px; font-size:11px; color:var(--orange); }
-.msg-text pre { background:var(--bg-void); padding:10px; border-radius:5px; overflow-x:auto; margin:6px 0; border:1px solid var(--border); }
-.msg-text pre code { background:none; padding:0; color:var(--text-main); }
+/* ── BRANCH ROWS ── */
+.br-row{display:flex;justify-content:space-between;align-items:center;font-size:9px;padding:4px 0;border-bottom:1px solid var(--bdr)}
+.br-name{font-family:'JetBrains Mono';color:var(--dim);max-width:150px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.badge{padding:1px 5px;border-radius:3px;font-size:7px;font-weight:800;text-transform:uppercase;letter-spacing:.3px;cursor:default}
+.badge.ok{background:rgba(16,185,129,.08);color:var(--green)}
+.badge.fail{background:rgba(239,68,68,.08);color:var(--red);cursor:pointer}
+.badge.stale{background:rgba(245,158,11,.08);color:var(--orange)}
 
-/* === STAT GRID === */
-.stats { display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:10px; }
-.stat { background:var(--bg-void); border:1px solid var(--border); border-radius:6px; padding:8px; text-align:center; }
-.stat-val { font-size:16px; font-weight:800; color:var(--cyan); font-family:'JetBrains Mono'; }
-.stat-lbl { font-size:8px; color:var(--text-dim); text-transform:uppercase; letter-spacing:1px; margin-top:2px; }
+/* ── MEM ── */
+.mem{font-size:9px;padding:5px 7px;border-left:2px solid var(--cyan);background:rgba(0,229,255,.02);margin-bottom:2px;font-family:'JetBrains Mono';color:var(--dim);line-height:1.4}
 
-/* === MEMORY === */
-.mem-item { font-size:10px; padding:6px 8px; border-left:2px solid var(--cyan); background:rgba(0,229,255,0.02); margin-bottom:3px; font-family:'JetBrains Mono'; color:var(--text-dim); line-height:1.4; }
+/* ── LOGIN MODAL ── */
+.modal-bg{position:fixed;inset:0;background:rgba(0,4,8,.85);z-index:200;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.modal-bg.show{display:flex}
+.modal{background:var(--panel);border:1px solid var(--bdr2);border-radius:14px;padding:32px;width:380px;box-shadow:0 0 50px rgba(0,229,255,.06)}
+.modal h2{font-size:16px;font-weight:800;color:var(--cyan);margin-bottom:3px}
+.modal p{font-size:11px;color:var(--dim);margin-bottom:16px;line-height:1.5}
+.modal .field{font-size:12px;padding:10px;text-align:center}
+.modal .close-modal{position:absolute;top:12px;right:12px;background:none;border:none;color:var(--dim);cursor:pointer;font-size:16px}
+.modal-note{font-size:8px;color:var(--mute);line-height:1.5;margin-top:12px;text-align:center}
 
-/* === BRANCH MAP === */
-.branch-row { display:flex; justify-content:space-between; align-items:center; font-size:10px; padding:5px 0; border-bottom:1px solid var(--border); }
-.branch-name { font-family:'JetBrains Mono'; color:var(--text-dim); max-width:160px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
-.badge { padding:2px 6px; border-radius:3px; font-size:8px; font-weight:800; text-transform:uppercase; letter-spacing:.5px; }
-.badge.ok { background:rgba(16,185,129,0.1); color:var(--green); }
-.badge.fail { background:rgba(239,68,68,0.1); color:var(--red); cursor:pointer; }
-.badge.stale { background:rgba(245,158,11,0.1); color:var(--orange); }
-.badge.merged { background:rgba(139,92,246,0.1); color:var(--purple); }
+/* ── WELCOME SCREEN (first visit, no auth) ── */
+.welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;text-align:center;flex:1}
+.welcome h1{font-size:28px;font-weight:900;color:var(--cyan);margin-bottom:6px;letter-spacing:-1px}
+.welcome p{font-size:13px;color:var(--dim);max-width:500px;line-height:1.7;margin-bottom:20px}
+.welcome .feat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;width:100%;max-width:460px;margin-bottom:24px;text-align:left}
+.welcome .feat{background:var(--card);border:1px solid var(--bdr);border-radius:6px;padding:10px 12px}
+.welcome .feat i{color:var(--cyan);margin-right:6px;font-size:11px}
+.welcome .feat span{font-size:10px;color:var(--txt2)}
 
-/* === SWARM INDICATOR === */
-.swarm-grid { display:grid; grid-template-columns:1fr 1fr; gap:4px; margin-bottom:10px; }
-.agent-card { background:var(--bg-void); border:1px solid var(--border); border-radius:5px; padding:6px 8px; display:flex; align-items:center; gap:6px; font-size:9px; }
-.agent-dot { width:6px; height:6px; border-radius:50%; flex-shrink:0; }
-.agent-dot.idle { background:var(--text-muted); }
-.agent-dot.active { background:var(--green); box-shadow:0 0 6px var(--green); }
-.agent-dot.error { background:var(--red); }
-
-/* === AUTH SCREEN === */
-.auth-overlay { position:fixed; inset:0; background:var(--bg-void); z-index:1000; display:flex; align-items:center; justify-content:center; }
-.auth-card { background:var(--bg-panel); border:1px solid var(--border-active); border-radius:16px; padding:40px; width:420px; text-align:center; box-shadow:0 0 60px rgba(0,229,255,0.08); }
-.auth-card h1 { font-size:20px; font-weight:900; color:var(--cyan); margin-bottom:4px; letter-spacing:-0.5px; }
-.auth-card p { font-size:12px; color:var(--text-dim); margin-bottom:24px; line-height:1.6; }
-.auth-card .field { text-align:center; font-size:13px; padding:12px; }
-.auth-divider { display:flex; align-items:center; gap:12px; margin:16px 0; color:var(--text-muted); font-size:10px; }
-.auth-divider::before,.auth-divider::after { content:''; flex:1; height:1px; background:var(--border); }
-.gh-login-btn { width:100%; padding:12px; border-radius:8px; border:1px solid rgba(255,255,255,0.15); background:#24292e; color:#fff; font-size:13px; font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:10px; transition:.2s; font-family:'Inter'; margin-bottom:10px; }
-.gh-login-btn:hover { background:#2f363d; border-color:rgba(255,255,255,0.25); }
-.gh-login-btn i { font-size:16px; }
-.device-code-box { background:var(--bg-void); border:2px dashed var(--cyan); border-radius:8px; padding:16px; margin:12px 0; }
-.device-code { font-family:'JetBrains Mono'; font-size:22px; font-weight:800; color:var(--cyan); letter-spacing:4px; }
-.auth-note { font-size:9px; color:var(--text-muted); line-height:1.5; margin-top:12px; }
-
-/* === RESPONSIVE === */
-@media(max-width:1100px) {
-  .app { grid-template-columns:1fr; }
-  .panel { display:none; }
-  .panel.mobile-show { display:flex; position:fixed; top:0; left:0; width:100%; height:100%; z-index:500; }
-}
+/* ── RESPONSIVE ── */
+@media(max-width:1000px){.app{grid-template-columns:1fr}.panel,.panel.rgt{display:none}}
 </style>
 </head>
 <body>
 
-<!-- AUTH OVERLAY -->
-<div class="auth-overlay" id="authOverlay">
-  <div class="auth-card">
-    <div style="font-size:32px;margin-bottom:8px;"><i class="fas fa-shield-halved" style="color:var(--cyan)"></i></div>
-    <h1>MULKY AI v8</h1>
-    <p>Autonomous DevSecOps Agent System<br>Secure GitHub Integration</p>
-
-    <button class="gh-login-btn" id="btnOAuthLogin" onclick="Auth.startDeviceFlow()">
-      <i class="fab fa-github"></i> Sign in with GitHub
-    </button>
-
-    <div class="auth-divider">or use Personal Access Token</div>
-
-    <input type="password" class="field" id="inputPAT" placeholder="ghp_xxxx or github_pat_xxxx">
-    <input type="text" class="field" id="inputRepo" placeholder="owner/repo" value="mulkymalikuldhrs/mulkymalikuldhrs">
-    <button class="btn primary" style="margin-top:4px" onclick="Auth.loginWithPAT()"><i class="fas fa-key"></i> Connect with PAT</button>
-
-    <div id="deviceFlowArea" style="display:none;">
-      <div class="auth-divider">Device Authorization</div>
-      <div class="device-code-box">
-        <div style="font-size:9px;color:var(--text-dim);margin-bottom:6px;">Enter this code at</div>
-        <div style="color:var(--cyan);font-size:11px;margin-bottom:6px;">github.com/login/device</div>
-        <div class="device-code" id="deviceCode">------</div>
+<div class="app">
+  <!-- ═══ TOP BAR ═══ -->
+  <div class="topbar">
+    <div class="topbar-left">
+      <div class="orb-dot" id="mainOrb"></div>
+      <div>
+        <div class="topbar-title">MULKY AI v8.1</div>
+        <div class="topbar-sub" id="statusText">Autonomous DevSecOps Agent</div>
       </div>
-      <div style="font-size:10px;color:var(--orange);" id="deviceStatus">Waiting for authorization...</div>
     </div>
-
-    <div class="auth-note">
-      <i class="fas fa-lock"></i> Tokens are stored in session only. Never committed to code.<br>
-      Non-owners: repo will be auto-forked. Contributions made via PR.
+    <div class="topbar-center" title="Swarm Agents">
+      <span style="font-size:8px;color:var(--dim);margin-right:4px;">SWARM</span>
+      <div class="swarm-dot" id="sd-scan" title="Scanner"></div>
+      <div class="swarm-dot" id="sd-heal" title="Healer"></div>
+      <div class="swarm-dot" id="sd-write" title="Writer"></div>
+      <div class="swarm-dot" id="sd-merge" title="Merger"></div>
+      <div class="swarm-dot" id="sd-arch" title="Architect"></div>
+      <div class="swarm-dot" id="sd-sent" title="Sentinel"></div>
+    </div>
+    <div class="topbar-right">
+      <div class="gh-status" id="ghStatus"><i class="fab fa-github"></i> <span>Not connected</span></div>
+      <button class="btn icon-btn" onclick="App.saveState()" title="Save State (Ctrl+S)"><i class="fas fa-cloud-arrow-up"></i></button>
+      <button class="btn icon-btn" onclick="App.loadState()" title="Load State (Ctrl+L)"><i class="fas fa-cloud-arrow-down"></i></button>
+      <button class="btn gh-login" id="ghLoginBtn" onclick="App.toggleLogin()"><i class="fab fa-github"></i> Connect GitHub</button>
     </div>
   </div>
-</div>
 
-<!-- MAIN APP -->
-<div class="app" id="mainApp" style="display:none;">
-
-  <!-- LEFT: Control -->
+  <!-- ═══ LEFT: COMMAND ═══ -->
   <div class="panel">
-    <div class="panel-head">
-      <i class="fas fa-satellite-dish" style="color:var(--cyan)"></i>
-      <h2>Command</h2>
-    </div>
+    <div class="panel-head"><i class="fas fa-satellite-dish" style="color:var(--cyan);font-size:10px"></i><h2>Command</h2></div>
     <div class="panel-body">
 
       <div class="card">
-        <div class="card-title"><i class="fas fa-user-shield"></i> Identity</div>
-        <div style="font-size:11px;color:var(--text-dim);margin-bottom:6px;" id="userIdentity">Not connected</div>
-        <div style="font-size:10px;color:var(--text-muted);" id="repoTarget">---</div>
-        <button class="btn danger" style="margin-top:6px" onclick="Auth.logout()"><i class="fas fa-right-from-bracket"></i> Disconnect</button>
-      </div>
-
-      <div class="card">
-        <div class="card-title"><i class="fas fa-robot"></i> Swarm Agents</div>
-        <div class="swarm-grid" id="swarmGrid">
-          <div class="agent-card"><div class="agent-dot idle" id="dot-scanner"></div> Scanner</div>
-          <div class="agent-card"><div class="agent-dot idle" id="dot-healer"></div> Healer</div>
-          <div class="agent-card"><div class="agent-dot idle" id="dot-writer"></div> Writer</div>
-          <div class="agent-card"><div class="agent-dot idle" id="dot-merger"></div> Merger</div>
-          <div class="agent-card"><div class="agent-dot idle" id="dot-architect"></div> Architect</div>
-          <div class="agent-card"><div class="agent-dot idle" id="dot-sentinel"></div> Sentinel</div>
-        </div>
-      </div>
-
-      <div class="card">
-        <div class="card-title"><i class="fas fa-bolt"></i> Autonomous Ops</div>
+        <div class="card-t"><i class="fas fa-robot"></i> Swarm Operations</div>
         <button class="btn primary" onclick="Swarm.fullHeal()"><i class="fas fa-heart-pulse"></i> Full Repository Heal</button>
         <button class="btn" onclick="Swarm.scanAll()"><i class="fas fa-radar"></i> Deep Scan All Repos</button>
         <button class="btn" onclick="Swarm.scanBranches()"><i class="fas fa-code-branch"></i> Scan Branches</button>
         <button class="btn" onclick="Swarm.fixIssues()"><i class="fas fa-wrench"></i> Auto-Fix Issues</button>
         <button class="btn" onclick="Swarm.selfUpgrade()"><i class="fas fa-arrow-up-right-dots"></i> Self-Upgrade</button>
-        <button class="btn" onclick="Swarm.learnFromRepo()"><i class="fas fa-brain"></i> Cross-Repo Learn</button>
         <button class="btn danger" onclick="Swarm.mergeAllClean()"><i class="fas fa-code-merge"></i> Merge All Clean</button>
       </div>
 
       <div class="card">
-        <div class="card-title"><i class="fas fa-database"></i> Cross-Repo</div>
+        <div class="card-t"><i class="fas fa-database"></i> Cross-Repo Learning</div>
         <input type="text" class="field" id="inputLearnRepo" placeholder="owner/repo to learn from">
-        <button class="btn" onclick="Swarm.learnFromRepo()"><i class="fas fa-graduation-cap"></i> Ingest Architecture</button>
+        <button class="btn" onclick="Swarm.learnFromRepo()"><i class="fas fa-brain"></i> Ingest Architecture</button>
+      </div>
+
+      <div class="card" id="ghOpsCard" style="display:none">
+        <div class="card-t"><i class="fab fa-github"></i> GitHub Operations</div>
+        <div style="font-size:10px;color:var(--dim);margin-bottom:6px" id="ghIdentity">---</div>
+        <button class="btn" onclick="App.disconnect()"><i class="fas fa-right-from-bracket"></i> Disconnect</button>
       </div>
 
     </div>
   </div>
 
-  <!-- CENTER: Chat -->
+  <!-- ═══ CENTER: CHAT ═══ -->
   <div class="core">
-    <div class="core-head">
-      <div style="display:flex;align-items:center;gap:10px;">
-        <div class="orb" id="mainOrb"></div>
-        <div>
-          <div style="font-weight:800;font-size:13px;letter-spacing:-0.3px;">MULKY AI v8</div>
-          <div style="font-size:9px;color:var(--text-dim)" id="statusText">Autonomous DevSecOps Agent System</div>
+    <div class="chat-area" id="chatLog">
+      <!-- Welcome shown on first load -->
+      <div class="welcome" id="welcomeBlock">
+        <h1>Mulky AI v8.1</h1>
+        <p>Autonomous DevSecOps Agent System with Swarm Intelligence. Chat with me to get started — no login required. Connect GitHub for full repository operations.</p>
+        <div class="feat-grid">
+          <div class="feat"><i class="fas fa-radar"></i><span>Deep Repo Scanning</span></div>
+          <div class="feat"><i class="fas fa-heart-pulse"></i><span>Auto-Heal CI Failures</span></div>
+          <div class="feat"><i class="fas fa-wrench"></i><span>Auto-Fix Issues</span></div>
+          <div class="feat"><i class="fas fa-code-merge"></i><span>Branch Consolidation</span></div>
+          <div class="feat"><i class="fas fa-arrow-up-right-dots"></i><span>Self-Upgrade</span></div>
+          <div class="feat"><i class="fas fa-brain"></i><span>Cross-Repo Learning</span></div>
+          <div class="feat"><i class="fas fa-shield-halved"></i><span>Secure OAuth Login</span></div>
+          <div class="feat"><i class="fas fa-bug"></i><span>Swarm Intelligence</span></div>
         </div>
-      </div>
-      <div style="display:flex;gap:6px;">
-        <button class="btn" style="width:auto;margin:0;padding:5px 10px;" onclick="Memory.save()" title="Save State"><i class="fas fa-cloud-arrow-up"></i></button>
-        <button class="btn" style="width:auto;margin:0;padding:5px 10px;" onclick="Memory.load()" title="Load State"><i class="fas fa-cloud-arrow-down"></i></button>
-        <button class="btn" style="width:auto;margin:0;padding:5px 10px;" onclick="Memory.exportLog()" title="Export Changelog"><i class="fas fa-file-export"></i></button>
+        <p style="font-size:11px;color:var(--mute)">Type a message below to start chatting. Click <strong style="color:var(--green)">Connect GitHub</strong> in the top-right for repository operations.</p>
       </div>
     </div>
-    <div class="chat-area" id="chatLog"></div>
     <div class="input-bar">
       <div class="input-wrap">
-        <textarea id="userInput" rows="1" placeholder="Initiate protocol... (Enter to send, Shift+Enter for newline)"></textarea>
+        <textarea id="userInput" rows="1" placeholder="Chat with Mulky AI... (Enter to send, Shift+Enter for new line)"></textarea>
         <button class="send-btn" id="sendBtn" onclick="Chat.send()"><i class="fas fa-bolt"></i></button>
       </div>
     </div>
   </div>
 
-  <!-- RIGHT: Telemetry -->
-  <div class="panel">
-    <div class="panel-head">
-      <i class="fas fa-chart-line" style="color:var(--cyan)"></i>
-      <h2>Telemetry</h2>
-    </div>
+  <!-- ═══ RIGHT: TELEMETRY ═══ -->
+  <div class="panel rgt">
+    <div class="panel-head"><i class="fas fa-chart-line" style="color:var(--cyan);font-size:10px"></i><h2>Telemetry</h2></div>
     <div class="panel-body">
 
       <div class="stats">
-        <div class="stat"><div class="stat-val" id="sRepos">0</div><div class="stat-lbl">Repos</div></div>
-        <div class="stat"><div class="stat-val" id="sBranches">0</div><div class="stat-lbl">Branches</div></div>
-        <div class="stat"><div class="stat-val" id="sIssues">0</div><div class="stat-lbl">Issues</div></div>
-        <div class="stat"><div class="stat-val" id="sActions">0</div><div class="stat-lbl">Actions</div></div>
+        <div class="stat"><div class="stat-v" id="sRepos">—</div><div class="stat-l">Repos</div></div>
+        <div class="stat"><div class="stat-v" id="sBranch">—</div><div class="stat-l">Branches</div></div>
+        <div class="stat"><div class="stat-v" id="sIssues">—</div><div class="stat-l">Issues</div></div>
+        <div class="stat"><div class="stat-v" id="sOps">0</div><div class="stat-l">Ops</div></div>
       </div>
 
-      <div class="card" style="max-height:180px;overflow-y:auto;">
-        <div class="card-title"><i class="fas fa-brain"></i> Active Memory</div>
-        <div id="memoryLog"></div>
+      <div class="card" style="max-height:160px;overflow-y:auto">
+        <div class="card-t"><i class="fas fa-brain"></i> Memory</div>
+        <div id="memLog"></div>
       </div>
 
-      <div class="card" style="max-height:300px;overflow-y:auto;">
-        <div class="card-title"><i class="fas fa-code-branch"></i> Branch Status</div>
-        <div id="branchMap"></div>
+      <div class="card" style="max-height:240px;overflow-y:auto">
+        <div class="card-t"><i class="fas fa-code-branch"></i> Branch Map</div>
+        <div id="branchMap"><div style="font-size:9px;color:var(--mute)">Connect GitHub to see branches</div></div>
       </div>
 
-      <div class="card" style="max-height:200px;overflow-y:auto;">
-        <div class="card-title"><i class="fas fa-scroll"></i> Changelog</div>
-        <div id="changelogLog" style="font-size:9px;font-family:'JetBrains Mono';color:var(--text-dim);line-height:1.5;"></div>
+      <div class="card" style="max-height:160px;overflow-y:auto">
+        <div class="card-t"><i class="fas fa-scroll"></i> Changelog</div>
+        <div id="clLog" style="font-size:8px;font-family:'JetBrains Mono';color:var(--dim);line-height:1.4"></div>
       </div>
 
     </div>
+  </div>
+</div>
+
+<!-- ═══ LOGIN MODAL ═══ -->
+<div class="modal-bg" id="loginModal">
+  <div class="modal" style="position:relative">
+    <button class="close-modal" onclick="App.toggleLogin()"><i class="fas fa-xmark"></i></button>
+    <div style="text-align:center;margin-bottom:16px"><i class="fab fa-github" style="font-size:28px;color:var(--txt)"></i></div>
+    <h2>Connect GitHub</h2>
+    <p>Authenticate to enable repository operations. Non-owners will auto-fork and contribute via PRs.</p>
+
+    <div style="margin-bottom:12px">
+      <input type="text" class="field" id="inputRepo" placeholder="owner/repo" value="mulkymalikuldhrs/mulkymalikuldhrs" style="text-align:left">
+    </div>
+
+    <button class="btn gh-login" style="width:100%;justify-content:center;padding:10px;margin-bottom:10px;font-size:12px" onclick="Auth.loginPAT()">
+      <i class="fab fa-github"></i> Sign in with Personal Access Token
+    </button>
+
+    <div style="display:flex;align-items:center;gap:8px;margin:10px 0;color:var(--mute);font-size:9px">
+      <div style="flex:1;height:1px;background:var(--bdr)"></div>OR<div style="flex:1;height:1px;background:var(--bdr)"></div>
+    </div>
+
+    <input type="password" class="field" id="inputPAT" placeholder="ghp_xxxx or github_pat_xxxx" style="text-align:left;font-size:11px">
+    <button class="btn primary" style="width:100%;justify-content:center;margin-top:4px" onclick="Auth.loginPAT()"><i class="fas fa-key"></i> Connect with PAT</button>
+
+    <div class="modal-note"><i class="fas fa-lock" style="color:var(--cyan)"></i> Tokens stored in session only. Never committed to code.<br>Non-owners: repo will be auto-forked. Contributions via PR.</div>
   </div>
 </div>
 
 <script src="https://js.puter.com/v2/"></script>
 <script>
 /* ==========================================================================
-   MULKY AI v8 — AUTONOMOUS DEVSECOPS AGENT SYSTEM
-   Architecture: Secure Auth + Swarm Intelligence + Persistent Memory
+   MULKY AI v8.1 — AUTONOMOUS DEVSECOPS AGENT SYSTEM
+   Chat-first UX · GitHub login optional · Swarm Intelligence
    ========================================================================== */
 
-// ─── UTILITIES ───────────────────────────────────────────────────────────
 const $=id=>document.getElementById(id);
-const chatLog=$('chatLog');
 const NOW=()=>new Date().toISOString();
 const TS=()=>new Date().toLocaleTimeString();
+const chatLog=$('chatLog');
 
-function setOrb(state){
-  const orb=$('mainOrb');
-  orb.className='orb'+(state?' '+state:'');
-  const labels={offline:'Disconnected','':'Online',processing:'Processing...',error:'Error'};
-  $('statusText').textContent=labels[state]||'Online';
+// ── STATE ─────────────────────────────────────────────────────────────────
+const S={
+  token:'',user:null,repo:'',origRepo:'',isFork:false,
+  mem:{short:[],long:[]},cl:[],stats:{repos:0,branches:0,issues:0},
+  history:[],busy:false,authed:false
+};
+
+// ── ORB ───────────────────────────────────────────────────────────────────
+function setOrb(s){
+  const o=$('mainOrb');
+  o.className='orb-dot'+(s?' '+s:'');
+  $('statusText').textContent={off:'Disconnected',busy:'Processing...',err:'Error'}[s]||'Autonomous DevSecOps Agent';
 }
 
+// ── MESSAGES ──────────────────────────────────────────────────────────────
+const icons={user:'fa-user',agent:'fa-robot',system:'fa-server',github:'fa-github',error:'fa-triangle-exclamation',success:'fa-check-circle',swarm:'fa-bug'};
 function addMsg(role,text){
-  const icons={user:'fa-user',agent:'fa-robot',system:'fa-server',github:'fa-github',error:'fa-triangle-exclamation',success:'fa-check-circle',swarm:'fa-bug'};
-  const d=document.createElement('div');
-  d.className=`msg ${role}`;
-  const parsed=text
+  // Remove welcome block on first message
+  const wb=$('welcomeBlock');
+  if(wb)wb.remove();
+
+  const d=document.createElement('div');d.className=`msg ${role}`;
+  const h=text
     .replace(/```(\w*)\n([\s\S]*?)```/g,'<pre><code>$2</code></pre>')
     .replace(/`([^`]+)`/g,'<code>$1</code>')
     .replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>')
     .replace(/\n/g,'<br>');
-  d.innerHTML=`<div class="msg-icon"><i class="fas ${icons[role]||'fa-circle'}"></i></div>
-    <div class="msg-body"><div class="msg-meta"><span>${role.toUpperCase()}</span><span>${TS()}</span></div><div class="msg-text">${parsed}</div></div>`;
-  chatLog.appendChild(d);
-  chatLog.scrollTop=chatLog.scrollHeight;
+  d.innerHTML=`<div class="msg-ic"><i class="fas ${icons[role]||'fa-circle'}"></i></div>
+    <div class="msg-bd"><div class="msg-sw"><span>${role.toUpperCase()}</span><span>${TS()}</span></div>${h}</div>`;
+  chatLog.appendChild(d);chatLog.scrollTop=chatLog.scrollHeight;
 }
+function addMem(t){const d=document.createElement('div');d.className='mem';d.textContent=`[${TS()}] ${t}`;$('memLog').prepend(d);S.mem.short.push(t);}
+function addCl(t){S.cl.push({ts:NOW(),text:t});const d=document.createElement('div');d.style.marginBottom='2px';d.textContent=`[${TS()}] ${t}`;$('clLog').prepend(d);$('sOps').textContent=S.cl.length;}
+function setSd(n,s){const d=$(`sd-${n}`);if(d)d.className='swarm-dot'+(s?' '+s:'');}
 
-function addMemory(text){
-  const d=document.createElement('div');
-  d.className='mem-item';
-  d.textContent=`[${TS()}] ${text}`;
-  $('memoryLog').prepend(d);
-  State.memory.short.push(text);
-}
-
-function addChangelog(text){
-  const d=document.createElement('div');
-  d.style.marginBottom='3px';
-  d.textContent=`[${TS()}] ${text}`;
-  $('changelogLog').prepend(d);
-  State.changelog.push({ts:NOW(),text});
-}
-
-function setAgentDot(name,state){
-  const dot=$(`dot-${name}`);
-  if(dot){dot.className='agent-dot '+state;}
-}
-
-// ─── GLOBAL STATE ─────────────────────────────────────────────────────────
-const State={
-  token:'', user:null, currentRepo:'', originalRepo:'', isFork:false,
-  memory:{short:[],long:[],sessions:[]},
-  changelog:[], stats:{repos:0,branches:0,issues:0,actions:0},
-  conversationHistory:[], processing:false
-};
-
-// ─── AUTH MODULE ──────────────────────────────────────────────────────────
+// ── AUTH ───────────────────────────────────────────────────────────────────
 const Auth={
-  // GitHub OAuth Device Flow (no client_secret needed)
-  CLIENT_ID:'', // Will be set via config or user input
-  deviceCode:'',
-  deviceInterval:5000,
-  deviceTimeout:null,
-
-  async startDeviceFlow(){
-    // If no client_id, fall back to PAT
-    if(!this.CLIENT_ID){
-      addMsg('system','OAuth App not configured. Please enter your GitHub PAT below, or set up a GitHub OAuth App and provide the Client ID.');
-      $('deviceFlowArea').style.display='none';
-      return;
-    }
-
-    $('deviceFlowArea').style.display='block';
-    $('deviceStatus').textContent='Requesting device code...';
-    try{
-      const res=await fetch('https://github.com/login/device/code',{
-        method:'POST',
-        headers:{'Content-Type':'application/json','Accept':'application/json'},
-        body:JSON.stringify({client_id:this.CLIENT_ID,scope:'repo read:org workflow'})
-      });
-      const data=await res.json();
-      this.deviceCode=data.user_code;
-      $('deviceCode').textContent=data.user_code;
-      $('deviceStatus').textContent=`Go to github.com/login/device and enter the code. Expires in ${data.expires_in/60} min.`;
-
-      // Poll for token
-      const deviceInterval=data.interval||5;
-      this.deviceInterval=deviceInterval*1000;
-      this._pollToken(data.device_code);
-    }catch(e){
-      $('deviceStatus').textContent='Device flow failed: '+e.message;
-    }
-  },
-
-  async _pollToken(deviceCode){
-    let attempts=0;
-    const maxAttempts=60; // 5 minutes
-    const poll=async()=>{
-      attempts++;
-      try{
-        const res=await fetch('https://github.com/login/oauth/access_token',{
-          method:'POST',
-          headers:{'Content-Type':'application/json','Accept':'application/json'},
-          body:JSON.stringify({client_id:this.CLIENT_ID,device_code:deviceCode,grant_type:'urn:ietf:params:oauth:grant-type:device_code'})
-        });
-        const data=await res.json();
-        if(data.access_token){
-          $('deviceStatus').textContent='Authorized!';
-          State.token=data.access_token;
-          this._onAuth();
-          return;
-        }
-        if(data.error==='authorization_pending'){
-          $('deviceStatus').textContent=`Waiting for authorization... (${attempts})`;
-        }else if(data.error==='slow_down'){
-          this.deviceInterval+=5000;
-        }else if(data.error==='expired_token'){
-          $('deviceStatus').textContent='Code expired. Please try again.';
-          return;
-        }else{
-          $('deviceStatus').textContent='Error: '+data.error_description;
-          return;
-        }
-      }catch(e){
-        $('deviceStatus').textContent='Poll error: '+e.message;
-      }
-      if(attempts<maxAttempts){
-        this.deviceTimeout=setTimeout(poll,this.deviceInterval);
-      }else{
-        $('deviceStatus').textContent='Timeout. Please try again.';
-      }
-    };
-    poll();
-  },
-
-  async loginWithPAT(){
+  async loginPAT(){
     const token=$('inputPAT').value.trim();
     const repo=$('inputRepo').value.trim();
-    if(!token){addMsg('error','Token is required.');return;}
-    if(!repo){addMsg('error','Repo is required.');return;}
-    State.token=token;
-    State.originalRepo=repo;
+    if(!token){addMsg('error','Please enter your GitHub Personal Access Token.');return;}
+    if(!repo){addMsg('error','Please specify owner/repo.');return;}
+
+    S.token=token;S.origRepo=repo;S.repo=repo;
+    addMsg('system','Authenticating with GitHub...');
     await this._onAuth();
   },
 
   async _onAuth(){
     try{
       const user=await Gh.get('/user');
-      State.user=user.login;
-      State.currentRepo=State.originalRepo||$('inputRepo').value;
+      S.user=user.login;S.authed=true;
 
-      // Check if user is repo owner
-      const repoOwner=State.currentRepo.split('/')[0];
-      if(State.user!==repoOwner){
-        addMsg('system',`Not the owner. Auto-forking **${State.currentRepo}**...`);
+      // Check if user is repo owner — if not, auto-fork
+      const owner=S.repo.split('/')[0];
+      if(S.user!==owner){
+        addMsg('system',`You are not the owner. Auto-forking **${S.repo}**...`);
         try{
-          const fork=await Gh.fork(State.currentRepo);
+          const fork=await Gh.fork(S.repo);
           if(fork.full_name){
-            State.currentRepo=fork.full_name;
-            State.isFork=true;
-            addMsg('github',`Forked to **${State.currentRepo}**. PRs will target **${State.originalRepo}**.`);
-            addChangelog(`Auto-forked ${State.originalRepo} -> ${State.currentRepo}`);
+            S.repo=fork.full_name;S.isFork=true;
+            addMsg('github',`Forked to **${S.repo}**. PRs will target **${S.origRepo}**.`);
+            addCl(`Auto-forked ${S.origRepo} -> ${S.repo}`);
           }
-        }catch(e){
-          addMsg('error','Fork failed: '+e.message);
-        }
+        }catch(e){addMsg('error','Fork failed: '+e.message);}
       }
 
-      // Hide auth, show app
-      $('authOverlay').style.display='none';
-      $('mainApp').style.display='grid';
-      $('userIdentity').textContent=`${State.user}`;
-      $('repoTarget').textContent=`Target: ${State.currentRepo}${State.isFork?' (fork)':''}`;
-      setOrb('');
-      addMsg('github',`Connected as **${State.user}**. Target: **${State.currentRepo}**`);
-      addMemory(`Auth: ${State.user} -> ${State.currentRepo}`);
+      // Update UI
+      $('loginModal').classList.remove('show');
+      $('ghLoginBtn').className='btn gh-login connected';
+      $('ghLoginBtn').innerHTML=`<i class="fab fa-github"></i> ${S.user}`;
+      $('ghStatus').className='gh-status connected';
+      $('ghStatus').innerHTML=`<i class="fab fa-github"></i> <span>${S.user} / ${S.repo.split('/')[1]}</span>`;
+      $('ghOpsCard').style.display='block';
+      $('ghIdentity').textContent=`${S.user} → ${S.repo}${S.isFork?' (fork)':''}`;
 
-      // Auto-load previous session
-      await Memory.load();
-      // Fetch initial stats
+      setOrb('');
+      addMsg('github',`Connected as **${S.user}**. Target: **${S.repo}**`);
+      addMem(`Auth: ${S.user} -> ${S.repo}`);
+      addCl(`GitHub connected: ${S.user}`);
+
+      await App.loadState();
       await Swarm.updateStats();
     }catch(e){
+      S.token='';S.authed=false;
       addMsg('error','Authentication failed: '+e.message);
-      State.token='';
-      setOrb('error');
+      setOrb('err');
     }
-  },
-
-  logout(){
-    State.token='';State.user=null;
-    $('authOverlay').style.display='flex';
-    $('mainApp').style.display='none';
-    setOrb('offline');
-    addMemory('Session ended');
   }
 };
 
-// ─── GITHUB API LAYER ────────────────────────────────────────────────────
+// ── GITHUB API ─────────────────────────────────────────────────────────────
 const Gh={
-  _headers(){return{Authorization:`Bearer ${State.token}`,Accept:'application/vnd.github.v3+json'};},
-  async get(url){
-    const r=await fetch(`https://api.github.com${url}`,{headers:this._headers()});
-    if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.message||`HTTP ${r.status}`);}
-    return r.json();
-  },
-  async post(url,body){
-    const r=await fetch(`https://api.github.com${url}`,{method:'POST',headers:{...this._headers(),'Content-Type':'application/json'},body:JSON.stringify(body)});
-    if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.message||`HTTP ${r.status}`);}
-    return r.json();
-  },
-  async put(url,body){
-    const r=await fetch(`https://api.github.com${url}`,{method:'PUT',headers:{...this._headers(),'Content-Type':'application/json'},body:JSON.stringify(body)});
-    if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.message||`HTTP ${r.status}`);}
-    return r.json();
-  },
-  async del(url){
-    const r=await fetch(`https://api.github.com${url}`,{method:'DELETE',headers:this._headers()});
-    if(!r.ok)throw new Error(`HTTP ${r.status}`);
-    return r.status;
-  },
-
-  // Convenience methods
-  async getContents(repo,path='',branch='main'){return this.get(`/repos/${repo}/contents/${path}?ref=${branch}`);},
-  async getFile(repo,path,branch='main'){
-    try{const d=await this.get(`/repos/${repo}/contents/${path}?ref=${branch}`);return d.content?atob(d.content.replace(/\n/g,'')):null;}
-    catch(e){return null;}
-  },
-  async createBranch(repo,branch,sha){return this.post(`/repos/${repo}/git/refs`,{ref:`refs/heads/${branch}`,sha});},
-  async commit(repo,path,content,msg,branch,sha=null){
-    const body={message:msg,content:btoa(unescape(encodeURIComponent(content))),branch};
-    if(sha)body.sha=sha;
-    return this.put(`/repos/${repo}/contents/${path}`,body);
-  },
-  async pr(repo,title,body,head,base='main'){return this.post(`/repos/${repo}/pulls`,{title,body,head,base});},
-  async merge(repo,base,head){return this.post(`/repos/${repo}/merges`,{base,head,commit_message:`Auto-merge: ${head} into ${base} via Mulky AI v8`});},
-  async getRuns(repo,branch){return this.get(`/repos/${repo}/actions/runs?branch=${branch}&per_page=5`);},
-  async getBranches(repo){return this.get(`/repos/${repo}/branches?per_page=100`);},
-  async getSha(repo,branch='main'){const d=await this.get(`/repos/${repo}/git/ref/heads/${branch}`);return d.object?.sha;},
-  async fork(repo){return this.post(`/repos/${repo}/forks`);},
-  async getIssues(repo,state='open'){return this.get(`/repos/${repo}/issues?state=${state}&per_page=30`);},
-  async getUserRepos(user){return this.get(`/users/${user}/repos?per_page=100&sort=updated`);},
-  async getRepo(repo){return this.get(`/repos/${repo}`);},
-  async getPullRequests(repo,state='open'){return this.get(`/repos/${repo}/pulls?state=${state}&per_page=30`);},
-  async deleteBranch(repo,branch){return this.del(`/repos/${repo}/git/refs/heads/${branch}`);},
-  async getJobLog(repo,runId){return this.get(`/repos/${repo}/actions/runs/${runId}/jobs`);},
-  async createIssue(repo,title,body){return this.post(`/repos/${repo}/issues`,{title,body});},
-  async closeIssue(repo,number){return this.post(`/repos/${repo}/issues/${number}`,{state:'closed'});},
-  async commentIssue(repo,number,body){return this.post(`/repos/${repo}/issues/${number}/comments`,{body});},
+  _h(){return{Authorization:`Bearer ${S.token}`,Accept:'application/vnd.github.v3+json'};},
+  async get(u){const r=await fetch(`https://api.github.com${u}`,{headers:this._h()});if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.message||`HTTP ${r.status}`);}return r.json();},
+  async post(u,b){const r=await fetch(`https://api.github.com${u}`,{method:'POST',headers:{...this._h(),'Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.message||`HTTP ${r.status}`);}return r.json();},
+  async put(u,b){const r=await fetch(`https://api.github.com${u}`,{method:'PUT',headers:{...this._h(),'Content-Type':'application/json'},body:JSON.stringify(b)});if(!r.ok){const e=await r.json().catch(()=>({}));throw new Error(e.message||`HTTP ${r.status}`);}return r.json();},
+  async del(u){const r=await fetch(`https://api.github.com${u}`,{method:'DELETE',headers:this._h()});return r.status;},
+  contents(r,p='',b='main'){return this.get(`/repos/${r}/contents/${p}?ref=${b}`);},
+  async file(r,p,b='main'){try{const d=await this.get(`/repos/${r}/contents/${p}?ref=${b}`);return d.content?atob(d.content.replace(/\n/g,'')):null;}catch(e){return null;}},
+  branch(r,b,sha){return this.post(`/repos/${r}/git/refs`,{ref:`refs/heads/${b}`,sha});},
+  commit(r,p,c,m,b,sha=null){const body={message:m,content:btoa(unescape(encodeURIComponent(c))),branch};if(sha)body.sha=sha;return this.put(`/repos/${r}/contents/${p}`,body);},
+  pr(r,t,b,h,base='main'){return this.post(`/repos/${r}/pulls`,{title:t,body:b,head:h,base});},
+  merge(r,base,head){return this.post(`/repos/${r}/merges`,{base,head,commit_message:`Auto-merge: ${head} into ${base} [Mulky AI v8.1]`});},
+  runs(r,b){return this.get(`/repos/${r}/actions/runs?branch=${b}&per_page=5`);},
+  branches(r){return this.get(`/repos/${r}/branches?per_page=100`);},
+  sha(r,b='main'){return this.get(`/repos/${r}/git/ref/heads/${b}`).then(d=>d.object?.sha);},
+  fork(r){return this.post(`/repos/${r}/forks`);},
+  issues(r,st='open'){return this.get(`/repos/${r}/issues?state=${st}&per_page=30`);},
+  userRepos(u){return this.get(`/users/${u}/repos?per_page=100&sort=updated`);},
+  jobs(r,id){return this.get(`/repos/${r}/actions/runs/${id}/jobs`);},
+  deleteBranch(r,b){return this.del(`/repos/${r}/git/refs/heads/${b}`);},
+  require(){if(!S.authed)throw new Error('Connect GitHub first (top-right button).');}
 };
 
-// ─── AI ENGINE ────────────────────────────────────────────────────────────
+// ── AI ENGINE ──────────────────────────────────────────────────────────────
 const AI={
-  async think(systemPrompt,userPrompt,opts={}){
-    State.conversationHistory.push({role:'user',content:userPrompt});
-    const messages=[{role:'system',content:systemPrompt},...State.conversationHistory.slice(-(opts.contextWindow||10))];
+  async think(sys,usr,opts={}){
+    S.history.push({role:'user',content:usr});
+    const msgs=[{role:'system',content:sys},...S.history.slice(-(opts.ctx||12))];
     try{
-      const response=await puter.ai.chat(messages,{model:opts.model||'gpt-4o-mini'});
-      const text=typeof response==='string'?response:(response?.message?.content||JSON.stringify(response));
-      State.conversationHistory.push({role:'assistant',content:text});
-      return text;
+      const r=await puter.ai.chat(msgs,{model:opts.model||'gpt-4o-mini'});
+      const t=typeof r==='string'?r:(r?.message?.content||JSON.stringify(r));
+      S.history.push({role:'assistant',content:t});
+      return t;
     }catch(e){
-      // Fallback: try claude
-      try{
-        const response=await puter.ai.chat(messages,{model:'claude-3-5-sonnet'});
-        const text=typeof response==='string'?response:(response?.message?.content||JSON.stringify(response));
-        State.conversationHistory.push({role:'assistant',content:text});
-        return text;
-      }catch(e2){
-        throw new Error('AI engine error: '+e.message);
-      }
+      try{const r=await puter.ai.chat(msgs,{model:'claude-3-5-sonnet'});const t=typeof r==='string'?r:(r?.message?.content||'');S.history.push({role:'assistant',content:t});return t;}catch(e2){throw new Error('AI error: '+e.message);}
     }
   },
-
-  async thinkCode(systemPrompt,userPrompt){
-    const result=await this.think(systemPrompt,userPrompt);
-    return result.replace(/^```[\w]*\n?/,'').replace(/\n?```$/,'');
-  }
+  async code(sys,usr){const r=await this.think(sys,usr);return r.replace(/^```[\w]*\n?/,'').replace(/\n?```$/,'');}
 };
 
-// ─── MEMORY SYSTEM ────────────────────────────────────────────────────────
-const Memory={
-  async save(){
-    if(!State.currentRepo)return addMsg('error','Connect to repo first.');
-    setOrb('processing');
-    addMsg('system','Saving state to repository...');
-    const data={
-      version:8, timestamp:NOW(),
-      memory:State.memory,
-      changelog:State.changelog.slice(-100),
-      stats:State.stats,
-      lastUser:State.user,
-      lastRepo:State.currentRepo
-    };
-    const json=JSON.stringify(data,null,2);
-    try{
-      let sha=null;
-      try{const file=await Gh.getContents(State.currentRepo,'.mulky-ai/state.json');sha=file.sha;}catch(e){}
-      await Gh.commit(State.currentRepo,'.mulky-ai/state.json',json,'chore: Mulky AI v8 state sync','main',sha);
-      addMsg('success','State saved to `.mulky-ai/state.json`');
-      addChangelog('State saved to repository');
-      setOrb('');
-    }catch(e){
-      addMsg('error','Save failed: '+e.message);
-      setOrb('error');
-    }
-  },
-
-  async load(){
-    if(!State.currentRepo)return;
-    try{
-      const content=await Gh.getFile(State.currentRepo,'.mulky-ai/state.json');
-      if(content){
-        const data=JSON.parse(content);
-        if(data.memory){
-          State.memory.short=data.memory.short||[];
-          State.memory.long=data.memory.long||[];
-          State.memory.sessions=data.memory.sessions||[];
-        }
-        if(data.changelog)State.changelog=data.changelog;
-        // Rebuild UI
-        $('memoryLog').innerHTML='';
-        State.memory.short.slice(-20).forEach(m=>{
-          const d=document.createElement('div');d.className='mem-item';d.textContent=m;
-          $('memoryLog').prepend(d);
-        });
-        $('changelogLog').innerHTML='';
-        State.changelog.slice(-15).forEach(c=>{
-          const d=document.createElement('div');d.style.marginBottom='3px';
-          d.textContent=`[${new Date(c.ts).toLocaleTimeString()}] ${c.text}`;
-          $('changelogLog').prepend(d);
-        });
-        addMsg('system','Previous session loaded. Memory restored.');
-        addMemory('Session restored from repo');
-      }
-    }catch(e){
-      addMsg('system','No previous state found. Starting fresh.');
-    }
-  },
-
-  async exportLog(){
-    if(!State.changelog.length)return addMsg('error','No changelog entries.');
-    const md=`# Mulky AI v8 Changelog\n\n${State.changelog.map(c=>`- **${c.ts}**: ${c.text}`).join('\n')}\n`;
-    try{
-      let sha=null;
-      try{const file=await Gh.getContents(State.currentRepo,'.mulky-ai/CHANGELOG.md');sha=file.sha;}catch(e){}
-      await Gh.commit(State.currentRepo,'.mulky-ai/CHANGELOG.md',md,'docs: Mulky AI changelog update','main',sha);
-      addMsg('success','Changelog exported to `.mulky-ai/CHANGELOG.md`');
-    }catch(e){addMsg('error','Export failed: '+e.message);}
-  }
-};
-
-// ─── CHAT MODULE ──────────────────────────────────────────────────────────
+// ── CHAT ───────────────────────────────────────────────────────────────────
 const Chat={
   async send(){
-    const text=$('userInput').value.trim();
-    if(!text||State.processing)return;
-    $('userInput').value='';
-    addMsg('user',text);
+    const txt=$('userInput').value.trim();
+    if(!txt||S.busy)return;
+    $('userInput').value='';$('userInput').style.height='auto';
+    addMsg('user',txt);S.busy=true;$('sendBtn').disabled=true;setOrb('busy');
 
-    State.processing=true;
-    $('sendBtn').disabled=true;
-    setOrb('processing');
+    const ghCtx=S.authed?`
+GitHub: Connected as ${S.user}
+Repo: ${S.repo}${S.isFrom?' (fork of '+S.origRepo+')':''}
+Stats: repos=${S.stats.repos} branches=${S.stats.branches} issues=${S.stats.issues}
+Recent ops: ${S.cl.slice(-3).map(c=>c.text).join('; ')}`:'GitHub: Not connected (user needs to click Connect GitHub for repo ops)';
 
-    const ctx=`You are Mulky AI v8, an elite autonomous DevSecOps agent system. You operate as a swarm of specialized agents (Scanner, Healer, Writer, Merger, Architect, Sentinel). You have full GitHub API access.
+    const ctx=`You are Mulky AI v8.1, an elite autonomous DevSecOps agent system with swarm intelligence.
 
-Current State:
-- User: ${State.user}
-- Repo: ${State.currentRepo}${State.isFork?' (fork of '+State.originalRepo+')':''}
-- Stats: ${JSON.stringify(State.stats)}
-- Recent Memory: ${JSON.stringify(State.memory.short.slice(-5))}
-- Changelog: ${State.changelog.slice(-3).map(c=>c.text).join('; ')}
+You operate as a swarm of 6 specialized agents:
+- Scanner: Deep repo scanning, branch analysis, CI monitoring
+- Healer: Auto-fix CI failures, branch healing
+- Writer: Auto-fix issues, documentation, PR creation
+- Merger: Branch consolidation with conflict detection
+- Architect: Cross-repo learning, self-upgrade protocols
+- Sentinel: Security monitoring, vulnerability scanning
 
-You can: scan repos, fix branches, heal CI failures, update docs, merge branches, self-upgrade, learn from other repos, create PRs, manage issues.
+${ghCtx}
 
-Respond professionally. Be concise but thorough. Use markdown formatting. When suggesting actions, be specific about which agent should handle it.`;
+Memory: ${JSON.stringify(S.mem.short.slice(-5))}
+
+Rules:
+- Be professional, concise, and thorough
+- When suggesting GitHub actions, specify which agent should handle it
+- If GitHub is not connected, suggest the user clicks "Connect GitHub" in the top-right
+- Never fabricate data — only reference what you can verify
+- For code fixes, provide complete corrected code`;
 
     try{
-      const reply=await AI.think(ctx,text);
+      const reply=await AI.think(ctx,txt);
       addMsg('agent',reply);
-      addMemory(`Chat: ${text.substring(0,50)}`);
-    }catch(e){
-      addMsg('error',e.message);
-    }
+      addMem(`Chat: ${txt.substring(0,60)}`);
+    }catch(e){addMsg('error',e.message);}
 
-    State.processing=false;
-    $('sendBtn').disabled=false;
-    setOrb('');
+    S.busy=false;$('sendBtn').disabled=false;setOrb('');
   }
 };
 
-// ─── SWARM AGENTS ─────────────────────────────────────────────────────────
-const Swarm={
+// ── APP ────────────────────────────────────────────────────────────────────
+const App={
+  toggleLogin(){$('loginModal').classList.toggle('show');if($('loginModal').classList.contains('show'))$('inputPAT').focus();},
+  disconnect(){S.token='';S.authed=false;S.user=null;$('ghLoginBtn').className='btn gh-login';$('ghLoginBtn').innerHTML='<i class="fab fa-github"></i> Connect GitHub';$('ghStatus').className='gh-status';$('ghStatus').innerHTML='<i class="fab fa-github"></i> <span>Not connected</span>';$('ghOpsCard').style.display='none';addMem('Disconnected');addCl('GitHub disconnected');},
 
-  async updateStats(){
+  async saveState(){
+    if(!S.authed){addMsg('error','Connect GitHub first to save state.');return;}
+    setOrb('busy');addMsg('system','Saving state...');
+    const data={version:'8.1',timestamp:NOW(),memory:S.mem,changelog:S.cl.slice(-100),stats:S.stats,lastUser:S.user,lastRepo:S.repo};
     try{
-      const repos=await Gh.getUserRepos(State.user);
-      State.stats.repos=repos.length;
-      $('sRepos').textContent=repos.length;
-
-      const branches=await Gh.getBranches(State.currentRepo);
-      State.stats.branches=branches.length;
-      $('sBranches').textContent=branches.length;
-
-      const issues=await Gh.getIssues(State.currentRepo);
-      State.stats.issues=issues.filter(i=>!i.pull_request).length;
-      $('sIssues').textContent=State.stats.issues;
-
-      $('sActions').textContent=State.changelog.length;
-    }catch(e){addMsg('error','Stats update failed: '+e.message);}
+      let sha=null;try{const f=await Gh.contents(S.repo,'.mulky-ai/state.json');sha=f.sha;}catch(e){}
+      await Gh.commit(S.repo,'.mulky-ai/state.json',JSON.stringify(data,null,2),'chore: Mulky AI v8.1 state sync','main',sha);
+      addMsg('success','State saved to `.mulky-ai/state.json`');addCl('State saved');setOrb('');
+    }catch(e){addMsg('error','Save failed: '+e.message);setOrb('err');}
   },
 
-  // ── SCANNER AGENT ──
-  async scanAll(){
-    if(State.processing)return;
-    State.processing=true;setOrb('processing');setAgentDot('scanner','active');
-    addMsg('swarm','**Scanner Agent** activated. Deep scanning all repositories...');
-    addChangelog('Scanner: Deep scan initiated for all repos');
-
+  async loadState(){
+    if(!S.authed)return;
     try{
-      const repos=await Gh.getUserRepos(State.user);
-      let totalBranches=0, totalIssues=0, risky=0;
+      const c=await Gh.file(S.repo,'.mulky-ai/state.json');
+      if(c){const d=JSON.parse(c);if(d.memory){S.mem.short=d.memory.short||[];S.mem.long=d.memory.long||[];}if(d.changelog)S.cl=d.changelog;
+      $('memLog').innerHTML='';S.mem.short.slice(-20).forEach(m=>{const e=document.createElement('div');e.className='mem';e.textContent=m;$('memLog').prepend(e);});
+      $('clLog').innerHTML='';S.cl.slice(-15).forEach(c=>{const e=document.createElement('div');e.style.marginBottom='2px';e.textContent=`[${new Date(c.ts).toLocaleTimeString()}] ${c.text}`;$('clLog').prepend(e);});
+      addMsg('system','Previous session loaded. Memory restored.');addMem('Session restored');}
+    }catch(e){addMsg('system','No previous state. Starting fresh.');}
+  },
 
-      for(const repo of repos.slice(0,15)){ // Limit to prevent rate limiting
+  async exportChangelog(){
+    if(!S.authed||!S.cl.length)return;
+    const md=`# Mulky AI v8.1 Changelog\n\n${S.cl.map(c=>`- **${c.ts}**: ${c.text}`).join('\n')}\n`;
+    try{let sha=null;try{const f=await Gh.contents(S.repo,'.mulky-ai/CHANGELOG.md');sha=f.sha;}catch(e){}
+    await Gh.commit(S.repo,'.mulky-ai/CHANGELOG.md',md,'docs: Changelog update','main',sha);
+    addMsg('success','Changelog exported.');}catch(e){addMsg('error','Export failed: '+e.message);}
+  }
+};
+
+// ── SWARM ──────────────────────────────────────────────────────────────────
+const Swarm={
+  async updateStats(){
+    Gh.require();
+    try{
+      const repos=await Gh.userRepos(S.user);S.stats.repos=repos.length;$('sRepos').textContent=repos.length;
+      const branches=await Gh.branches(S.repo);S.stats.branches=branches.length;$('sBranch').textContent=branches.length;
+      const issues=await Gh.issues(S.repo);S.stats.issues=issues.filter(i=>!i.pull_request).length;$('sIssues').textContent=S.stats.issues;
+    }catch(e){}
+  },
+
+  async scanAll(){
+    Gh.require();if(S.busy)return;S.busy=true;setOrb('busy');setSd('scan','on');
+    addMsg('swarm','**Scanner** activated. Deep scanning all repos...');addCl('Scanner: deep scan started');
+    try{
+      const repos=await Gh.userRepos(S.user);let totalB=0,risky=0;
+      for(const repo of repos.slice(0,12)){
         try{
-          const branches=await Gh.getBranches(repo.full_name);
-          totalBranches+=branches.length;
-
-          // Check for stale branches and failed actions
-          for(const branch of branches){
-            try{
-              const runs=await Gh.getRuns(repo.full_name,branch.name);
-              const failed=runs.workflow_runs?.filter(r=>r.status==='completed'&&r.conclusion==='failure')||[];
-              if(failed.length>0){
-                addMsg('swarm',`**${repo.name}** / \`${branch.name}\` — ${failed.length} failed workflow(s)`);
-                addChangelog(`Scanner: ${repo.name}/${branch.name} has ${failed.length} failures`);
-                risky++;
-              }
-            }catch(e){}
+          const br=await Gh.branches(repo.full_name);totalB+=br.length;
+          for(const b of br.slice(0,5)){
+            try{const runs=await Gh.runs(repo.full_name,b.name);const fail=runs.workflow_runs?.filter(r=>r.conclusion==='failure')||[];
+            if(fail.length){addMsg('swarm',`**${repo.name}**/\`${b.name}\` — ${fail.length} failure(s)`);addCl(`${repo.name}/${b.name}: ${fail.length} failures`);risky++;}}
+            catch(e){}
           }
-
-          const issues=await Gh.getIssues(repo.full_name);
-          const realIssues=issues.filter(i=>!i.pull_request);
-          totalIssues+=realIssues.length;
-
-        }catch(e){addMsg('error',`Failed to scan ${repo.name}: ${e.message}`);}
+        }catch(e){}
       }
-
-      addMsg('agent',`Scan complete across ${repos.length} repos:\n- **${totalBranches}** branches\n- **${totalIssues}** open issues\n- **${risky}** risk items detected`);
-      addMemory(`Deep scan: ${repos.length} repos, ${risky} risks`);
-      addChangelog(`Scanner: Complete - ${risky} risks found`);
+      addMsg('agent',`Scan complete: **${repos.length}** repos, **${totalB}** branches, **${risky}** risk items.`);
+      addMem(`Deep scan: ${repos.length} repos, ${risky} risks`);addCl(`Scanner: done, ${risky} risks`);
       await this.updateStats();
     }catch(e){addMsg('error','Scan failed: '+e.message);}
-
-    setAgentDot('scanner','idle');State.processing=false;setOrb('');
+    setSd('scan','');S.busy=false;setOrb('');
   },
 
   async scanBranches(){
-    if(State.processing)return;
-    State.processing=true;setOrb('processing');setAgentDot('scanner','active');
-    addMsg('swarm','**Scanner Agent** scanning branches...');
-    addChangelog('Scanner: Branch scan initiated');
-
+    Gh.require();if(S.busy)return;S.busy=true;setOrb('busy');setSd('scan','on');
+    addMsg('swarm','**Scanner** scanning branches...');addCl('Scanner: branch scan');
     try{
-      const branches=await Gh.getBranches(State.currentRepo);
-      $('branchMap').innerHTML='';
-      $('sBranches').textContent=branches.length;
-
-      let healthy=0,failed=0;
-
-      for(const branch of branches){
-        const div=document.createElement('div');div.className='branch-row';
-        let status='ok',statusText='HEALTHY',badgeClass='ok';
-
-        try{
-          const runs=await Gh.getRuns(State.currentRepo,branch.name);
-          const failedRuns=runs.workflow_runs?.filter(r=>r.conclusion==='failure')||[];
-          if(failedRuns.length>0){
-            status='fail';statusText='FAILED';badgeClass='fail';
-            failed++;
-          }else{healthy++;}
-        }catch(e){healthy++;}
-
-        const isMain=branch.name==='main'||branch.name==='master';
-        div.innerHTML=`<span class="branch-name" style="${isMain?'color:var(--cyan);font-weight:600':''}">${branch.name}</span>
-          <span class="badge ${badgeClass}" ${status==='fail'?`onclick="Swarm.healBranch('${branch.name}')"`:''}>${statusText}</span>`;
+      const branches=await Gh.branches(S.repo);$('branchMap').innerHTML='';$('sBranch').textContent=branches.length;
+      let ok=0,fail=0;
+      for(const b of branches){
+        const div=document.createElement('div');div.className='br-row';
+        let st='ok',stxt='HEALTHY';
+        try{const runs=await Gh.runs(S.repo,b.name);const f=runs.workflow_runs?.filter(r=>r.conclusion==='failure')||[];
+        if(f.length){st='fail';stxt='FAILED';fail++;}else ok++;}catch(e){ok++;}
+        const isMain=b.name==='main'||b.name==='master';
+        div.innerHTML=`<span class="br-name" style="${isMain?'color:var(--cyan);font-weight:600':''}">${b.name}</span><span class="badge ${st}" ${st==='fail'?`onclick="Swarm.healBranch('${b.name}')"`:''}>${stxt}</span>`;
         $('branchMap').appendChild(div);
       }
-
-      addMsg('agent',`Branch scan: **${healthy}** healthy, **${failed}** failed out of ${branches.length} branches.`);
-      addMemory(`Branch scan: ${healthy} ok, ${failed} failed`);
-      addChangelog(`Scanner: ${healthy}/${branches.length} branches healthy`);
+      addMsg('agent',`Branch scan: **${ok}** healthy, **${fail}** failed out of ${branches.length}.`);
+      addMem(`Branch scan: ${ok} ok, ${fail} failed`);addCl(`Scanner: ${ok}/${branches.length} healthy`);
     }catch(e){addMsg('error','Branch scan failed: '+e.message);}
-
-    setAgentDot('scanner','idle');State.processing=false;setOrb('');
+    setSd('scan','');S.busy=false;setOrb('');
   },
 
-  // ── HEALER AGENT ──
-  async healBranch(branchName){
-    if(State.processing)return;
-    State.processing=true;setOrb('processing');setAgentDot('healer','active');
-    addMsg('swarm',`**Healer Agent** activated for \`${branchName}\`...`);
-    addChangelog(`Healer: Fixing branch ${branchName}`);
-
+  async healBranch(name){
+    Gh.require();if(S.busy)return;S.busy=true;setOrb('busy');setSd('heal','on');
+    addMsg('swarm',`**Healer** fixing \`${name}\`...`);addCl(`Healer: fixing ${name}`);
     try{
-      // Get failed workflow runs
-      const runs=await Gh.getRuns(State.currentRepo,branchName);
-      const failedRun=runs.workflow_runs?.find(r=>r.conclusion==='failure');
-
-      if(!failedRun)throw new Error('No failed runs found');
-
-      // Get job details
-      const jobs=await Gh.getJobLog(State.currentRepo,failedRun.id);
-      const errorSteps=jobs.jobs?.flatMap(j=>
-        j.steps?.filter(s=>s.conclusion==='failure').map(s=>`${j.name}: ${s.name}`)||[]
-      )||[];
-      const errorLog=errorSteps.join('\n');
-
-      addMsg('swarm',`Failure analysis:\n\`\`\`\n${errorLog}\n\`\`\``);
-
-      // Find relevant file to fix
-      const contents=await Gh.getContents(State.currentRepo,'',branchName);
-      const targetFile=contents.find(f=>
-        f.name==='package.json'||f.name.endsWith('.yml')||f.name.endsWith('.yaml')||
-        f.name.endsWith('.js')||f.name.endsWith('.ts')||f.name.endsWith('.py')
-      );
-
-      if(!targetFile)throw new Error('No target file identified for fix');
-
-      const fileContent=await Gh.getFile(State.currentRepo,targetFile.name,branchName);
-      if(!fileContent)throw new Error('Could not read file content');
-
-      const prompt=`The CI/CD pipeline on branch "${branchName}" failed.
-
-Error log:
-${errorLog}
-
-File ${targetFile.name}:
-\`\`\`
-${fileContent}
-\`\`\`
-
-Fix the issue. Output ONLY the complete fixed code, no markdown fences, no explanations.`;
-
-      const fixedCode=await AI.thinkCode('You are an elite CI/CD debugger. Fix the code precisely.',prompt);
-
-      // Commit fix to the branch
-      const fileData=await Gh.getContents(State.currentRepo,targetFile.name,branchName);
-      await Gh.commit(State.currentRepo,targetFile.name,fixedCode,`fix: Auto-heal CI failure on ${branchName}\n\nErrors fixed:\n${errorLog}`,branchName,fileData.sha);
-
-      addMsg('success',`Auto-healed \`${branchName}\`. Fix committed to **${targetFile.name}**.`);
-      addMemory(`Healed branch: ${branchName} (${targetFile.name})`);
-      addChangelog(`Healer: Fixed ${branchName} - ${targetFile.name}`);
-    }catch(e){
-      addMsg('error','Heal failed: '+e.message);
-      addChangelog(`Healer: FAILED on ${branchName} - ${e.message}`);
-    }
-
-    setAgentDot('healer','idle');State.processing=false;setOrb('');
+      const runs=await Gh.runs(S.repo,name);const fail=runs.workflow_runs?.find(r=>r.conclusion==='failure');
+      if(!fail)throw new Error('No failed runs');
+      const jobs=await Gh.jobs(S.repo,fail.id);
+      const errSteps=jobs.jobs?.flatMap(j=>j.steps?.filter(s=>s.conclusion==='failure').map(s=>`${j.name}: ${s.name}`)||[])||[];
+      const errLog=errSteps.join('\n');
+      addMsg('swarm',`Errors:\n\`\`\`\n${errLog}\n\`\`\``);
+      const contents=await Gh.contents(S.repo,'',name);
+      const tgt=contents.find(f=>f.name==='package.json'||f.name.endsWith('.yml')||f.name.endsWith('.yaml')||f.name.endsWith('.js')||f.name.endsWith('.ts')||f.name.endsWith('.py'));
+      if(!tgt)throw new Error('No target file');
+      const code=await Gh.file(S.repo,tgt.name,name);if(!code)throw new Error('Cannot read file');
+      const fix=await AI.code('Elite CI/CD debugger. Output ONLY complete fixed code.',`Branch "${name}" failed:\n${errLog}\n\nFile ${tgt.name}:\n\`\`\`\n${code}\n\`\`\`\nFix it. Output ONLY the complete fixed code.`);
+      const fd=await Gh.contents(S.repo,tgt.name,name);
+      await Gh.commit(S.repo,tgt.name,fix,`fix: Auto-heal CI on ${name}\n\n${errLog}`,name,fd.sha);
+      addMsg('success',`Healed \`${name}\`. Fix committed to **${tgt.name}**.`);
+      addMem(`Healed: ${name}`);addCl(`Healer: fixed ${name}`);
+    }catch(e){addMsg('error','Heal failed: '+e.message);addCl(`Healer: FAILED ${name}`);}
+    setSd('heal','');S.busy=false;setOrb('');
   },
 
   async fullHeal(){
-    if(State.processing)return;
-    addMsg('swarm','**Full Repository Heal** initiated. Scanning first...');
+    Gh.require();addMsg('swarm','**Full Heal** — scanning first...');
     await this.scanBranches();
-
-    const failedBranches=document.querySelectorAll('.badge.fail');
-    if(failedBranches.length===0){
-      addMsg('success','Repository is 100% healthy. No issues found.');
-      addChangelog('Heal: Repository 100% healthy');
-      return;
-    }
-
-    addMsg('swarm',`Found **${failedBranches.length}** broken branches. Starting auto-heal sequence...`);
-    for(const el of failedBranches){await el.click();}
+    const fails=document.querySelectorAll('.badge.fail');
+    if(!fails.length){addMsg('success','Repository is 100% healthy.');addCl('Heal: 100% healthy');return;}
+    addMsg('swarm',`Found **${fails.length}** broken branches. Auto-healing...`);
+    for(const el of fails)await el.click();
   },
 
-  // ── WRITER AGENT ──
   async fixIssues(){
-    if(State.processing)return;
-    State.processing=true;setOrb('processing');setAgentDot('writer','active');
-    addMsg('swarm','**Writer Agent** activated. Processing issues...');
-    addChangelog('Writer: Auto-fix issues initiated');
-
+    Gh.require();if(S.busy)return;S.busy=true;setOrb('busy');setSd('write','on');
+    addMsg('swarm','**Writer** fixing issues...');addCl('Writer: auto-fix started');
     try{
-      const issues=await Gh.getIssues(State.currentRepo);
-      const realIssues=issues.filter(i=>!i.pull_request);
-
-      if(!realIssues.length){addMsg('system','No open issues.');setAgentDot('writer','idle');State.processing=false;setOrb('');return;}
-
-      const issue=realIssues[0];
-      addMsg('swarm',`Working on Issue #${issue.number}: **${issue.title}**`);
-
-      // Analyze repo structure
-      const contents=await Gh.getContents(State.currentRepo);
-      const fileList=contents.map(f=>f.name).join(', ');
-
-      const targetFileName=await AI.thinkCode('Identify the most relevant file.',
-        `Issue: ${issue.title}\nBody: ${issue.body||'N/A'}\nFiles: ${fileList}\n\nReply ONLY with the filename, nothing else.`);
-
-      const code=await Gh.getFile(State.currentRepo,targetFileName);
-      if(!code)throw new Error(`Could not read ${targetFileName}`);
-
-      const prompt=`Issue #${issue.number}: "${issue.title}"
-${issue.body||''}
-
-Current code in ${targetFileName}:
-\`\`\`
-${code}
-\`\`\`
-
-Fix this issue. Output ONLY the complete fixed code, no markdown fences, no explanations.`;
-
-      const fixedCode=await AI.thinkCode('You are a senior developer. Fix bugs precisely and completely.',prompt);
-
-      // Create fix branch, commit, and PR
-      const branchName=`fix/issue-${issue.number}-${Date.now()}`;
-      const mainSha=await Gh.getSha(State.currentRepo);
-      await Gh.createBranch(State.currentRepo,branchName,mainSha);
-      const fileData=await Gh.getContents(State.currentRepo,targetFileName,branchName);
-      await Gh.commit(State.currentRepo,targetFileName,fixedCode,`fix: Resolve #${issue.number} - ${issue.title}`,branchName,fileData.sha);
-
-      // Create PR
-      const prHead=State.isFork?`${State.user}:${branchName}`:branchName;
-      const targetRepo=State.isFork?State.originalRepo:State.currentRepo;
-      const prResult=await Gh.pr(targetRepo,`fix: ${issue.title}`,`Auto-fix for #${issue.number}\n\nThis PR automatically resolves issue #${issue.number}.\n\n**Changes:** Modified \`${targetFileName}\` to address the reported issue.`,prHead);
-
-      addMsg('success',`PR created for Issue #${issue.number}: ${prResult.html_url||'Check your repo'}`);
-      addMemory(`Fixed issue #${issue.number}`);
-      addChangelog(`Writer: Fixed #${issue.number}, PR created`);
-
-      await this.updateStats();
-    }catch(e){
-      addMsg('error','Issue fix failed: '+e.message);
-      addChangelog(`Writer: FAILED - ${e.message}`);
-    }
-
-    setAgentDot('writer','idle');State.processing=false;setOrb('');
+      const issues=await Gh.issues(S.repo);const real=issues.filter(i=>!i.pull_request);
+      if(!real.length){addMsg('system','No open issues.');setSd('write','');S.busy=false;setOrb('');return;}
+      const issue=real[0];addMsg('swarm',`Working on Issue #${issue.number}: **${issue.title}**`);
+      const contents=await Gh.contents(S.repo);const files=contents.map(f=>f.name).join(', ');
+      const tgtName=await AI.code('Identify the most relevant file.',`Issue: ${issue.title}\nBody: ${issue.body||'N/A'}\nFiles: ${files}\n\nReply ONLY with filename.`);
+      const code=await Gh.file(S.repo,tgtName);if(!code)throw new Error(`Cannot read ${tgtName}`);
+      const fix=await AI.code('Senior developer. Output ONLY complete fixed code.',`Issue #${issue.number}: "${issue.title}"\n${issue.body||''}\n\nCode in ${tgtName}:\n\`\`\`\n${code}\n\`\`\`\nFix it. Output ONLY complete code.`);
+      const bName=`fix/issue-${issue.number}-${Date.now()}`;const mainSha=await Gh.sha(S.repo);
+      await Gh.branch(S.repo,bName,mainSha);
+      const fd=await Gh.contents(S.repo,tgtName,bName);
+      await Gh.commit(S.repo,tgtName,fix,`fix: Resolve #${issue.number} - ${issue.title}`,bName,fd.sha);
+      const head=S.isFork?`${S.user}:${bName}`:bName;const target=S.isFork?S.origRepo:S.repo;
+      const pr=await Gh.pr(target,`fix: ${issue.title}`,`Auto-fix for #${issue.number}\n\nModified \`${tgtName}\` to resolve the issue.`,head);
+      addMsg('success',`PR for Issue #${issue.number}: ${pr.html_url||'check repo'}`);
+      addMem(`Fixed #${issue.number}`);addCl(`Writer: fixed #${issue.number}`);await this.updateStats();
+    }catch(e){addMsg('error','Fix failed: '+e.message);addCl(`Writer: FAILED`);}
+    setSd('write','');S.busy=false;setOrb('');
   },
 
-  // ── MERGER AGENT ──
   async mergeAllClean(){
-    if(State.processing)return;
-    State.processing=true;setOrb('processing');setAgentDot('merger','active');
-    addMsg('swarm','**Merger Agent** activated. Consolidating branches...');
-    addChangelog('Merger: Branch consolidation initiated');
-
+    Gh.require();if(S.busy)return;S.busy=true;setOrb('busy');setSd('merge','on');
+    addMsg('swarm','**Merger** consolidating branches...');addCl('Merger: consolidation started');
     try{
-      const branches=await Gh.getBranches(State.currentRepo);
-      let merged=0,skipped=0,conflicts=0;
-
-      for(const branch of branches){
-        if(branch.name==='main'||branch.name==='master')continue;
-
-        // Check if branch has failed actions
+      const branches=await Gh.branches(S.repo);let m=0,sk=0,c=0;
+      for(const b of branches){
+        if(b.name==='main'||b.name==='master')continue;
         try{
-          const runs=await Gh.getRuns(State.currentRepo,branch.name);
-          const failed=runs.workflow_runs?.filter(r=>r.conclusion==='failure')||[];
-
-          if(failed.length>0){
-            skipped++;
-            addMsg('swarm',`Skipping \`${branch.name}\` — has ${failed.length} failure(s)`);
-            continue;
-          }
-
-          // Attempt merge
-          try{
-            const result=await Gh.merge(State.currentRepo,'main',branch.name);
-            if(result.sha){
-              merged++;
-              addMsg('github',`Merged \`${branch.name}\` into main.`);
-              addChangelog(`Merger: Merged ${branch.name} into main`);
-            }else{
-              conflicts++;
-              addMsg('swarm',`Conflict merging \`${branch.name}\`. Needs manual review.`);
-              addChangelog(`Merger: CONFLICT on ${branch.name}`);
-            }
-          }catch(me){
-            if(me.message.includes('Conflict')){
-              conflicts++;
-              addMsg('swarm',`Conflict merging \`${branch.name}\`. Manual review required.`);
-              addChangelog(`Merger: CONFLICT on ${branch.name}`);
-            }else{throw me;}
-          }
-        }catch(e){
-          addMsg('error',`Error processing ${branch.name}: ${e.message}`);
-        }
+          const runs=await Gh.runs(S.repo,b.name);const fail=runs.workflow_runs?.filter(r=>r.conclusion==='failure')||[];
+          if(fail.length){sk++;addMsg('swarm',`Skipping \`${b.name}\` — has failures`);continue;}
+          try{const r=await Gh.merge(S.repo,'main',b.name);if(r.sha){m++;addMsg('github',`Merged \`${b.name}\` into main.`);addCl(`Merger: ${b.name} merged`);}else{c++;addMsg('swarm',`Conflict on \`${b.name}\`.`);addCl(`Merger: CONFLICT ${b.name}`);}}
+          catch(me){if(me.message.includes('Conflict')||me.message.includes('409')){c++;addMsg('swarm',`Conflict on \`${b.name}\`. Manual review needed.`);addCl(`Merger: CONFLICT ${b.name}`);}else throw me;}
+        }catch(e){addMsg('error',`Error on ${b.name}: ${e.message}`);}
       }
-
-      addMsg('agent',`Merge complete: **${merged}** merged, **${skipped}** skipped (failures), **${conflicts}** conflicts.`);
-      addMemory(`Merge: ${merged} ok, ${skipped} skip, ${conflicts} conflict`);
-      await this.updateStats();
+      addMsg('agent',`Merge done: **${m}** merged, **${sk}** skipped (failures), **${c}** conflicts.`);
+      addMem(`Merge: ${m} ok, ${sk} skip, ${c} conflict`);await this.updateStats();
     }catch(e){addMsg('error','Merge failed: '+e.message);}
-
-    setAgentDot('merger','idle');State.processing=false;setOrb('');
+    setSd('merge','');S.busy=false;setOrb('');
   },
 
-  // ── ARCHITECT AGENT ──
   async learnFromRepo(){
-    if(State.processing)return;
-    State.processing=true;setOrb('processing');setAgentDot('architect','active');
+    Gh.require();if(S.busy)return;S.busy=true;setOrb('busy');setSd('arch','on');
     const repo=$('inputLearnRepo')?.value?.trim();
-    if(!repo){addMsg('error','Enter a repo to learn from.');setAgentDot('architect','idle');State.processing=false;setOrb('');return;}
-
-    addMsg('swarm',`**Architect Agent** ingesting architecture from **${repo}**...`);
-    addChangelog(`Architect: Learning from ${repo}`);
-
+    if(!repo){addMsg('error','Enter a repo to learn from.');setSd('arch','');S.busy=false;setOrb('');return;}
+    addMsg('swarm',`**Architect** ingesting **${repo}**...`);addCl(`Architect: learning from ${repo}`);
     try{
-      const contents=await Gh.getContents(repo);
-      const readmeContent=await Gh.getFile(repo,'README.md');
+      const contents=await Gh.contents(repo);const readme=await Gh.file(repo,'README.md');
       const structure=contents.map(f=>`${f.type==='dir'?'DIR':'FILE'} ${f.name}`).join('\n');
-
-      // Try to get key config files
-      let configData='';
-      for(const configFile of ['package.json','requirements.txt','Cargo.toml','pubspec.yaml','pyproject.toml']){
-        const content=await Gh.getFile(repo,configFile);
-        if(content){configData+=`\n\n${configFile}:\n\`\`\`\n${content.substring(0,2000)}\n\`\`\``;break;}
-      }
-
-      const prompt=`Analyze the architecture of this repository:
-
-**File Structure:**
-${structure}
-
-**README:**
-${readmeContent||'No README'}
-${configData}
-
-Provide a comprehensive analysis:
-1. Core Architecture Pattern
-2. Key Design Decisions
-3. Technology Stack Assessment
-4. Code Organization Quality
-5. Patterns worth replicating
-6. Potential improvements`;
-
-      const analysis=await AI.think('You are a senior system architect. Provide thorough, honest analysis.',prompt);
-
-      State.memory.long.push({repo,analysis,ts:NOW()});
+      let cfg='';for(const cf of['package.json','requirements.txt','Cargo.toml','pubspec.yaml']){const c=await Gh.file(repo,cf);if(c){cfg=`\n\n${cf}:\n\`\`\`\n${c.substring(0,2000)}\n\`\`\``;break;}}
+      const analysis=await AI.think('Senior system architect. Thorough, honest analysis.',`Analyze this repo:\n\n**Structure:**\n${structure}\n\n**README:**\n${readme||'None'}${cfg}\n\nProvide:\n1. Architecture Pattern\n2. Key Design Decisions\n3. Tech Stack\n4. Code Quality\n5. Patterns worth replicating\n6. Improvements`);
+      S.mem.long.push({repo,analysis,ts:NOW()});
       addMsg('agent',`Architecture ingested from **${repo}**:\n\n${analysis}`);
-      addMemory(`Learned architecture from ${repo}`);
-      addChangelog(`Architect: Ingested ${repo}`);
-    }catch(e){
-      addMsg('error','Learning failed: '+e.message);
-      addChangelog(`Architect: FAILED learning from ${repo}`);
-    }
-
-    setAgentDot('architect','idle');State.processing=false;setOrb('');
+      addMem(`Learned from ${repo}`);addCl(`Architect: ingested ${repo}`);
+    }catch(e){addMsg('error','Learning failed: '+e.message);}
+    setSd('arch','');S.busy=false;setOrb('');
   },
 
-  // ── SELF-UPGRADE (Architect + Writer) ──
   async selfUpgrade(){
-    if(State.processing)return;
-    State.processing=true;setOrb('processing');setAgentDot('architect','active');setAgentDot('writer','active');
-    addMsg('swarm','**Self-Upgrade Protocol** initiated...');
-    addChangelog('Self-Upgrade: Protocol initiated');
-
+    Gh.require();if(S.busy)return;S.busy=true;setOrb('busy');setSd('arch','on');setSd('write','on');
+    addMsg('swarm','**Self-Upgrade Protocol** initiated...');addCl('Self-Upgrade: started');
     try{
-      const code=await Gh.getFile(State.currentRepo,'docs/chatbot/index.html');
-      if(!code)throw new Error('Could not read current codebase');
+      const code=await Gh.file(S.repo,'docs/chatbot/index.html');if(!code)throw new Error('Cannot read codebase');
+      const upgraded=await AI.think('You write production-grade HTML/CSS/JS. Output the COMPLETE file.',
+        `You are Mulky AI v8.1 upgrading itself. Improve this codebase with:
 
-      const prompt=`You are Mulky AI v8 upgrading itself. Analyze the current codebase and implement these improvements:
+1. Repo Dashboard tab showing all user repos with health scores
+2. GitHub Actions real-time polling (every 60s)
+3. Session management (list/load/delete past sessions)
+4. Keyboard shortcuts panel
+5. Retry logic with exponential backoff on API errors
+6. Contributor Mode indicator when on a fork
+7. Dark/light theme toggle
+8. Notification sound on task completion
+9. Export session as Markdown report
+10. Better mobile responsiveness with slide-out panels
 
-1. Add a "Repo Dashboard" tab showing all user repos with health scores
-2. Add real-time GitHub Actions monitoring (polling every 60s)
-3. Add session management (list/load/delete past sessions from .mulky-ai/sessions/)
-4. Add keyboard shortcuts panel (Ctrl+S save, Ctrl+L load, etc.)
-5. Improve error handling with retry logic and exponential backoff
-6. Add "Contributor Mode" indicator when working on a fork
-7. Add notification sound on task completion
-8. Add dark/light theme toggle
-9. Add export session as Markdown report
-10. Improve mobile responsiveness with slide-out panels
-
-Output the COMPLETE upgraded HTML file. Do not truncate. Do not skip sections.`;
-
-      const upgraded=await AI.think('You write production-grade, clean, well-structured HTML/CSS/JS code. Output complete files only.',prompt);
-      const cleanCode=upgraded.replace(/^```html?\n?/,'').replace(/\n?```$/,'');
-
-      // Create upgrade branch
-      const branchName=`feat/self-upgrade-v8-${Date.now()}`;
-      const mainSha=await Gh.getSha(State.currentRepo);
-      await Gh.createBranch(State.currentRepo,branchName,mainSha);
-
-      // Commit upgraded code
-      const fileData=await Gh.getContents(State.currentRepo,'docs/chatbot/index.html',branchName);
-      await Gh.commit(State.currentRepo,'docs/chatbot/index.html',cleanCode,
-        `feat: Mulky AI v8 Self-Upgrade\n\nImplemented:\n- Repo dashboard with health scores\n- Real-time Actions monitoring\n- Session management\n- Keyboard shortcuts\n- Enhanced error handling with retry\n- Contributor mode indicator\n- Theme toggle\n- Mobile improvements\n- Export as Markdown`,branchName,fileData.sha);
-
-      // Create PR
-      const prHead=State.isFork?`${State.user}:${branchName}`:branchName;
-      const targetRepo=State.isFork?State.originalRepo:State.currentRepo;
-      const prResult=await Gh.pr(targetRepo,'feat: Autonomous Self-Upgrade v8',
-        `Mulky AI v8 has upgraded its own codebase.\n\n**New Features:**\n- Repo dashboard with health scores\n- Real-time GitHub Actions monitoring\n- Session management\n- Keyboard shortcuts\n- Enhanced error handling\n- Contributor mode\n- Theme toggle\n- Mobile improvements\n- Export as Markdown\n\nThis PR was created autonomously by the AI agent.`,prHead);
-
-      addMsg('success',`Self-upgrade PR created: ${prResult.html_url||'Check your repo'}`);
-      addMemory('Self-upgrade protocol executed');
-      addChangelog('Self-Upgrade: PR submitted');
-    }catch(e){
-      addMsg('error','Self-upgrade failed: '+e.message);
-      addChangelog(`Self-Upgrade: FAILED - ${e.message}`);
-    }
-
-    setAgentDot('architect','idle');setAgentDot('writer','idle');State.processing=false;setOrb('');
-  },
+Current code:\n\`\`\`html\n${code}\n\`\`\`\n\nOutput the COMPLETE upgraded HTML. Do not truncate.`);
+      const clean=upgraded.replace(/^```html?\n?/,'').replace(/\n?```$/,'');
+      const bName=`feat/self-upgrade-${Date.now()}`;const mainSha=await Gh.sha(S.repo);
+      await Gh.branch(S.repo,bName,mainSha);
+      const fd=await Gh.contents(S.repo,'docs/chatbot/index.html',bName);
+      await Gh.commit(S.repo,'docs/chatbot/index.html',clean,'feat: Mulky AI Self-Upgrade\n\n- Repo dashboard\n- Actions polling\n- Session management\n- Keyboard shortcuts\n- Retry logic\n- Theme toggle\n- Mobile improvements\n- Export Markdown',bName,fd.sha);
+      const head=S.isFork?`${S.user}:${bName}`:bName;const target=S.isFork?S.origRepo:S.repo;
+      const pr=await Gh.pr(target,'feat: Autonomous Self-Upgrade v8.1','Mulky AI has upgraded its own codebase.\n\nCreated autonomously by the AI agent.',head);
+      addMsg('success',`Self-upgrade PR: ${pr.html_url||'check repo'}`);
+      addMem('Self-upgrade executed');addCl('Self-Upgrade: PR submitted');
+    }catch(e){addMsg('error','Self-upgrade failed: '+e.message);addCl('Self-Upgrade: FAILED');}
+    setSd('arch','');setSd('write','');S.busy=false;setOrb('');
+  }
 };
 
-// ─── INPUT HANDLER ────────────────────────────────────────────────────────
-$('userInput').addEventListener('keydown',e=>{
-  if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();Chat.send();}
-});
+// ── INPUT ──────────────────────────────────────────────────────────────────
+$('userInput').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();Chat.send();}});
+$('userInput').addEventListener('input',function(){this.style.height='auto';this.style.height=Math.min(this.scrollHeight,120)+'px';});
 
-// Auto-resize textarea
-$('userInput').addEventListener('input',function(){
-  this.style.height='auto';
-  this.style.height=Math.min(this.scrollHeight,120)+'px';
-});
-
-// ─── KEYBOARD SHORTCUTS ──────────────────────────────────────────────────
+// ── KEYBOARD SHORTCUTS ────────────────────────────────────────────────────
 document.addEventListener('keydown',e=>{
-  if(e.ctrlKey||e.metaKey){
-    if(e.key==='s'){e.preventDefault();Memory.save();}
-    if(e.key==='l'){e.preventDefault();Memory.load();}
-  }
+  if(e.ctrlKey||e.metaKey){if(e.key==='s'){e.preventDefault();App.saveState();}if(e.key==='l'){e.preventDefault();App.loadState();}}
+  if(e.key==='Escape'){$('loginModal').classList.remove('show');}
 });
 
-// ─── INIT ─────────────────────────────────────────────────────────────────
-setOrb('offline');
-addMsg('system','Mulky AI v8 initialized. Authenticate to begin.');
+// ── INIT ──────────────────────────────────────────────────────────────────
+setOrb('off');
 </script>
 </body>
 </html>
