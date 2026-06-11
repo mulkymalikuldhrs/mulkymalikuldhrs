@@ -260,3 +260,29 @@ class Mulky:
 > **仅用于教育目的。** 作者对任何损失不承担责任。
 
 <p align="center"><strong>Mulky Malikul Dhaher</strong> &mdash; <a href="mailto:mulkymalikudhr@mail.com">mulkymalikudhr@mail.com</a></p>
+
+
+## 🤝 Contribute to Our Projects
+
+We're actively looking for contributors across all 28 open source projects! Whether you're a beginner or experienced developer, there's a place for you.
+
+### 🚀 [Visit Our Contributor Hub](https://mulkymalikuldhrs.github.io/contribute-to-our-projects/)
+
+### Featured Projects Seeking Contributors
+
+| Project | Description | Stars | Tech Stack |
+|---------|-------------|-------|------------|
+| [ProxyGateLLM](https://github.com/mulkymalikuldhrs/ProxyGateLLM) | Multi-LLM gateway with priority fallback | ⭐ 36 | Express.js, TypeScript |
+| [opencode-android](https://github.com/mulkymalikuldhrs/opencode-android) | AI coding assistant for Android | ⭐ 27 | Kotlin |
+| [cyber-shell-x-nexus](https://github.com/mulkymalikuldhrs/cyber-shell-x-nexus) | AI pentesting toolkit with 5-agent orchestration | ⭐ 4 | Express.js, React, TypeScript |
+| [AI-MultiColony-Ecosystem](https://github.com/mulkymalikuldhrs/AI-MultiColony-Ecosystem) | Multi-agent AI colony simulation | ⭐ 3 | Python |
+| [HermesQuantOS](https://github.com/mulkymalikuldhrs/HermesQuantOS) | Quantitative trading system | ⭐ 2 | Python |
+
+### How to Get Started
+1. 📋 Browse [good first issues](https://github.com/search?q=org%3Amulkymalikuldhrs+label%3A%22good+first+issue%22+state%3Aopen)
+2. 📖 Read the [CONTRIBUTING.md](https://github.com/mulkymalikuldhrs/cyber-shell-x-nexus/blob/main/CONTRIBUTING.md) guide
+3. 🍴 Fork, code, and submit a PR
+4. 🎉 Celebrate your first contribution!
+
+Every project has `good first issue` labels, CONTRIBUTING.md guides, issue templates, and a welcoming community. No contribution is too small!
+
