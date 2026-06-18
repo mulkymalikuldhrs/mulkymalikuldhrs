@@ -18,9 +18,9 @@
 
 <p align="center">
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/header-glow.svg"/>
-<source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/header-glow-light.svg"/>
-<img src="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/header-glow.svg" width="100%" alt="glow"/>
+<source media="(prefers-color-scheme: dark)" srcset="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/header-glow.svg"/>
+<source media="(prefers-color-scheme: light)" srcset="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/header-glow-light.svg"/>
+<img src="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/header-glow.svg" width="100%" alt="glow"/>
 </picture>
 </p>
 
@@ -28,14 +28,14 @@
 
 <p align="center">
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/terminal-header.svg"/>
-<source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/terminal-header-light.svg"/>
-<img src="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/terminal-header.svg" width="300" alt="terminal"/>
+<source media="(prefers-color-scheme: dark)" srcset="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/terminal-header.svg"/>
+<source media="(prefers-color-scheme: light)" srcset="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/terminal-header-light.svg"/>
+<img src="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/terminal-header.svg" width="300" alt="terminal"/>
 </picture>
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/status-live.svg"/>
-<source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/status-live-light.svg"/>
-<img src="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/status-live.svg" alt="online"/>
+<source media="(prefers-color-scheme: dark)" srcset="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/status-live.svg"/>
+<source media="(prefers-color-scheme: light)" srcset="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/status-live-light.svg"/>
+<img src="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/status-live.svg" alt="online"/>
 </picture>
 </p>
 
@@ -47,9 +47,9 @@
 
 <p align="center">
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/pulse-line.svg"/>
-<source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/pulse-line-light.svg"/>
-<img src="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/pulse-line.svg" width="100%" alt="pulse"/>
+<source media="(prefers-color-scheme: dark)" srcset="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/pulse-line.svg"/>
+<source media="(prefers-color-scheme: light)" srcset="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/pulse-line-light.svg"/>
+<img src="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/pulse-line.svg" width="100%" alt="pulse"/>
 </picture>
 </p>
 
@@ -85,9 +85,9 @@ class Mulky:
 
 <p align="center">
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/divider-cyan.svg"/>
-<source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/divider-cyan-light.svg"/>
-<img src="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/divider-cyan.svg" width="100%" alt="divider"/>
+<source media="(prefers-color-scheme: dark)" srcset="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/divider-cyan.svg"/>
+<source media="(prefers-color-scheme: light)" srcset="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/divider-cyan-light.svg"/>
+<img src="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/divider-cyan.svg" width="100%" alt="divider"/>
 </picture>
 </p>
 
@@ -106,9 +106,9 @@ class Mulky:
 
 <p align="center">
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/divider-gold.svg"/>
-<source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/divider-gold-light.svg"/>
-<img src="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/divider-gold.svg" width="100%" alt="divider"/>
+<source media="(prefers-color-scheme: dark)" srcset="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/divider-gold.svg"/>
+<source media="(prefers-color-scheme: light)" srcset="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/divider-gold-light.svg"/>
+<img src="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/divider-gold.svg" width="100%" alt="divider"/>
 </picture>
 </p>
 
@@ -125,9 +125,9 @@ class Mulky:
 
 <p align="center">
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/divider-cyan.svg"/>
-<source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/divider-cyan-light.svg"/>
-<img src="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/divider-cyan.svg" width="100%" alt="divider"/>
+<source media="(prefers-color-scheme: dark)" srcset="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/divider-cyan.svg"/>
+<source media="(prefers-color-scheme: light)" srcset="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/divider-cyan-light.svg"/>
+<img src="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/divider-cyan.svg" width="100%" alt="divider"/>
 </picture>
 </p>
 
@@ -138,9 +138,9 @@ class Mulky:
 
 <p align="center">
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/divider-gold.svg"/>
-<source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/divider-gold-light.svg"/>
-<img src="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/divider-gold.svg" width="100%" alt="divider"/>
+<source media="(prefers-color-scheme: dark)" srcset="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/divider-gold.svg"/>
+<source media="(prefers-color-scheme: light)" srcset="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/divider-gold-light.svg"/>
+<img src="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/divider-gold.svg" width="100%" alt="divider"/>
 </picture>
 </p>
 
@@ -150,9 +150,9 @@ class Mulky:
 
 <p align="center">
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/divider-cyan.svg"/>
-<source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/divider-cyan-light.svg"/>
-<img src="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/divider-cyan.svg" width="100%" alt="divider"/>
+<source media="(prefers-color-scheme: dark)" srcset="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/divider-cyan.svg"/>
+<source media="(prefers-color-scheme: light)" srcset="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/divider-cyan-light.svg"/>
+<img src="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/divider-cyan.svg" width="100%" alt="divider"/>
 </picture>
 </p>
 
@@ -166,9 +166,9 @@ class Mulky:
 
 <p align="center">
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/pulse-line.svg"/>
-<source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/pulse-line-light.svg"/>
-<img src="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/pulse-line.svg" width="100%" alt="pulse"/>
+<source media="(prefers-color-scheme: dark)" srcset="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/pulse-line.svg"/>
+<source media="(prefers-color-scheme: light)" srcset="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/pulse-line-light.svg"/>
+<img src="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/pulse-line.svg" width="100%" alt="pulse"/>
 </picture>
 </p>
 
@@ -215,9 +215,9 @@ class Mulky:
 
 <p align="center">
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/divider-gold.svg"/>
-<source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/divider-gold-light.svg"/>
-<img src="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/divider-gold.svg" width="100%" alt="divider"/>
+<source media="(prefers-color-scheme: dark)" srcset="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/divider-gold.svg"/>
+<source media="(prefers-color-scheme: light)" srcset="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/divider-gold-light.svg"/>
+<img src="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/divider-gold.svg" width="100%" alt="divider"/>
 </picture>
 </p>
 
@@ -510,9 +510,9 @@ graph TD
 
 <p align="center">
 <picture>
-<source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/pulse-line.svg"/>
-<source media="(prefers-color-scheme: light)" srcset="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/pulse-line-light.svg"/>
-<img src="https://raw.githubusercontent.com/mulkymalikuldhrs/mulkymalikuldhrs/main/assets/pulse-line.svg" width="100%" alt="pulse"/>
+<source media="(prefers-color-scheme: dark)" srcset="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/pulse-line.svg"/>
+<source media="(prefers-color-scheme: light)" srcset="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/pulse-line-light.svg"/>
+<img src="https://codeberg.org/Dhaher-Labs/mulkymalikuldhrs/raw/branch/main/assets/pulse-line.svg" width="100%" alt="pulse"/>
 </picture>
 </p>
 
