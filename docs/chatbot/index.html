@@ -2,313 +2,2189 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>Mulky AI v9.0 — Autonomous DevSecOps Swarm</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mulky AI — Autonomous DevSecOps Swarm</title>
+<meta name="description" content="Mulky AI autonomous DevSecOps swarm workbench with CI/CD pipelines, RepoPilot repair, pull request automation, commit telemetry, and zero-storage GitHub authentication.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 <style>
-:root{
-  --void:#030610;--deep:#080e22;--panel:rgba(8,14,34,0.72);--card:rgba(12,20,48,0.55);
-  --elevated:rgba(16,26,56,0.6);--hover:rgba(0,229,255,0.07);
-  --cyan:#00e5ff;--blue:#4f8fff;--purple:#a78bfa;--green:#34d399;--red:#f87171;
-  --orange:#fbbf24;--teal:#2dd4bf;--pink:#f472b6;
-  --txt:#f0f4ff;--txt2:#b8c5db;--dim:#5e7190;--mute:#3b4f6e;
-  --bdr:rgba(255,255,255,0.07);--bdr2:rgba(0,229,255,0.22);
-  --glass-blur:blur(22px);
-  --radius:14px;--radius-sm:8px;
+:root {
+  /* Skeuomorphic Anodized Aluminum & Recessed Instrument Palette */
+  --chassis-bg: #15181e;
+  --panel-top: #252a34;
+  --panel-bot: #1c2028;
+  --plate-top: #2c323e;
+  --plate-bot: #212630;
+  --well-bg: #0c0f14;
+  --well-elevated: #11151c;
+
+  /* Etched Borders & Bevels */
+  --bevel-light: rgba(255, 255, 255, 0.09);
+  --bevel-strong: rgba(255, 255, 255, 0.16);
+  --groove-dark: #090b0f;
+  --groove-edge: rgba(0, 0, 0, 0.55);
+
+  /* Typography */
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+  --text-muted: #94a3b8;
+  --text-subtle: #64748b;
+
+  /* Hardware Signal Accents (10% Budget) */
+  --signal-amber: #f59e0b;
+  --signal-amber-hi: #fbbf24;
+  --signal-amber-lo: #b45309;
+  --signal-sky: #38bdf8;
+  --signal-green: #10b981;
+  --signal-red: #ef4444;
+
+  /* Typefaces (2+1 Rule) */
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-body: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 12px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
-*{margin:0;padding:0;box-sizing:border-box}
-html,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',system-ui,sans-serif;background:var(--void);color:var(--txt2)}
-::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:transparent}::-webkit-scrollbar-thumb{background:rgba(0,229,255,0.18);border-radius:4px}
-::selection{background:rgba(0,229,255,0.25);color:#fff}
 
-/* ── AMBIENT ── */
-.ambient{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
-.orb{position:absolute;border-radius:50%;filter:blur(120px);will-change:transform;opacity:.6}
-.orb-1{width:600px;height:600px;background:radial-gradient(circle,rgba(0,229,255,0.1),transparent 70%);top:-12%;left:-8%;animation:orbF 30s ease-in-out infinite}
-.orb-2{width:500px;height:500px;background:radial-gradient(circle,rgba(139,92,246,0.08),transparent 70%);bottom:-15%;right:-8%;animation:orbF 36s ease-in-out infinite reverse}
-.orb-3{width:350px;height:350px;background:radial-gradient(circle,rgba(0,229,255,0.06),transparent 70%);top:40%;right:20%;animation:orbF 24s ease-in-out infinite 5s}
-@keyframes orbF{0%,100%{transform:translate(0,0) scale(1)}25%{transform:translate(60px,-40px) scale(1.1)}50%{transform:translate(-30px,50px) scale(0.95)}75%{transform:translate(-50px,-20px) scale(1.05)}}
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
 
-/* ── GLASS MIXIN ── */
-.glass{background:var(--panel);backdrop-filter:var(--glass-blur);-webkit-backdrop-filter:var(--glass-blur);border:1px solid var(--bdr);border-radius:var(--radius)}
-.glass-card{background:var(--card);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--bdr);border-radius:var(--radius-sm)}
-.glow-border{border:1px solid var(--bdr2);box-shadow:0 0 20px rgba(0,229,255,0.04),inset 0 0 20px rgba(0,229,255,0.02)}
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: var(--chassis-bg);
+  background-image:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.012) 0px,
+      rgba(255, 255, 255, 0.012) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    radial-gradient(circle at 50% 0%, rgba(255, 255, 255, 0.03), transparent 70%);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.55;
+  letter-spacing: 0.01em;
+  -webkit-font-smoothing: antialiased;
+}
 
-/* ── APP SHELL ── */
-#app{position:relative;z-index:1;display:flex;flex-direction:column;width:100%;height:100%;overflow:hidden}
+::selection {
+  background: rgba(245, 158, 11, 0.28);
+  color: #fff;
+}
 
-/* ── TOP BAR ── */
-.topbar{display:flex;align-items:center;gap:10px;padding:8px 14px;background:rgba(8,14,34,0.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--bdr);flex-shrink:0;z-index:10}
-.topbar-brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15px;color:var(--txt);white-space:nowrap}
-.topbar-brand .ico{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--cyan),var(--purple));display:flex;align-items:center;justify-content:center;font-size:14px;color:#fff}
-.topbar-swarm{display:flex;gap:6px;align-items:center;flex:1;justify-content:center;overflow-x:auto;scrollbar-width:none}
-.topbar-swarm::-webkit-scrollbar{display:none}
-.swarm-dot{display:flex;align-items:center;gap:4px;padding:3px 8px;border-radius:20px;font-size:11px;font-weight:500;background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.06);white-space:nowrap;transition:all .3s}
-.swarm-dot .dot{width:7px;height:7px;border-radius:50%;flex-shrink:0}
-.swarm-dot.active .dot{box-shadow:0 0 6px currentColor}
-.topbar-actions{display:flex;gap:6px;align-items:center;flex-shrink:0}
-.btn{display:inline-flex;align-items:center;gap:6px;padding:6px 14px;border-radius:var(--radius-sm);font-size:12px;font-weight:600;cursor:pointer;border:none;transition:all .2s;font-family:inherit;white-space:nowrap}
-.btn-ghost{background:rgba(255,255,255,0.06);color:var(--txt2);border:1px solid var(--bdr)}
-.btn-ghost:hover{background:rgba(0,229,255,0.1);color:var(--cyan);border-color:var(--bdr2)}
-.btn-primary{background:linear-gradient(135deg,rgba(0,229,255,0.2),rgba(139,92,246,0.2));color:var(--cyan);border:1px solid var(--bdr2)}
-.btn-primary:hover{background:linear-gradient(135deg,rgba(0,229,255,0.3),rgba(139,92,246,0.3));box-shadow:0 0 16px rgba(0,229,255,0.15)}
-.btn-sm{padding:4px 10px;font-size:11px}
-.btn-icon{width:32px;height:32px;padding:0;justify-content:center;border-radius:8px}
+::-webkit-scrollbar { width: 7px; height: 7px; }
+::-webkit-scrollbar-track { background: #0a0c10; }
+::-webkit-scrollbar-thumb {
+  background: #2b313c;
+  border-radius: 4px;
+  border: 1px solid #0e1116;
+}
+::-webkit-scrollbar-thumb:hover { background: #3a4250; }
 
-/* ── MOBILE TABS ── */
-.mobile-tabs{display:none;flex-shrink:0;background:rgba(8,14,34,0.9);border-bottom:1px solid var(--bdr);padding:0 8px}
-.mobile-tabs button{flex:1;padding:10px 0;font-size:12px;font-weight:600;color:var(--dim);background:none;border:none;border-bottom:2px solid transparent;cursor:pointer;font-family:inherit;transition:all .2s}
-.mobile-tabs button.active{color:var(--cyan);border-bottom-color:var(--cyan)}
+:focus-visible {
+  outline: 2px solid var(--signal-amber);
+  outline-offset: 2px;
+}
 
-/* ── MAIN LAYOUT ── */
-.main{display:flex;flex:1;overflow:hidden;gap:0}
+#app {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
 
-/* ── TERMINAL PANEL ── */
-.terminal-panel{width:340px;flex-shrink:0;display:flex;flex-direction:column;border-right:1px solid var(--bdr);overflow:hidden;transition:width .3s}
-.terminal-header{display:flex;align-items:center;justify-content:space-between;padding:8px 12px;border-bottom:1px solid var(--bdr);flex-shrink:0}
-.terminal-header h3{font-size:12px;font-weight:700;color:var(--txt);display:flex;align-items:center;gap:6px;text-transform:uppercase;letter-spacing:.5px}
-.terminal-body{flex:1;overflow-y:auto;padding:10px;font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.7;color:var(--green)}
-.term-line{white-space:pre-wrap;word-break:break-all;animation:termIn .15s ease}
-.term-line.cmd{color:var(--cyan)}
-.term-line.warn{color:var(--orange)}
-.term-line.err{color:var(--red)}
-.term-line.info{color:var(--blue)}
-.term-line.ok{color:var(--green)}
-.term-line.agent{color:var(--purple)}
-.term-line.dim{color:var(--dim)}
-.term-line .ts{color:var(--muted);font-size:10px;margin-right:6px}
-@keyframes termIn{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
-.terminal-input-row{display:flex;align-items:center;gap:4px;padding:6px 10px;border-top:1px solid var(--bdr);flex-shrink:0}
-.terminal-input-row .prompt{color:var(--cyan);font-family:'JetBrains Mono',monospace;font-size:12px;font-weight:700}
-.terminal-input-row input{flex:1;background:none;border:none;outline:none;color:var(--txt);font-family:'JetBrains Mono',monospace;font-size:11.5px}
+/* ── TOP BAR CONTRACT (3 Zones, Single Row) ── */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 62px;
+  padding: 0 22px;
+  background: linear-gradient(180deg, #2a303b 0%, #1d2129 100%);
+  border-bottom: 1px solid var(--groove-dark);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 4px 14px rgba(0, 0, 0, 0.45);
+  flex-shrink: 0;
+  z-index: 20;
+}
 
-/* ── CHAT PANEL ── */
-.chat-panel{flex:1;display:flex;flex-direction:column;overflow:hidden;min-width:0}
-.chat-messages{flex:1;overflow-y:auto;padding:16px;display:flex;flex-direction:column;gap:10px;scroll-behavior:smooth}
-.msg{max-width:88%;display:flex;gap:8px;animation:msgIn .25s ease}
-.msg.user{align-self:flex-end;flex-direction:row-reverse}
-.msg-avatar{width:30px;height:30px;border-radius:10px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:700}
-.msg.bot .msg-avatar{background:linear-gradient(135deg,var(--cyan),var(--purple));color:#fff}
-.msg.user .msg-avatar{background:var(--elevated);color:var(--txt2)}
-.msg-bubble{padding:10px 14px;border-radius:14px;font-size:13.5px;line-height:1.65;word-break:break-word}
-.msg.bot .msg-bubble{background:var(--card);border:1px solid var(--bdr);color:var(--txt2)}
-.msg.user .msg-bubble{background:linear-gradient(135deg,rgba(0,229,255,0.15),rgba(139,92,246,0.15));border:1px solid var(--bdr2);color:var(--txt)}
-.msg-bubble code{font-family:'JetBrains Mono',monospace;font-size:12px;background:rgba(0,0,0,0.3);padding:1px 5px;border-radius:4px}
-.msg-bubble pre{margin:8px 0 0;padding:10px;border-radius:8px;background:rgba(0,0,0,0.35);overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:11.5px;line-height:1.5}
-@keyframes msgIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+.topbar-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  text-decoration: none;
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.7);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
 
-/* typing indicator */
-.typing{display:flex;gap:4px;padding:10px 14px}
-.typing span{width:6px;height:6px;border-radius:50%;background:var(--dim);animation:blink 1.2s infinite}
-.typing span:nth-child(2){animation-delay:.2s}
-.typing span:nth-child(3){animation-delay:.4s}
-@keyframes blink{0%,80%,100%{opacity:.3}40%{opacity:1}}
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, #171a21 0%, #0d1015 100%);
+  border: 1px solid #090b0f;
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.08);
+  color: var(--signal-amber-hi);
+  flex-shrink: 0;
+}
 
-/* ── CHAT INPUT ── */
-.chat-input-area{padding:10px 14px;border-top:1px solid var(--bdr);flex-shrink:0}
-.chat-input-row{display:flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--bdr);border-radius:var(--radius);padding:4px 6px;transition:border-color .2s}
-.chat-input-row:focus-within{border-color:var(--bdr2);box-shadow:0 0 12px rgba(0,229,255,0.08)}
-.chat-input-row textarea{flex:1;background:none;border:none;outline:none;color:var(--txt);font-family:'Inter',sans-serif;font-size:13.5px;resize:none;max-height:120px;line-height:1.5;padding:6px 8px}
-.chat-input-row textarea::placeholder{color:var(--dim)}
-.chat-tools{display:flex;gap:4px;align-items:center;flex-shrink:0}
-.chat-tools .btn-icon{width:34px;height:34px;font-size:14px}
-.tool-active{color:var(--cyan)!important;background:rgba(0,229,255,0.1)!important}
-.voice-recording{color:var(--red)!important;animation:pulse 1s infinite}
-@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.topbar-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 9px;
+  background: var(--well-bg);
+  border: 1px solid var(--groove-dark);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.82), 0 1px 0 rgba(255, 255, 255, 0.07);
+}
 
-/* ── WELCOME ── */
-.welcome{display:flex;flex-direction:column;align-items:center;justify-content:center;flex:1;text-align:center;padding:24px;gap:16px}
-.welcome-icon{width:64px;height:64px;border-radius:20px;background:linear-gradient(135deg,var(--cyan),var(--purple));display:flex;align-items:center;justify-content:center;font-size:28px;color:#fff;box-shadow:0 0 40px rgba(0,229,255,0.2)}
-.welcome h2{font-size:22px;font-weight:800;color:var(--txt)}
-.welcome p{font-size:13px;color:var(--dim);max-width:400px;line-height:1.6}
-.quick-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:8px}
-.quick-actions .btn{font-size:12px}
+.nav-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 34px;
+  padding: 0 12px;
+  border-radius: 6px;
+  background: transparent;
+  border: 1px solid transparent;
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: color 140ms var(--ease), background 140ms var(--ease);
+}
 
-/* ── LOGIN MODAL ── */
-.modal-overlay{position:fixed;inset:0;background:rgba(3,6,16,0.8);backdrop-filter:blur(8px);z-index:100;display:none;align-items:center;justify-content:center;padding:20px}
-.modal-overlay.show{display:flex}
-.modal{width:100%;max-width:420px;padding:28px;animation:modalIn .3s ease}
-.modal h2{font-size:20px;font-weight:800;color:var(--txt);margin-bottom:6px}
-.modal p{font-size:13px;color:var(--dim);margin-bottom:20px;line-height:1.5}
-.modal-step{margin-bottom:16px}
-.modal-step label{display:block;font-size:12px;font-weight:600;color:var(--txt2);margin-bottom:6px}
-.modal-step input{width:100%;padding:10px 14px;border-radius:var(--radius-sm);background:var(--card);border:1px solid var(--bdr);color:var(--txt);font-family:'JetBrains Mono',monospace;font-size:13px;outline:none;transition:border-color .2s}
-.modal-step input:focus{border-color:var(--bdr2)}
-.oauth-box{text-align:center;padding:24px 16px}
-.oauth-code{font-size:28px;font-weight:800;color:var(--cyan);letter-spacing:4px;padding:12px 24px;background:rgba(0,229,255,0.08);border:2px dashed var(--bdr2);border-radius:var(--radius-sm);display:inline-block;margin:12px 0;cursor:pointer;transition:all .2s;user-select:all}
-.oauth-code:hover{background:rgba(0,229,255,0.14);border-color:var(--cyan)}
-.oauth-link{color:var(--cyan);font-size:13px;text-decoration:none;font-weight:600}
-.oauth-link:hover{text-decoration:underline}
-.oauth-status{font-size:12px;color:var(--dim);margin-top:12px}
-.oauth-status.polling{color:var(--orange)}
-.oauth-status.success{color:var(--green)}
-.oauth-status.error{color:var(--red)}
-.divider{display:flex;align-items:center;gap:12px;margin:18px 0;color:var(--dim);font-size:11px}
-.divider::before,.divider::after{content:'';flex:1;height:1px;background:var(--bdr)}
-.modal-close{position:absolute;top:12px;right:14px;background:none;border:none;color:var(--dim);font-size:18px;cursor:pointer}
-@keyframes modalIn{from{opacity:0;transform:scale(.95) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.nav-link:hover { color: var(--text-primary); }
 
-/* ── TOAST ── */
-.toast-container{position:fixed;top:60px;right:14px;z-index:200;display:flex;flex-direction:column;gap:8px}
-.toast{padding:10px 16px;border-radius:var(--radius-sm);font-size:12px;font-weight:500;animation:toastIn .3s ease;max-width:320px}
-.toast.info{background:rgba(0,229,255,0.15);border:1px solid rgba(0,229,255,0.25);color:var(--cyan)}
-.toast.success{background:rgba(52,211,153,0.15);border:1px solid rgba(52,211,153,0.25);color:var(--green)}
-.toast.error{background:rgba(248,113,113,0.15);border:1px solid rgba(248,113,113,0.25);color:var(--red)}
-@keyframes toastIn{from{opacity:0;transform:translateX(20px)}to{opacity:1;transform:translateX(0)}}
+.nav-link.active {
+  background: linear-gradient(180deg, #353c4a 0%, #262c37 100%);
+  border-color: #11141a;
+  color: var(--text-primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 3px rgba(0, 0, 0, 0.65);
+}
+
+.topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+/* Tactile Skeuomorphic Push-Buttons */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: filter 140ms var(--ease), transform 80ms var(--ease), box-shadow 80ms var(--ease);
+}
+
+.btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.btn-secondary {
+  background: linear-gradient(180deg, #353b47 0%, #252a33 100%);
+  border: 1px solid #11141a;
+  color: var(--text-primary);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.15),
+    0 2px 5px rgba(0, 0, 0, 0.45),
+    0 1px 0 rgba(0, 0, 0, 0.7);
+}
+
+.btn-secondary:hover:not(:disabled) {
+  background: linear-gradient(180deg, #3c4352 0%, #2a303b 100%);
+}
+
+.btn-secondary:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.72), 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.btn-primary {
+  background: linear-gradient(180deg, #fbbf24 0%, #d97706 100%);
+  border: 1px solid #78350f;
+  color: #161108;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.28);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.5),
+    0 2px 6px rgba(0, 0, 0, 0.5),
+    0 1px 0 rgba(0, 0, 0, 0.75);
+}
+
+.btn-primary:hover:not(:disabled) { filter: brightness(1.06); }
+
+.btn-primary:active:not(:disabled) {
+  transform: translateY(1px);
+  background: linear-gradient(180deg, #d97706 0%, #b45309 100%);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.55);
+}
+
+.btn-ghost {
+  background: linear-gradient(180deg, #272c36 0%, #1f242c 100%);
+  border: 1px solid #12151b;
+  color: var(--text-secondary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+.btn-ghost:hover:not(:disabled) {
+  background: linear-gradient(180deg, #2e3440 0%, #242933 100%);
+  color: var(--text-primary);
+}
+
+.btn-ghost:active:not(:disabled) {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.65);
+}
+
+.btn-danger {
+  background: linear-gradient(180deg, #dc2626 0%, #991b1b 100%);
+  border: 1px solid #450a0a;
+  color: #fef2f2;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.btn-sm {
+  min-height: 36px;
+  padding: 6px 12px;
+  font-size: 12.5px;
+}
+
+.btn-icon {
+  width: 40px;
+  min-height: 40px;
+  padding: 0;
+}
+
+/* Mobile Tabs */
+.mobile-tabs {
+  display: none;
+  flex-shrink: 0;
+  background: #14171d;
+  border-bottom: 1px solid var(--groove-dark);
+  padding: 6px 8px;
+  gap: 5px;
+}
+
+.mobile-tabs button {
+  flex: 1;
+  min-height: 42px;
+  padding: 0 4px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, #222730 0%, #1a1e26 100%);
+  border: 1px solid #0e1116;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.mobile-tabs button.active {
+  background: var(--well-bg);
+  color: var(--signal-amber-hi);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.85);
+}
+
+/* ── WORKSPACE SHELL ── */
+.workspace {
+  display: flex;
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+  gap: 1px;
+  background: var(--groove-dark);
+}
+
+/* ── LEFT SIDEBAR ── */
+.sidebar {
+  width: 280px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, var(--panel-top) 0%, var(--panel-bot) 100%);
+  box-shadow: inset 0 1px 0 var(--bevel-light), inset -1px 0 0 rgba(0, 0, 0, 0.35);
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+}
+
+.sidebar-section {
+  padding: 15px 16px;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.55);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.04);
+}
+
+.sidebar-section:last-child {
+  border-bottom: none;
+  box-shadow: none;
+}
+
+.section-label {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.6);
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.section-meta {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.agent-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.agent-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, #2a303b 0%, #21262f 100%);
+  border: 1px solid #101318;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.09), 0 1px 3px rgba(0, 0, 0, 0.45);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 13px;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 80ms var(--ease), background 140ms var(--ease);
+}
+
+.agent-row:hover {
+  background: linear-gradient(180deg, #323946 0%, #262c36 100%);
+  color: var(--text-primary);
+}
+
+.agent-row:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.72);
+}
+
+.agent-row-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.agent-row-icon {
+  width: 18px;
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 12px;
+  flex-shrink: 0;
+}
+
+.agent-row-name {
+  font-weight: 600;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.agent-state {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.led-lamp {
+  width: 7px;
+  height: 7px;
+  border-radius: 2px;
+  border: 1px solid rgba(0, 0, 0, 0.75);
+  box-shadow: inset 0 1px 1px rgba(255, 255, 255, 0.3);
+}
+
+.agent-state.idle { color: var(--text-subtle); }
+.agent-state.idle .led-lamp { background: #334155; box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.8); }
+
+.agent-state.active { color: var(--signal-amber-hi); }
+.agent-state.active .led-lamp { background: var(--signal-amber); box-shadow: 0 0 6px rgba(245, 158, 11, 0.65); }
+
+.agent-state.done { color: #34d399; }
+.agent-state.done .led-lamp { background: var(--signal-green); box-shadow: 0 0 5px rgba(16, 185, 129, 0.55); }
+
+.agent-state.error { color: #fca5a5; }
+.agent-state.error .led-lamp { background: var(--signal-red); box-shadow: 0 0 5px rgba(239, 68, 68, 0.6); }
+
+.repo-picker {
+  width: 100%;
+  min-height: 38px;
+  padding: 0 10px;
+  margin-bottom: 10px;
+  background: var(--well-bg);
+  border: 1px solid var(--groove-dark);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+.meta-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--well-bg);
+  border: 1px solid var(--groove-dark);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.05);
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 12px;
+}
+
+.meta-key { color: var(--text-muted); }
+
+.meta-val {
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-variant-numeric: tabular-nums;
+  max-width: 145px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sidebar-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.sidebar-actions .btn {
+  width: 100%;
+  justify-content: flex-start;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding: 14px 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.terms-link-btn {
+  background: none;
+  border: none;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 12px;
+  text-align: left;
+  cursor: pointer;
+  padding: 4px 2px;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.terms-link-btn:hover { color: var(--text-primary); }
+
+/* ── CENTER STAGE ── */
+.center-stage {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  background: #171a21;
+  overflow: hidden;
+}
+
+.view-panel {
+  display: none;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+
+.view-panel.active { display: flex; }
+
+.stage-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 22px;
+  background: linear-gradient(180deg, #222731 0%, #1b1f27 100%);
+  border-bottom: 1px solid var(--groove-dark);
+  box-shadow: inset 0 1px 0 var(--bevel-light);
+  flex-shrink: 0;
+}
+
+.stage-heading {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.stage-heading h1 {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.7);
+  white-space: nowrap;
+}
+
+.stage-subtext {
+  font-size: 12.5px;
+  color: var(--text-muted);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.stage-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.select-control {
+  min-height: 36px;
+  padding: 0 10px;
+  background: var(--well-bg);
+  border: 1px solid var(--groove-dark);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.8), 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  cursor: pointer;
+}
+
+/* Chat Well */
+.chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px;
+  margin: 14px 16px 0;
+  border-radius: var(--radius-md);
+  background: var(--well-bg);
+  border: 1px solid var(--groove-dark);
+  box-shadow:
+    inset 0 3px 10px rgba(0, 0, 0, 0.85),
+    inset 0 1px 2px rgba(0, 0, 0, 0.9),
+    0 1px 0 rgba(255, 255, 255, 0.06);
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  scroll-behavior: smooth;
+}
+
+.welcome {
+  margin: auto;
+  max-width: 660px;
+  width: 100%;
+  padding: 12px 0;
+}
+
+.welcome-kicker {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--signal-amber-hi);
+  margin-bottom: 10px;
+}
+
+.welcome h2 {
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 2.7vw, 2.15rem);
+  font-weight: 700;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: var(--text-primary);
+  text-wrap: balance;
+  margin-bottom: 12px;
+}
+
+.welcome p {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 58ch;
+  margin-bottom: 20px;
+}
+
+.quick-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.quick-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  padding: 14px 16px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, #272d38 0%, #1e232c 100%);
+  border: 1px solid #0d1015;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.1),
+    0 3px 8px rgba(0, 0, 0, 0.5);
+  text-align: left;
+  cursor: pointer;
+  transition: transform 100ms var(--ease), background 140ms var(--ease);
+}
+
+.quick-card:hover {
+  background: linear-gradient(180deg, #2e3542 0%, #242934 100%);
+}
+
+.quick-card:active {
+  transform: translateY(1px);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.72);
+}
+
+.quick-card-title {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.quick-card-desc {
+  font-size: 12.5px;
+  color: var(--text-muted);
+}
+
+.welcome-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Message Plates */
+.msg {
+  display: flex;
+  gap: 12px;
+  max-width: 820px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.msg.user { flex-direction: row-reverse; }
+
+.msg-avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  flex-shrink: 0;
+  margin-top: 2px;
+  background: linear-gradient(180deg, #2e3440 0%, #20252e 100%);
+  border: 1px solid #090b0f;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.msg.bot .msg-avatar { color: var(--signal-amber-hi); }
+.msg.user .msg-avatar { color: var(--signal-sky); }
+
+.msg-content {
+  min-width: 0;
+  max-width: calc(100% - 46px);
+}
+
+.msg-meta {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11.5px;
+  color: var(--text-subtle);
+  margin-bottom: 4px;
+}
+
+.msg.user .msg-meta { justify-content: flex-end; }
+.msg-author { font-weight: 600; color: var(--text-muted); }
+.msg-time { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+.msg-bubble {
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  font-size: 14px;
+  line-height: 1.65;
+  word-break: break-word;
+}
+
+.msg.bot .msg-bubble {
+  background: linear-gradient(180deg, #20252f 0%, #191d25 100%);
+  border: 1px solid #090b0f;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 3px 8px rgba(0, 0, 0, 0.45);
+  color: var(--text-primary);
+}
+
+.msg.user .msg-bubble {
+  background: linear-gradient(180deg, #2c3340 0%, #222833 100%);
+  border: 1px solid #0b0e13;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.13), 0 3px 8px rgba(0, 0, 0, 0.45);
+  color: var(--text-primary);
+}
+
+.msg-bubble code {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  background: #0a0d12;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: var(--signal-amber-hi);
+}
+
+.msg-bubble a {
+  color: var(--signal-sky);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.code-block-wrap {
+  margin-top: 10px;
+  border: 1px solid #080a0d;
+  border-radius: var(--radius-sm);
+  background: #090b0f;
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85);
+  overflow: hidden;
+}
+
+.code-block-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 6px 12px;
+  background: linear-gradient(180deg, #222732 0%, #1a1e26 100%);
+  border-bottom: 1px solid #090b0f;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-muted);
+}
+
+.copy-code-btn {
+  background: linear-gradient(180deg, #323844 0%, #242933 100%);
+  border: 1px solid #0f1218;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  padding: 3px 8px;
+  border-radius: 4px;
+}
+.copy-code-btn:hover { color: var(--text-primary); }
+
+.code-block-wrap pre {
+  padding: 12px;
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+.code-block-wrap pre code { background: none; border: none; padding: 0; color: inherit; }
+
+.typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 2px;
+}
+.typing span {
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--signal-amber);
+  animation: typingDot 1.2s infinite ease-in-out;
+}
+.typing span:nth-child(2) { animation-delay: 0.2s; }
+.typing span:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typingDot {
+  0%, 80%, 100% { opacity: 0.25; }
+  40% { opacity: 1; }
+}
+
+.composer-wrap {
+  padding: 14px 16px 16px;
+  background: #171a21;
+  flex-shrink: 0;
+}
+
+.composer-box {
+  max-width: 820px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+  padding: 8px 10px;
+  background: var(--well-bg);
+  border: 1px solid var(--groove-dark);
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.composer-box:focus-within { border-color: rgba(245, 158, 11, 0.5); }
+
+.composer-box textarea {
+  flex: 1;
+  min-height: 40px;
+  max-height: 140px;
+  padding: 9px 8px;
+  background: none;
+  border: none;
+  outline: none;
+  resize: none;
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 14px;
+  line-height: 1.45;
+}
+.composer-box textarea::placeholder { color: var(--text-subtle); }
+
+.composer-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+.tool-active {
+  color: var(--signal-amber-hi) !important;
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.8) !important;
+}
+
+.voice-recording {
+  color: #fca5a5 !important;
+  background: linear-gradient(180deg, #991b1b 0%, #7f1d1d 100%) !important;
+}
+
+/* ── REPOSITORIES & CI/CD VIEWS ── */
+.scroll-container {
+  flex: 1;
+  overflow-y: auto;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.repos-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.search-input, .hw-input, .hw-textarea {
+  width: 100%;
+  padding: 9px 12px;
+  background: var(--well-bg);
+  border: 1px solid var(--groove-dark);
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.82), 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  font-size: 13.5px;
+}
+.search-input { width: 300px; max-width: 100%; min-height: 40px; }
+.hw-input { min-height: 40px; font-family: var(--font-mono); font-size: 12.5px; }
+.hw-textarea { min-height: 78px; resize: vertical; }
+.search-input::placeholder, .hw-input::placeholder, .hw-textarea::placeholder { color: var(--text-subtle); }
+
+.well-panel {
+  border-radius: var(--radius-md);
+  background: var(--well-bg);
+  border: 1px solid var(--groove-dark);
+  box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.82), 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow-x: auto;
+}
+
+.chassis-card {
+  padding: 18px;
+  border-radius: var(--radius-md);
+  background: linear-gradient(180deg, #252a34 0%, #1d2129 100%);
+  border: 1px solid var(--groove-dark);
+  box-shadow: inset 0 1px 0 var(--bevel-light), 0 4px 12px rgba(0, 0, 0, 0.45);
+}
+
+.chassis-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+.chassis-card-head h2 {
+  font-family: var(--font-display);
+  font-size: 14.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.form-field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.form-field.full { grid-column: 1 / -1; }
+
+.form-field label {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.form-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 14px;
+}
+
+.repos-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.repos-table th {
+  text-align: left;
+  padding: 12px 16px;
+  background: linear-gradient(180deg, #232833 0%, #1b1f28 100%);
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--groove-dark);
+  white-space: nowrap;
+}
+
+.repos-table th.num, .repos-table td.num {
+  text-align: right;
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.repos-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+  color: var(--text-secondary);
+  vertical-align: middle;
+}
+
+.repos-table tbody tr:last-child td { border-bottom: none; }
+.repos-table tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
+.repo-row-selected { background: rgba(245, 158, 11, 0.07) !important; }
+
+.repo-name-link {
+  color: var(--text-primary);
+  font-weight: 600;
+  text-decoration: none;
+}
+.repo-name-link:hover { color: var(--signal-amber-hi); text-decoration: underline; }
+
+.repo-desc {
+  display: block;
+  font-size: 12px;
+  color: var(--text-muted);
+  margin-top: 2px;
+  max-width: 340px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.row-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  justify-content: flex-end;
+}
+
+.status-text-ok { color: #34d399; font-weight: 600; }
+.status-text-warn { color: var(--signal-amber-hi); font-weight: 600; }
+.status-text-err { color: #fca5a5; font-weight: 600; }
+
+.skeleton-row td { height: 48px; }
+.skeleton-bar { height: 12px; border-radius: 4px; background: #1e232d; }
+
+.empty-state {
+  padding: 36px 24px;
+  text-align: center;
+  color: var(--text-muted);
+}
+
+.empty-state h3 {
+  font-family: var(--font-display);
+  font-size: 15.5px;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.empty-state p {
+  font-size: 13px;
+  margin-bottom: 14px;
+}
+
+/* ── RIGHT PANEL: AGENT TERMINAL & COMMIT HISTORY ── */
+.terminal-panel {
+  width: 420px;
+  flex-shrink: 0;
+  background: linear-gradient(180deg, var(--panel-top) 0%, var(--panel-bot) 100%);
+  box-shadow: inset 0 1px 0 var(--bevel-light), inset 1px 0 0 rgba(255, 255, 255, 0.04);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.terminal-panel.collapsed { display: none; }
+
+.terminal-header {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 12px 16px;
+  background: linear-gradient(180deg, #272c37 0%, #1f242c 100%);
+  border-bottom: 1px solid var(--groove-dark);
+  box-shadow: inset 0 1px 0 var(--bevel-light);
+  flex-shrink: 0;
+}
+
+.terminal-header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.terminal-title {
+  font-family: var(--font-display);
+  font-size: 13.5px;
+  font-weight: 700;
+  color: var(--text-primary);
+  text-shadow: 0 -1px 0 rgba(0, 0, 0, 0.65);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.seg-tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 8px;
+  background: var(--well-bg);
+  border: 1px solid var(--groove-dark);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.82), 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.seg-tab {
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 5px;
+  background: transparent;
+  border: 1px solid transparent;
+  color: var(--text-muted);
+  font-family: var(--font-body);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  transition: color 140ms var(--ease), background 140ms var(--ease);
+}
+
+.seg-tab:hover { color: var(--text-primary); }
+
+.seg-tab.active {
+  background: linear-gradient(180deg, #353c4a 0%, #262c37 100%);
+  border-color: #101318;
+  color: var(--signal-amber-hi);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 1px 3px rgba(0, 0, 0, 0.65);
+}
+
+.term-subview {
+  display: none;
+  flex: 1;
+  min-height: 0;
+  flex-direction: column;
+}
+.term-subview.active { display: flex; }
+
+.terminal-body {
+  flex: 1;
+  overflow-y: auto;
+  margin: 12px 12px 0;
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background: var(--well-bg);
+  border: 1px solid var(--groove-dark);
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.06);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.term-line {
+  white-space: pre-wrap;
+  word-break: break-word;
+  margin-bottom: 3px;
+}
+
+.term-line .ts {
+  color: var(--text-subtle);
+  font-variant-numeric: tabular-nums;
+  margin-right: 8px;
+}
+
+.term-line.cmd { color: var(--signal-amber-hi); }
+.term-line.ok { color: #34d399; }
+.term-line.warn { color: #fbbf24; }
+.term-line.err { color: #f87171; }
+.term-line.info { color: var(--text-primary); }
+.term-line.agent { color: var(--signal-sky); }
+.term-line.dim { color: var(--text-muted); }
+
+.terminal-input-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 12px 12px;
+  padding: 4px 12px;
+  border-radius: var(--radius-sm);
+  background: var(--well-bg);
+  border: 1px solid var(--groove-dark);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.06);
+  flex-shrink: 0;
+}
+
+.terminal-prompt {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--signal-amber-hi);
+}
+
+.terminal-input-row input {
+  flex: 1;
+  min-height: 36px;
+  background: none;
+  border: none;
+  outline: none;
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+}
+.terminal-input-row input::placeholder { color: var(--text-subtle); }
+
+/* Commit History Visualizer */
+.commits-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 12px 0;
+  flex-shrink: 0;
+}
+
+.commits-repo-label {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--text-primary);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.commits-scroll {
+  flex: 1;
+  overflow-y: auto;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.activity-well {
+  padding: 14px;
+  border-radius: var(--radius-sm);
+  background: var(--well-bg);
+  border: 1px solid var(--groove-dark);
+  box-shadow: inset 0 3px 8px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.activity-well-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.activity-well-title {
+  font-family: var(--font-display);
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.activity-well-range {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: var(--text-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.commit-bars {
+  display: grid;
+  grid-template-columns: repeat(14, minmax(0, 1fr));
+  align-items: end;
+  gap: 5px;
+  height: 76px;
+  padding: 6px 2px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.commit-bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  height: 100%;
+  gap: 4px;
+}
+
+.commit-bar-slot {
+  width: 100%;
+  flex: 1;
+  display: flex;
+  align-items: flex-end;
+  background: rgba(255, 255, 255, 0.025);
+  border-radius: 3px 3px 1px 1px;
+  overflow: hidden;
+}
+
+.commit-bar-fill {
+  width: 100%;
+  border-radius: 2px 2px 0 0;
+  background: linear-gradient(180deg, var(--signal-amber-hi) 0%, var(--signal-amber-lo) 100%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.35);
+  min-height: 3px;
+  transition: height 200ms var(--ease);
+}
+
+.commit-bar-fill.zero {
+  background: rgba(148, 163, 184, 0.12);
+  box-shadow: none;
+  min-height: 2px;
+}
+
+.commit-bar-axis {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 6px;
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--text-subtle);
+  font-variant-numeric: tabular-nums;
+}
+
+.commit-stats-strip {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.commit-stat { display: flex; flex-direction: column; gap: 2px; }
+.commit-stat-val {
+  font-family: var(--font-mono);
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+.commit-stat-lbl { font-size: 11px; color: var(--text-muted); }
+
+.commit-feed {
+  border-radius: var(--radius-sm);
+  background: var(--well-bg);
+  border: 1px solid var(--groove-dark);
+  box-shadow: inset 0 2px 7px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+}
+
+.commit-item {
+  padding: 11px 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.commit-item:last-child { border-bottom: none; }
+.commit-item:hover { background: rgba(255, 255, 255, 0.025); }
+
+.commit-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.commit-msg {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.4;
+  word-break: break-word;
+}
+
+.commit-sha {
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  font-weight: 600;
+  color: var(--signal-amber-hi);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.commit-sha:hover { text-decoration: underline; }
+
+.commit-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 11.5px;
+  color: var(--text-muted);
+}
+
+.commit-meta .mono-ts {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  color: var(--text-subtle);
+}
+
+/* ── MODALS ── */
+.modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(8, 10, 14, 0.78);
+  z-index: 100;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+.modal-overlay.show { display: flex; }
+
+.modal {
+  position: relative;
+  width: 100%;
+  max-width: 470px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 26px;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(180deg, #272c37 0%, #1c2028 100%);
+  border: 1px solid var(--groove-dark);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 20px 44px rgba(0, 0, 0, 0.72);
+}
+
+.modal-close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(180deg, #313744 0%, #242933 100%);
+  border: 1px solid #0e1116;
+  border-radius: var(--radius-sm);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  color: var(--text-muted);
+  font-size: 16px;
+  cursor: pointer;
+}
+.modal-close:hover { color: var(--text-primary); }
+
+.modal h2 {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 6px;
+}
+
+.modal p {
+  font-size: 13.5px;
+  color: var(--text-muted);
+  margin-bottom: 16px;
+  line-height: 1.55;
+}
+
+.terms-well {
+  padding: 12px 14px;
+  margin-bottom: 18px;
+  border-radius: var(--radius-sm);
+  background: var(--well-bg);
+  border: 1px solid var(--groove-dark);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.82), 0 1px 0 rgba(255, 255, 255, 0.06);
+  font-size: 12.5px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+}
+
+.terms-well strong {
+  color: #34d399;
+}
+
+.modal-step { margin-bottom: 14px; }
+.modal-step label {
+  display: block;
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.modal-step input {
+  width: 100%;
+  min-height: 42px;
+  padding: 0 12px;
+  border-radius: var(--radius-sm);
+  background: var(--well-bg);
+  border: 1px solid var(--groove-dark);
+  box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.85), 0 1px 0 rgba(255, 255, 255, 0.06);
+  color: var(--text-primary);
+  font-family: var(--font-mono);
+  font-size: 13px;
+}
+
+.oauth-box {
+  text-align: center;
+  padding: 18px 14px;
+  background: var(--well-bg);
+  border: 1px solid var(--groove-dark);
+  border-radius: var(--radius-md);
+  box-shadow: inset 0 2px 6px rgba(0, 0, 0, 0.85);
+  margin-top: 12px;
+}
+
+.oauth-code {
+  display: inline-block;
+  margin: 12px 0;
+  padding: 10px 20px;
+  background: linear-gradient(180deg, #272d38 0%, #1d222b 100%);
+  border: 1px solid #0e1116;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 2px 5px rgba(0, 0, 0, 0.6);
+  border-radius: var(--radius-sm);
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  color: var(--signal-amber-hi);
+  cursor: pointer;
+}
+
+.oauth-link { color: var(--signal-sky); font-weight: 600; font-size: 13px; text-decoration: none; }
+.oauth-link:hover { text-decoration: underline; }
+
+.oauth-status { font-size: 12.5px; margin-top: 10px; color: var(--text-muted); }
+.oauth-status.polling { color: var(--signal-amber-hi); }
+.oauth-status.success { color: #34d399; }
+.oauth-status.error { color: #fca5a5; }
+
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 18px 0;
+  font-size: 12px;
+  color: var(--text-subtle);
+}
+.divider::before, .divider::after {
+  content: '';
+  flex: 1;
+  height: 1px;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+/* ── TOASTS ── */
+.toast-container {
+  position: fixed;
+  top: 72px;
+  right: 20px;
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  pointer-events: none;
+}
+
+.toast {
+  pointer-events: auto;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: linear-gradient(180deg, #2d3340 0%, #20252e 100%);
+  border: 1px solid var(--groove-dark);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 6px 16px rgba(0, 0, 0, 0.6);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  max-width: 320px;
+}
+.toast.info { color: var(--signal-sky); }
+.toast.success { color: #34d399; }
+.toast.error { color: #fca5a5; }
 
 /* ── RESPONSIVE ── */
-@media(max-width:1023px){
-  .terminal-panel{width:100%;border-right:none;border-bottom:1px solid var(--bdr);max-height:45vh}
-  .main{flex-direction:column}
-  .topbar-swarm{display:none}
-  .mobile-tabs{display:flex}
-  .panel-hidden{display:none!important}
+@media (max-width: 1260px) {
+  .sidebar { width: 246px; }
+  .terminal-panel { width: 376px; }
 }
-@media(max-width:640px){
-  .topbar{padding:6px 10px;gap:6px}
-  .topbar-brand{font-size:13px}
-  .topbar-brand .ico{width:24px;height:24px;font-size:11px}
-  .chat-messages{padding:12px}
-  .msg{max-width:92%}
-  .msg-bubble{font-size:13px;padding:8px 12px}
-  .welcome h2{font-size:18px}
-  .welcome-icon{width:52px;height:52px;font-size:22px}
-  .btn{padding:5px 10px;font-size:11px}
-  .modal{padding:20px}
-  .oauth-code{font-size:22px;letter-spacing:3px;padding:10px 18px}
+
+@media (max-width: 1023px) {
+  .topbar { gap: 12px; padding: 0 14px; height: 54px; }
+  .topbar-nav { display: none; }
+  .mobile-tabs { display: flex; }
+  .sidebar, .terminal-panel { width: 100%; }
+  .panel-mobile-hidden { display: none !important; }
+  .terminal-panel.collapsed { display: flex; }
+  .terminal-panel.panel-mobile-hidden { display: none !important; }
+  .form-grid { grid-template-columns: 1fr; }
 }
-@media(min-width:1024px){
-  .mobile-tabs{display:none!important}
-  .panel-hidden{display:flex!important}
+
+@media (max-width: 640px) {
+  .btn, .agent-row { min-height: 44px; }
+  .btn-icon { width: 44px; min-height: 44px; }
+  .chat-messages { margin: 10px 10px 0; padding: 16px; }
+  .scroll-container { padding: 14px; }
+  .composer-wrap { padding: 10px; }
+  .stage-toolbar { padding: 10px 14px; }
+  .quick-grid { grid-template-columns: 1fr; }
+  .portal-url-full { display: none; }
+}
+
+@media (min-width: 641px) {
+  .portal-url-short { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }
 </style>
 </head>
 <body>
 
-<!-- Ambient BG -->
-<div class="ambient">
-  <div class="orb orb-1"></div>
-  <div class="orb orb-2"></div>
-  <div class="orb orb-3"></div>
-</div>
+<div class="toast-container" id="toasts" aria-live="polite"></div>
 
-<!-- Toast Container -->
-<div class="toast-container" id="toasts"></div>
+<!-- GitHub Auth Modal -->
+<div class="modal-overlay" id="loginModal" role="dialog" aria-modal="true" aria-labelledby="loginModalTitle">
+  <div class="modal">
+    <button class="modal-close" type="button" onclick="closeLogin()" aria-label="Close modal">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
 
-<!-- Login Modal -->
-<div class="modal-overlay" id="loginModal">
-  <div class="modal glass glow-border" style="position:relative">
-    <button class="modal-close" onclick="closeLogin()">&times;</button>
-    <h2><i class="fa-brands fa-github" style="margin-right:6px"></i>Connect GitHub</h2>
-    <p>Authorize to enable full autonomous DevSecOps operations on your repositories.</p>
+    <div id="loginConnectView">
+      <h2 id="loginModalTitle">Connect GitHub</h2>
+      <p>Sign in with your GitHub account or Personal Access Token to enable RepoPilot repair, CI/CD dispatches, pull requests, and merges.</p>
 
-    <!-- OAuth Device Flow -->
-    <div id="oauthSection">
-      <button class="btn btn-primary" style="width:100%;justify-content:center;padding:12px;font-size:14px" onclick="startOAuth()" id="oauthBtn">
-        <i class="fa-brands fa-github"></i> Sign in with GitHub
-      </button>
-      <div id="oauthPolling" style="display:none">
-        <div class="oauth-box">
-          <div style="font-size:12px;color:var(--dim);margin-bottom:8px">Enter this code at:</div>
-          <a href="https://github.com/login/device" target="_blank" class="oauth-link">github.com/login/device</a>
-          <div class="oauth-code" id="oauthUserCode" title="Click to copy" onclick="copyOAuthCode()">---</div>
-          <div class="oauth-status polling" id="oauthStatus">
-            <i class="fa-solid fa-spinner fa-spin"></i> Waiting for authorization...
+      <div class="terms-well" role="note">
+        <strong>Zero-Storage Token Guarantee:</strong> We do not store, log, persist, or collect your GitHub token or credentials on any server, database, or browser storage. Your token lives strictly in volatile memory for this tab session and is wiped on sign-out or page reload.
+      </div>
+
+      <div id="oauthSection">
+        <button class="btn btn-primary" style="width: 100%;" onclick="startOAuth()" id="oauthBtn" type="button">
+          <i class="fa-brands fa-github"></i>
+          <span>Sign in with GitHub Account</span>
+        </button>
+        <div id="oauthPolling" style="display: none;">
+          <div class="oauth-box">
+            <div style="font-size: 12.5px; color: var(--text-muted);">Enter this verification code at</div>
+            <a href="https://github.com/login/device" target="_blank" rel="noopener noreferrer" class="oauth-link">github.com/login/device</a>
+            <div>
+              <button type="button" class="oauth-code" id="oauthUserCode" onclick="copyOAuthCode()" title="Click to copy code">---</button>
+            </div>
+            <div class="oauth-status polling" id="oauthStatus">Waiting for authorization...</div>
           </div>
         </div>
       </div>
+
+      <div class="divider">or connect with Personal Access Token</div>
+
+      <div class="modal-step">
+        <label for="patInput">Personal Access Token (ghp_ or github_pat_)</label>
+        <input type="password" id="patInput" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off">
+      </div>
+      <button class="btn btn-secondary" style="width: 100%;" onclick="loginPAT()" type="button">
+        <i class="fa-solid fa-key"></i>
+        <span>Connect with Token</span>
+      </button>
     </div>
 
-    <div class="divider">or use Personal Access Token</div>
-
-    <!-- PAT Fallback -->
-    <div class="modal-step">
-      <label>Personal Access Token</label>
-      <input type="password" id="patInput" placeholder="ghp_xxxxxxxxxxxx" autocomplete="off">
+    <div id="loginAccountView" style="display: none;">
+      <h2>GitHub Session</h2>
+      <p>Active authenticated session held in volatile memory only.</p>
+      <div class="terms-well" role="note">
+        <strong>Zero-Storage Active:</strong> Your token is never saved to disk, database, or browser storage.
+      </div>
+      <div class="meta-list" style="margin-bottom: 20px;">
+        <div class="meta-item">
+          <span class="meta-key">Account</span>
+          <span class="meta-val" id="modalUserLogin">-</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-key">Role</span>
+          <span class="meta-val" id="modalUserRole">-</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-key">Public Repos</span>
+          <span class="meta-val" id="modalUserRepos">0</span>
+        </div>
+      </div>
+      <div style="display: flex; gap: 10px;">
+        <button class="btn btn-secondary" style="flex: 1;" onclick="closeLogin()" type="button">Keep Session</button>
+        <button class="btn btn-danger" style="flex: 1;" onclick="logoutGitHub()" type="button">Sign Out &amp; Wipe</button>
+      </div>
     </div>
-    <button class="btn btn-ghost" style="width:100%;justify-content:center;padding:10px" onclick="loginPAT()">
-      <i class="fa-solid fa-key"></i> Connect with PAT
+  </div>
+</div>
+
+<!-- Token Privacy & Terms Modal -->
+<div class="modal-overlay" id="termsModal" role="dialog" aria-modal="true" aria-labelledby="termsModalTitle">
+  <div class="modal">
+    <button class="modal-close" type="button" onclick="closeTerms()" aria-label="Close terms modal">
+      <i class="fa-solid fa-xmark"></i>
     </button>
+    <h2 id="termsModalTitle">Token Privacy &amp; Terms of Use</h2>
+    <p>Transparency commitment for GitHub authentication and autonomous repository operations.</p>
+    <div class="terms-well">
+      <p style="margin-bottom: 10px; color: var(--text-primary);"><strong>1. Zero Token Storage &amp; Collection</strong><br>
+      Mulky AI does <strong>not</strong> store, collect, log, sell, or persist your GitHub OAuth access token or Personal Access Token on any backend server, analytics service, database, or browser <code>localStorage</code>/<code>sessionStorage</code>.</p>
+      <p style="margin-bottom: 10px; color: var(--text-primary);"><strong>2. Volatile Session Memory Only</strong><br>
+      Your token exists strictly inside JavaScript runtime memory for your open browser tab. Signing out, refreshing, or closing the tab immediately discards it. The OAuth device-flow relay forwards requests directly to GitHub with <code>Cache-Control: no-store</code> and logs zero payload data.</p>
+      <p style="margin-bottom: 0; color: var(--text-primary);"><strong>3. Explicit Repository Actions</strong><br>
+      Write operations (creating branches, committing bug fixes, opening pull requests, merging PRs, or dispatching CI/CD workflows) execute directly against GitHub under your own user authorization only when triggered by your explicit action or prompt.</p>
+    </div>
+    <button class="btn btn-primary" style="width: 100%;" type="button" onclick="closeTerms()">Understood</button>
   </div>
 </div>
 
 <!-- App Shell -->
 <div id="app">
-  <!-- Top Bar -->
-  <div class="topbar">
-    <div class="topbar-brand">
-      <div class="ico"><i class="fa-solid fa-bolt"></i></div>
-      Mulky AI
-    </div>
-    <div class="topbar-swarm" id="swarmDots"></div>
+  <!-- 3-Zone Top Bar -->
+  <header class="topbar">
+    <a href="./" class="topbar-brand">
+      <span class="brand-mark" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon>
+        </svg>
+      </span>
+      <span>Mulky AI</span>
+    </a>
+
+    <nav class="topbar-nav" aria-label="Primary workspace views">
+      <button type="button" class="nav-link active" data-view="chat" onclick="switchView('chat')">Assistant</button>
+      <button type="button" class="nav-link" data-view="repos" onclick="switchView('repos')">Repositories</button>
+      <button type="button" class="nav-link" data-view="cicd" onclick="switchView('cicd')">CI/CD &amp; PRs</button>
+      <button type="button" class="nav-link" id="navTermToggle" onclick="toggleTerminal()">Agent Terminal</button>
+      <a class="nav-link" href="v4-advanced-agent.html">v4 Swarm</a>
+    </nav>
+
     <div class="topbar-actions">
-      <button class="btn btn-ghost btn-sm" id="loginBtn" onclick="openLogin()">
-        <i class="fa-brands fa-github"></i> <span id="loginLabel">Login</span>
-      </button>
-      <button class="btn btn-ghost btn-sm btn-icon" onclick="toggleTerminal()" title="Toggle Terminal">
-        <i class="fa-solid fa-terminal"></i>
+      <a
+        href="https://dhaher-labs.codeberg.page"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn btn-secondary"
+        title="Open dhaher-labs.codeberg.page"
+      >
+        <span class="portal-url-full">dhaher-labs.codeberg.page</span>
+        <span class="portal-url-short">Dhaher Labs</span>
+        <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i>
+      </a>
+      <button type="button" class="btn btn-primary" id="loginBtn" onclick="openLogin()">
+        <i class="fa-brands fa-github"></i>
+        <span id="loginLabel">Connect GitHub</span>
       </button>
     </div>
+  </header>
+
+  <!-- Mobile Navigation Tabs -->
+  <div class="mobile-tabs" id="mobileTabs" role="tablist">
+    <button type="button" class="active" data-mtab="chat" onclick="switchMobileTab('chat')">Chat</button>
+    <button type="button" data-mtab="repos" onclick="switchMobileTab('repos')">Repos</button>
+    <button type="button" data-mtab="cicd" onclick="switchMobileTab('cicd')">CI/CD</button>
+    <button type="button" data-mtab="swarm" onclick="switchMobileTab('swarm')">Swarm</button>
+    <button type="button" data-mtab="terminal" onclick="switchMobileTab('terminal')">Term</button>
   </div>
 
-  <!-- Mobile Tabs -->
-  <div class="mobile-tabs" id="mobileTabs">
-    <button class="active" onclick="switchTab('chat')"><i class="fa-solid fa-comment"></i> Chat</button>
-    <button onclick="switchTab('terminal')"><i class="fa-solid fa-terminal"></i> Terminal</button>
-  </div>
+  <!-- Main Workspace -->
+  <div class="workspace">
+    <!-- Left Sidebar -->
+    <aside class="sidebar panel-mobile-hidden" id="sidebarPanel" aria-label="Swarm agents and workspace controls">
+      <div class="sidebar-section">
+        <div class="section-label">
+          <span>Swarm Agents</span>
+          <span class="section-meta" id="activeAgentCount">0 / 6 active</span>
+        </div>
+        <div class="agent-list" id="agentList"></div>
+        <button type="button" class="btn btn-primary btn-sm" style="width: 100%; margin-top: 10px;" onclick="runFullSwarmFromUI()">
+          <i class="fa-solid fa-diagram-project"></i>
+          <span>Run Collaborative Swarm</span>
+        </button>
+      </div>
 
-  <!-- Main -->
-  <div class="main">
-    <!-- Terminal -->
-    <div class="terminal-panel panel-hidden" id="terminalPanel">
+      <div class="sidebar-section">
+        <div class="section-label">
+          <span>Active Repository</span>
+        </div>
+        <select id="repoSelect" class="repo-picker" aria-label="Select active repository" onchange="onRepoSelectChange(this.value)">
+          <option value="mulkymalikuldhrs/mulkymalikuldhrs">mulkymalikuldhrs/mulkymalikuldhrs</option>
+        </select>
+        <div class="meta-list">
+          <div class="meta-item">
+            <span class="meta-key">Target Repo</span>
+            <span class="meta-val" id="ctxRepo">mulkymalikuldhrs</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-key">AI Model</span>
+            <span class="meta-val" id="ctxModel">gpt-4o-mini</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-key">Autonomous</span>
+            <span class="meta-val" id="ctxAuto">Off</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="sidebar-section">
+        <div class="section-label">
+          <span>RepoPilot &amp; CI/CD</span>
+        </div>
+        <div class="sidebar-actions">
+          <button type="button" class="btn btn-ghost btn-sm" onclick="runSidebarAction('pilot')">
+            <i class="fa-solid fa-compass"></i>
+            <span>RepoPilot Sync &amp; Audit</span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="switchView('cicd')">
+            <i class="fa-solid fa-gears"></i>
+            <span>Open CI/CD &amp; PR Console</span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="runSidebarAction('commits')">
+            <i class="fa-solid fa-clock-rotate-left"></i>
+            <span>View Commit History</span>
+          </button>
+          <button type="button" class="btn btn-ghost btn-sm" onclick="runSidebarAction('autonomous')" id="autoToggleBtn">
+            <i class="fa-solid fa-rotate"></i>
+            <span id="autoToggleLabel">Start Autonomous Loop</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-footer">
+        <a
+          href="https://dhaher-labs.codeberg.page"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary btn-sm"
+          style="width: 100%; justify-content: space-between;"
+        >
+          <span>dhaher-labs.codeberg.page</span>
+          <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i>
+        </a>
+        <button type="button" class="terms-link-btn" onclick="openTerms()">
+          Terms: Zero Token Storage Policy
+        </button>
+      </div>
+    </aside>
+
+    <!-- Center Stage -->
+    <main class="center-stage" id="centerStage">
+      <!-- 1. Assistant View -->
+      <section class="view-panel active" id="chatView" aria-label="AI Assistant">
+        <div class="stage-toolbar">
+          <div class="stage-heading">
+            <h1>DevSecOps Swarm Assistant</h1>
+            <span class="stage-subtext">Ask to run swarm, check CI/CD, fix bugs, open PRs, or merge branches</span>
+          </div>
+          <div class="stage-controls">
+            <select id="modelSelect" class="select-control" aria-label="Select AI model" onchange="changeModel(this.value)">
+              <option value="gpt-4o-mini">gpt-4o-mini</option>
+              <option value="claude-3-5-sonnet">claude-3-5-sonnet</option>
+            </select>
+            <button type="button" class="btn btn-ghost btn-sm" id="clearChatBtn" onclick="clearChatHistory()" style="display: none;">
+              <i class="fa-solid fa-trash-can"></i>
+              <span>Clear</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages"></div>
+
+        <div class="composer-wrap">
+          <div class="composer-box">
+            <textarea
+              id="chatInput"
+              rows="1"
+              placeholder="Ask Mulky AI: 'run full swarm', 'check CI/CD', 'fix bug in ...', 'open PR', or 'merge PR #1'..."
+              onkeydown="handleChatKey(event)"
+              oninput="autoResize(this)"
+            ></textarea>
+            <div class="composer-tools">
+              <button type="button" class="btn btn-ghost btn-icon" id="voiceBtn" onclick="toggleVoice()" title="Voice input" aria-label="Toggle voice input">
+                <i class="fa-solid fa-microphone"></i>
+              </button>
+              <button type="button" class="btn btn-ghost btn-icon" id="ttsBtn" onclick="toggleTTS()" title="Read responses aloud" aria-label="Toggle text to speech">
+                <i class="fa-solid fa-volume-xmark"></i>
+              </button>
+              <button type="button" class="btn btn-primary btn-icon" onclick="sendChat()" title="Send message" aria-label="Send message">
+                <i class="fa-solid fa-arrow-up"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Repositories View -->
+      <section class="view-panel" id="reposView" aria-label="GitHub Repositories">
+        <div class="stage-toolbar">
+          <div class="stage-heading">
+            <h1>Repositories</h1>
+            <span class="stage-subtext" id="reposOwnerLabel">Owner: mulkymalikuldhrs</span>
+          </div>
+          <div class="stage-controls">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadRepositories(true)">
+              <i class="fa-solid fa-arrows-rotate"></i>
+              <span>Refresh</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="scroll-container">
+          <div class="repos-toolbar">
+            <input
+              type="search"
+              id="repoSearchInput"
+              class="search-input"
+              placeholder="Filter repositories by name or language..."
+              oninput="renderReposTable()"
+              aria-label="Filter repositories"
+            >
+            <span class="section-meta" id="reposCountLabel">0 repositories</span>
+          </div>
+
+          <div class="well-panel" id="reposTableWrap">
+            <div class="empty-state">
+              <h3>Load GitHub Repositories</h3>
+              <p>Select a repository to inspect its commit history, CI/CD runs, and pull requests.</p>
+              <button type="button" class="btn btn-primary" onclick="loadRepositories(true)">Fetch Repositories</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. CI/CD, RepoPilot & Pull Requests View -->
+      <section class="view-panel" id="cicdView" aria-label="CI/CD Pipelines and Pull Requests">
+        <div class="stage-toolbar">
+          <div class="stage-heading">
+            <h1>CI/CD, RepoPilot &amp; Pull Requests</h1>
+            <span class="stage-subtext" id="cicdRepoSubtext">Target: mulkymalikuldhrs/mulkymalikuldhrs</span>
+          </div>
+          <div class="stage-controls">
+            <button type="button" class="btn btn-secondary btn-sm" onclick="loadCicdAndPrs(true)">
+              <i class="fa-solid fa-arrows-rotate"></i>
+              <span>Sync Pipelines</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="scroll-container">
+          <!-- GitHub Actions Runs -->
+          <div class="chassis-card">
+            <div class="chassis-card-head">
+              <h2>GitHub Actions CI/CD Runs</h2>
+              <span class="section-meta" id="cicdRunCount">Not synced</span>
+            </div>
+            <div class="well-panel" id="cicdRunsWrap">
+              <div class="empty-state">
+                <h3>CI/CD Pipeline Telemetry</h3>
+                <p>Sync to inspect recent GitHub Actions runs, re-run failed jobs, or analyze build failures with AI.</p>
+                <button type="button" class="btn btn-primary btn-sm" onclick="loadCicdAndPrs(true)">Load CI/CD Runs</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Open Pull Requests & Merge -->
+          <div class="chassis-card">
+            <div class="chassis-card-head">
+              <h2>Open Pull Requests &amp; Merge Queue</h2>
+              <div style="display: flex; align-items: center; gap: 8px;">
+                <select id="mergeMethodSelect" class="select-control" aria-label="Merge method">
+                  <option value="merge">Merge commit</option>
+                  <option value="squash">Squash &amp; merge</option>
+                  <option value="rebase">Rebase &amp; merge</option>
+                </select>
+                <span class="section-meta" id="prCountLabel">0 open</span>
+              </div>
+            </div>
+            <div class="well-panel" id="openPrsWrap">
+              <div class="empty-state">
+                <h3>Pull Request Queue</h3>
+                <p>Sync to view open pull requests, run AI code reviews, or merge clean PRs.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- RepoPilot: AI Bug Fix, Branch Merge & PR Creator -->
+          <div class="chassis-card">
+            <div class="chassis-card-head">
+              <h2>RepoPilot — Bug Fix, Pull Request &amp; Branch Merge</h2>
+              <span class="section-meta">Requires GitHub Login</span>
+            </div>
+            <div class="form-grid">
+              <div class="form-field">
+                <label for="prHeadInput">Head Branch (or new fix branch)</label>
+                <input id="prHeadInput" class="hw-input" type="text" placeholder="e.g. feature/fix-auth">
+              </div>
+              <div class="form-field">
+                <label for="prBaseInput">Base Branch</label>
+                <input id="prBaseInput" class="hw-input" type="text" value="main" placeholder="main">
+              </div>
+              <div class="form-field">
+                <label for="prFileInput">Target File Path (for AI Bug Fix &amp; Commit)</label>
+                <input id="prFileInput" class="hw-input" type="text" placeholder="e.g. README.md or src/index.js">
+              </div>
+              <div class="form-field">
+                <label for="prTitleInput">Pull Request Title</label>
+                <input id="prTitleInput" class="hw-input" type="text" placeholder="fix: resolve issue in target module">
+              </div>
+              <div class="form-field full">
+                <label for="prBodyInput">Bug Description / Fix Instructions / PR Notes</label>
+                <textarea id="prBodyInput" class="hw-textarea" placeholder="Describe the bug to fix or changes in this pull request..."></textarea>
+              </div>
+            </div>
+            <div class="form-actions">
+              <button type="button" class="btn btn-primary btn-sm" onclick="executeAiBugFixPr()">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                <span>AI Fix Bug &amp; Open PR</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="executeCreatePr()">
+                <i class="fa-solid fa-code-pull-request"></i>
+                <span>Open Pull Request</span>
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="executeBranchMerge()">
+                <i class="fa-solid fa-code-merge"></i>
+                <span>Merge Head into Base</span>
+              </button>
+              <button type="button" class="btn btn-ghost btn-sm" onclick="executeSyncUpstream()">
+                <i class="fa-solid fa-arrows-rotate"></i>
+                <span>Sync Fork Upstream</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Right Panel: Agent Terminal & Commit History -->
+    <aside class="terminal-panel panel-mobile-hidden" id="terminalPanel" aria-label="Agent Terminal">
       <div class="terminal-header">
-        <h3><i class="fa-solid fa-terminal" style="color:var(--cyan)"></i> Swarm Terminal</h3>
-        <button class="btn btn-ghost btn-sm" onclick="clearTerminal()"><i class="fa-solid fa-trash"></i></button>
-      </div>
-      <div class="terminal-body" id="termBody"></div>
-      <div class="terminal-input-row">
-        <span class="prompt">$</span>
-        <input id="termInput" placeholder="Type command..." autocomplete="off" onkeydown="if(event.key==='Enter'){runTermCmd();event.preventDefault()}">
-      </div>
-    </div>
-
-    <!-- Chat -->
-    <div class="chat-panel" id="chatPanel">
-      <div class="chat-messages" id="chatMessages">
-        <!-- Welcome -->
-        <div class="welcome" id="welcomeScreen">
-          <div class="welcome-icon"><i class="fa-solid fa-bolt"></i></div>
-          <h2>Mulky AI v9.0</h2>
-          <p>Autonomous DevSecOps Swarm Agent. Chat instantly — no login needed. Login to GitHub for full repository operations.</p>
-          <div class="quick-actions">
-            <button class="btn btn-ghost" onclick="sendQuick('Scan my repositories')"><i class="fa-solid fa-search"></i> Scan Repos</button>
-            <button class="btn btn-ghost" onclick="sendQuick('Run swarm status')"><i class="fa-solid fa-bugs"></i> Swarm Status</button>
-            <button class="btn btn-ghost" onclick="sendQuick('Check repository health')"><i class="fa-solid fa-heart-pulse"></i> Health Check</button>
-            <button class="btn btn-ghost" onclick="sendQuick('What can you do?')"><i class="fa-solid fa-circle-info"></i> Features</button>
+        <div class="terminal-header-top">
+          <div class="terminal-title">
+            <i class="fa-solid fa-terminal" style="color: var(--signal-amber-hi);"></i>
+            <span>Agent Terminal</span>
           </div>
+          <div style="display: flex; align-items: center; gap: 6px;">
+            <button type="button" class="btn btn-ghost btn-sm" id="termHelpBtn" onclick="processTermCommand('help'); termLog('$ help', 'cmd');">Help</button>
+            <button type="button" class="btn btn-ghost btn-sm" id="termClearBtn" onclick="clearTerminal()">Clear</button>
+          </div>
+        </div>
+
+        <div class="seg-tabs" role="tablist" aria-label="Agent Terminal views">
+          <button type="button" class="seg-tab active" id="tabBtnTerminal" role="tab" aria-selected="true" onclick="switchTerminalTab('terminal')">
+            <i class="fa-solid fa-terminal" style="font-size: 11px;"></i>
+            <span>Console</span>
+          </button>
+          <button type="button" class="seg-tab" id="tabBtnCommits" role="tab" aria-selected="false" onclick="switchTerminalTab('commits')">
+            <i class="fa-solid fa-clock-rotate-left" style="font-size: 11px;"></i>
+            <span>Commit History</span>
+          </button>
         </div>
       </div>
 
-      <!-- Input Area -->
-      <div class="chat-input-area">
-        <div class="chat-input-row">
-          <textarea id="chatInput" rows="1" placeholder="Ask Mulky AI anything..." onkeydown="handleChatKey(event)" oninput="autoResize(this)"></textarea>
-          <div class="chat-tools">
-            <button class="btn btn-ghost btn-icon" id="voiceBtn" onclick="toggleVoice()" title="Voice Input">
-              <i class="fa-solid fa-microphone"></i>
-            </button>
-            <button class="btn btn-ghost btn-icon" id="ttsBtn" onclick="toggleTTS()" title="Text-to-Speech">
-              <i class="fa-solid fa-volume-xmark"></i>
-            </button>
-            <button class="btn btn-primary btn-icon" onclick="sendChat()" title="Send">
-              <i class="fa-solid fa-paper-plane"></i>
-            </button>
+      <!-- Subview 1: Interactive Swarm Console -->
+      <div class="term-subview active" id="subviewTerminal">
+        <div class="terminal-body" id="termBody"></div>
+        <div class="terminal-input-row">
+          <span class="terminal-prompt" aria-hidden="true">$</span>
+          <input
+            id="termInput"
+            type="text"
+            placeholder="Type command (help, swarm, cicd, prs, commits)..."
+            autocomplete="off"
+            aria-label="Terminal command input"
+            onkeydown="handleTermKey(event)"
+          >
+        </div>
+      </div>
+
+      <!-- Subview 2: Commit History Visualizer -->
+      <div class="term-subview" id="subviewCommits">
+        <div class="commits-toolbar">
+          <span class="commits-repo-label" id="commitRepoTitle">mulkymalikuldhrs/mulkymalikuldhrs</span>
+          <button type="button" class="btn btn-secondary btn-sm" onclick="loadCommitHistory(true)">
+            <i class="fa-solid fa-arrows-rotate"></i>
+            <span>Sync</span>
+          </button>
+        </div>
+
+        <div class="commits-scroll" id="commitsScroll">
+          <div class="activity-well" id="commitActivityWell">
+            <div class="activity-well-head">
+              <span class="activity-well-title">14-Day Commit Activity</span>
+              <span class="activity-well-range" id="commitRangeLabel">Pending sync</span>
+            </div>
+            <div class="commit-bars" id="commitBars"></div>
+            <div class="commit-bar-axis">
+              <span id="axisStart">—</span>
+              <span id="axisMid">—</span>
+              <span id="axisEnd">Today</span>
+            </div>
+            <div class="commit-stats-strip">
+              <div class="commit-stat">
+                <span class="commit-stat-val" id="statCommitsTotal">0</span>
+                <span class="commit-stat-lbl">Commits</span>
+              </div>
+              <div class="commit-stat">
+                <span class="commit-stat-val" id="statAuthorsTotal">0</span>
+                <span class="commit-stat-lbl">Contributors</span>
+              </div>
+              <div class="commit-stat">
+                <span class="commit-stat-val" id="statLatestCommit">—</span>
+                <span class="commit-stat-lbl">Latest</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="commit-feed" id="commitFeed">
+            <div class="empty-state" style="padding: 28px 16px;">
+              <h3>Commit History</h3>
+              <p>Click Sync to load recent commits for the selected repository.</p>
+              <button type="button" class="btn btn-primary btn-sm" onclick="loadCommitHistory(true)">Load Commits</button>
+            </div>
           </div>
         </div>
       </div>
-    </div>
+    </aside>
   </div>
 </div>
 
@@ -317,10 +2193,9 @@ html,body{width:100%;height:100%;overflow:hidden;font-family:'Inter',system-ui,s
 
 <script>
 /* ═══════════════════════════════════════════════════
-   Mulky AI v9.0 — Autonomous DevSecOps Swarm Agent
+   Mulky AI v9.0 — Autonomous DevSecOps Swarm
    ═══════════════════════════════════════════════════ */
 
-// ── CONFIG ──
 const CFG = {
   OAUTH_CLIENT_ID: 'Ov23liMFD5uST4fbFsgV',
   OAUTH_SCOPE: 'repo,user,read:org',
@@ -328,19 +2203,25 @@ const CFG = {
   REPO_NAME: 'mulkymalikuldhrs',
   AI_MODELS: ['gpt-4o-mini', 'claude-3-5-sonnet'],
   STATE_PATH: '.mulky-ai/state.json',
-  CHANGES_PATH: '.mulky-ai/CHANGELOG.md',
-  AGENTS: ['Scanner','Healer','Writer','Merger','Architect','Sentinel'],
-  AGENT_COLORS: {Scanner:'var(--cyan)',Healer:'var(--green)',Writer:'var(--blue)',Merger:'var(--purple)',Architect:'var(--orange)',Sentinel:'var(--red)'},
-  AGENT_ICONS: {Scanner:'fa-search',Healer:'fa-wand-magic-sparkles',Writer:'fa-pen-fancy',Merger:'fa-code-merge',Architect:'fa-drafting-compass',Sentinel:'fa-shield-halved'}
+  AGENTS: [
+    { id: 'Scanner', role: 'Repo, branch & CI/CD discovery', icon: 'fa-magnifying-glass', action: () => Swarm.scanAll() },
+    { id: 'Sentinel', role: 'Security & CI/CD failure audit', icon: 'fa-shield-halved', action: () => Swarm.auditSecurityAndCicd() },
+    { id: 'Architect', role: 'Codebase structure & fix plan', icon: 'fa-compass-drafting', action: () => Swarm.learnFromRepo() },
+    { id: 'Healer', role: 'Branch repair & RepoPilot sync', icon: 'fa-wand-magic-sparkles', action: () => Swarm.fullHeal() },
+    { id: 'Writer', role: 'Issue bug fix & PR drafting', icon: 'fa-pen-nib', action: () => Swarm.fixIssues() },
+    { id: 'Merger', role: 'PR validation & clean merge', icon: 'fa-code-merge', action: () => Swarm.mergeAllClean() }
+  ]
 };
 
-// ── STATE ──
+// Token is held strictly in volatile memory (never persisted to localStorage/sessionStorage/server)
 const S = {
-  token: localStorage.getItem('mk_token') || '',
+  token: '',
   authed: false,
   user: null,
   isOwner: false,
   forked: null,
+  selectedOwner: CFG.REPO_OWNER,
+  selectedRepo: CFG.REPO_NAME,
   ttsOn: false,
   voiceOn: false,
   recognition: null,
@@ -350,44 +2231,128 @@ const S = {
   autonomousRunning: false,
   oauthPollTimer: null,
   terminalVisible: window.innerWidth >= 1024,
-  activeTab: 'chat'
+  terminalTab: 'terminal',
+  activeView: 'chat',
+  activeMobileTab: 'chat',
+  repos: [],
+  reposLoaded: false,
+  reposLoading: false,
+  reposError: null,
+  commits: [],
+  commitsLoading: false,
+  commitsError: null,
+  commitsLoadedFor: null,
+  cicdRuns: [],
+  cicdWorkflows: [],
+  openPrs: [],
+  cicdLoading: false,
+  cicdError: null,
+  cicdLoadedFor: null,
+  termHistory: [],
+  termHistoryIdx: -1
 };
 
-// Init agent status
-CFG.AGENTS.forEach(a => S.agentStatus[a] = 'idle');
+CFG.AGENTS.forEach(a => { S.agentStatus[a.id] = 'idle'; });
 
-// ── DOM HELPERS ──
 const $ = id => document.getElementById(id);
-const qs = sel => document.querySelector(sel);
-const qsa = sel => document.querySelectorAll(sel);
 
-// ── TOAST ──
-function toast(msg, type='info', dur=3500) {
-  const t = document.createElement('div');
-  t.className = `toast ${type}`;
-  t.textContent = msg;
-  $('toasts').appendChild(t);
-  setTimeout(() => { t.style.opacity = '0'; t.style.transition = 'opacity .3s'; setTimeout(() => t.remove(), 300); }, dur);
+// ── UTILITY ──
+function escHtml(str) {
+  const div = document.createElement('div');
+  div.textContent = str == null ? '' : String(str);
+  return div.innerHTML;
+}
+
+function safeUrl(u) {
+  if (typeof u !== 'string') return '#';
+  const trimmed = u.trim();
+  return (trimmed.startsWith('https://') || trimmed.startsWith('http://')) ? trimmed : '#';
+}
+
+function toBase64Utf8(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  bytes.forEach(b => { bin += String.fromCharCode(b); });
+  return btoa(bin);
+}
+
+function fromBase64Utf8(b64) {
+  const bin = atob((b64 || '').replace(/\n/g, ''));
+  const bytes = Uint8Array.from(bin, ch => ch.charCodeAt(0));
+  return new TextDecoder().decode(bytes);
+}
+
+function formatTime(ts) {
+  const d = ts ? new Date(ts) : new Date();
+  return `${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}:${String(d.getSeconds()).padStart(2, '0')}`;
+}
+
+function formatRelTime(isoStr) {
+  if (!isoStr) return '—';
+  const diffMs = Date.now() - new Date(isoStr).getTime();
+  const mins = Math.floor(diffMs / 60000);
+  if (mins < 1) return 'Just now';
+  if (mins < 60) return `${mins}m ago`;
+  const hrs = Math.floor(mins / 60);
+  if (hrs < 24) return `${hrs}h ago`;
+  const days = Math.floor(hrs / 24);
+  if (days < 30) return `${days}d ago`;
+  return new Date(isoStr).toISOString().slice(0, 10);
+}
+
+function toast(msg, type = 'info', dur = 3600) {
+  const el = document.createElement('div');
+  el.className = `toast ${type}`;
+  el.textContent = msg;
+  $('toasts').appendChild(el);
+  setTimeout(() => {
+    el.style.opacity = '0';
+    el.style.transition = 'opacity 200ms ease';
+    setTimeout(() => el.remove(), 220);
+  }, dur);
 }
 
 // ── TERMINAL ──
-function termLog(msg, cls='') {
+function termLog(msg, cls = '') {
   const body = $('termBody');
   const line = document.createElement('div');
   line.className = `term-line ${cls}`;
-  const now = new Date();
-  const ts = `${String(now.getHours()).padStart(2,'0')}:${String(now.getMinutes()).padStart(2,'0')}:${String(now.getSeconds()).padStart(2,'0')}`;
-  line.innerHTML = `<span class="ts">[${ts}]</span>${escHtml(msg)}`;
+  line.innerHTML = `<span class="ts">[${formatTime()}]</span>${escHtml(msg)}`;
   body.appendChild(line);
   body.scrollTop = body.scrollHeight;
 }
 
 function clearTerminal() { $('termBody').innerHTML = ''; }
 
+function handleTermKey(e) {
+  const input = $('termInput');
+  if (e.key === 'Enter') {
+    e.preventDefault();
+    runTermCmd();
+  } else if (e.key === 'ArrowUp') {
+    if (S.termHistory.length && S.termHistoryIdx < S.termHistory.length - 1) {
+      S.termHistoryIdx++;
+      input.value = S.termHistory[S.termHistory.length - 1 - S.termHistoryIdx];
+      e.preventDefault();
+    }
+  } else if (e.key === 'ArrowDown') {
+    if (S.termHistoryIdx > 0) {
+      S.termHistoryIdx--;
+      input.value = S.termHistory[S.termHistory.length - 1 - S.termHistoryIdx];
+    } else {
+      S.termHistoryIdx = -1;
+      input.value = '';
+    }
+    e.preventDefault();
+  }
+}
+
 function runTermCmd() {
   const input = $('termInput');
   const cmd = input.value.trim();
   if (!cmd) return;
+  S.termHistory.push(cmd);
+  S.termHistoryIdx = -1;
   input.value = '';
   termLog(`$ ${cmd}`, 'cmd');
   processTermCommand(cmd);
@@ -397,50 +2362,60 @@ async function processTermCommand(cmd) {
   const parts = cmd.split(/\s+/);
   const c = parts[0].toLowerCase();
 
-  switch(c) {
+  switch (c) {
     case 'help':
       termLog('Available commands:', 'info');
-      termLog('  help          — Show this help', 'dim');
-      termLog('  status        — Swarm agent status', 'dim');
-      termLog('  scan          — Scan repositories', 'dim');
-      termLog('  heal [branch] — Heal a branch', 'dim');
-      termLog('  scan-branches — Scan all branches', 'dim');
-      termLog('  issues        — List open issues', 'dim');
-      termLog('  repos         — List repositories', 'dim');
-      termLog('  full-heal     — Run full heal cycle', 'dim');
-      termLog('  merge         — Merge clean branches', 'dim');
-      termLog('  learn         — Learn from repo', 'dim');
-      termLog('  upgrade       — Self-upgrade check', 'dim');
-      termLog('  autonomous    — Toggle autonomous mode', 'dim');
-      termLog('  clear         — Clear terminal', 'dim');
-      termLog('  whoami        — Current user info', 'dim');
+      termLog('  help                — Show commands', 'dim');
+      termLog('  swarm [goal]        — Run collaborative 6-agent swarm', 'dim');
+      termLog('  pilot               — RepoPilot sync & branch audit', 'dim');
+      termLog('  cicd                — Inspect GitHub Actions pipelines', 'dim');
+      termLog('  prs                 — List open pull requests', 'dim');
+      termLog('  pr <head> <base>    — Open pull request', 'dim');
+      termLog('  merge <pr#|head>    — Merge PR # or branch into main', 'dim');
+      termLog('  commits             — Open Commit History tab', 'dim');
+      termLog('  status              — Swarm agent status', 'dim');
+      termLog('  scan                — Scan repositories', 'dim');
+      termLog('  heal [branch]       — Analyze & heal a branch', 'dim');
+      termLog('  scan-branches       — Audit branches for anomalies', 'dim');
+      termLog('  issues              — List open issues', 'dim');
+      termLog('  repos               — List repositories', 'dim');
+      termLog('  full-heal           — Run full heal cycle', 'dim');
+      termLog('  learn               — Analyze architecture patterns', 'dim');
+      termLog('  upgrade             — Security & upgrade audit', 'dim');
+      termLog('  autonomous          — Toggle autonomous mode', 'dim');
+      termLog('  whoami              — Active GitHub session info', 'dim');
+      termLog('  clear               — Clear terminal', 'dim');
       break;
+    case 'swarm': await Swarm.runFullSwarm(parts.slice(1).join(' ') || 'Full DevSecOps inspection & repair'); break;
+    case 'pilot': await Swarm.repoPilotAudit(); break;
+    case 'cicd': await cmdCicd(); break;
+    case 'prs': await cmdPrs(); break;
+    case 'pr': await cmdOpenPr(parts[1], parts[2], parts.slice(3).join(' ')); break;
+    case 'merge': await cmdMergeTarget(parts[1], parts[2]); break;
     case 'status': await cmdSwarmStatus(); break;
-    case 'scan': await cmdScan(); break;
+    case 'scan': await Swarm.scanAll(); break;
+    case 'commits': switchTerminalTab('commits'); break;
     case 'heal': await cmdHeal(parts[1]); break;
-    case 'scan-branches': await cmdScanBranches(); break;
+    case 'scan-branches': await Swarm.scanBranches(); break;
     case 'issues': await cmdIssues(); break;
     case 'repos': await cmdRepos(); break;
-    case 'full-heal': await cmdFullHeal(); break;
-    case 'merge': await cmdMerge(); break;
-    case 'learn': await cmdLearn(); break;
-    case 'upgrade': await cmdUpgrade(); break;
+    case 'full-heal': await Swarm.fullHeal(); break;
+    case 'learn': await Swarm.learnFromRepo(); break;
+    case 'upgrade': await Swarm.auditSecurityAndCicd(); break;
     case 'autonomous': toggleAutonomous(); break;
     case 'clear': clearTerminal(); break;
     case 'whoami': cmdWhoami(); break;
     default:
-      termLog(`Unknown command: ${c}. Type 'help' for commands.`, 'warn');
+      termLog(`Unknown command: ${c}. Type "help" for commands.`, 'warn');
   }
 }
 
 function cmdWhoami() {
   if (S.authed && S.user) {
-    termLog(`Logged in as: ${S.user.login}`, 'ok');
-    termLog(`Name: ${S.user.name || 'N/A'}`, 'dim');
-    termLog(`Repos: ${S.user.public_repos || 0} public`, 'dim');
-    termLog(`Owner: ${S.isOwner ? 'YES' : 'NO'}`, S.isOwner ? 'ok' : 'warn');
+    termLog(`Logged in as: ${S.user.login} (token in volatile memory only)`, 'ok');
+    termLog(`Repos: ${S.user.public_repos || 0} public · Owner: ${S.isOwner ? 'YES' : 'NO'}`, 'dim');
   } else {
-    termLog('Not logged in. Chat works — login for repo operations.', 'warn');
+    termLog('Not connected to GitHub. Click Connect GitHub for write actions.', 'warn');
   }
 }
 
@@ -451,7 +2426,7 @@ const Gh = {
     if (S.token) h.Authorization = `Bearer ${S.token}`;
     return h;
   },
-  async req(url, opts={}) {
+  async req(url, opts = {}) {
     const maxRetries = 2;
     for (let i = 0; i <= maxRetries; i++) {
       try {
@@ -461,21 +2436,21 @@ const Gh = {
         });
         if (r.status === 403 && r.headers.get('X-RateLimit-Remaining') === '0') {
           const reset = r.headers.get('X-RateLimit-Reset');
-          const wait = reset ? Math.min((reset * 1000 - Date.now()), 30000) : 5000;
-          termLog(`Rate limited. Waiting ${Math.ceil(wait/1000)}s...`, 'warn');
-          await new Promise(res => setTimeout(res, wait));
+          const wait = reset ? Math.min(reset * 1000 - Date.now(), 30000) : 5000;
+          termLog(`Rate limited. Waiting ${Math.ceil(wait / 1000)}s...`, 'warn');
+          await new Promise(res => setTimeout(res, Math.max(wait, 1000)));
           continue;
         }
-        if (r.status === 401) throw new Error('Token invalid or expired. Please reconnect.');
+        if (r.status === 401) throw new Error('GitHub token invalid or expired. Please reconnect.');
         if (!r.ok) {
           const body = await r.text().catch(() => '');
-          throw new Error(`GitHub ${r.status}: ${body.slice(0, 200)}`);
+          throw new Error(`GitHub ${r.status}: ${body.slice(0, 220)}`);
         }
         return r.status === 204 ? null : r.json();
       } catch (e) {
         if (i === maxRetries) throw e;
         if (e.message.includes('Failed to fetch') || e.message.includes('NetworkError')) {
-          termLog(`Network error, retry ${i+1}...`, 'warn');
+          termLog(`Network error, retry ${i + 1}...`, 'warn');
           await new Promise(res => setTimeout(res, 2000 * (i + 1)));
           continue;
         }
@@ -484,122 +2459,154 @@ const Gh = {
     }
   },
   get(url) { return this.req(url); },
-  post(url, body) { return this.req(url, { method: 'POST', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) }); },
-  put(url, body) { return this.req(url, { method: 'PUT', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) }); },
-  del(url) { return this.req(url, { method: 'DELETE' }); },
-  patch(url, body) { return this.req(url, { method: 'PATCH', headers: {'Content-Type':'application/json'}, body: JSON.stringify(body) }); },
+  post(url, body) { return this.req(url, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); },
+  put(url, body) { return this.req(url, { method: 'PUT', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) }); },
 
-  // Convenience
-  contents(path, repo=CFG.REPO_NAME, owner=CFG.REPO_OWNER) { return this.get(`/repos/${owner}/${repo}/contents/${path}`); },
-  file(path, repo, owner) { return this.contents(path, repo, owner); },
-  branch(branch, repo=CFG.REPO_NAME) { return this.get(`/repos/${CFG.REPO_OWNER}/${repo}/branches/${branch}`); },
-  branches(repo=CFG.REPO_NAME, owner=CFG.REPO_OWNER) { return this.get(`/repos/${owner}/${repo}/branches?per_page=100`); },
-  sha(ref, repo=CFG.REPO_NAME) { return this.get(`/repos/${CFG.REPO_OWNER}/${repo}/commits/${ref}`).then(c => c.sha); },
-  commit(repo, msg, path, content, branch='main', owner=CFG.REPO_OWNER) {
-    return this.put(`/repos/${owner}/${repo}/contents/${path}`, { message: msg, content: btoa(unescape(encodeURIComponent(content))), branch });
+  repo(repo = S.selectedRepo, owner = S.selectedOwner) {
+    return this.get(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}`);
   },
-  pr(repo, title, head, base='main', body='') { return this.post(`/repos/${CFG.REPO_OWNER}/${repo}/pulls`, { title, head, base, body }); },
-  merge(repo, num) { return this.put(`/repos/${CFG.REPO_OWNER}/${repo}/pulls/${num}/merge`); },
-  runs(repo=CFG.REPO_NAME) { return this.get(`/repos/${CFG.REPO_OWNER}/${repo}/actions/runs?per_page=10`); },
-  issues(repo=CFG.REPO_NAME, state='open') { return this.get(`/repos/${CFG.REPO_OWNER}/${repo}/issues?state=${state}&per_page=30`); },
-  userRepos(username) { return this.get(`/users/${username}/repos?per_page=100&sort=updated`); },
-  repo(repo=CFG.REPO_NAME, owner=CFG.REPO_OWNER) { return this.get(`/repos/${owner}/${repo}`); },
-  fork(repo=CFG.REPO_NAME) { return this.post(`/repos/${CFG.REPO_OWNER}/${repo}/forks`); },
-  createBranch(repo, branch, sha) { return this.post(`/repos/${CFG.REPO_OWNER}/${repo}/git/refs`, { ref: `refs/heads/${branch}`, sha }); },
-  deleteBranch(repo, branch) { return this.del(`/repos/${CFG.REPO_OWNER}/${repo}/git/refs/heads/${branch}`); },
-  workflows(repo=CFG.REPO_NAME) { return this.get(`/repos/${CFG.REPO_OWNER}/${repo}/actions/workflows`); },
-  languages(repo=CFG.REPO_NAME) { return this.get(`/repos/${CFG.REPO_OWNER}/${repo}/languages`); }
+  contents(path = '', repo = S.selectedRepo, owner = S.selectedOwner, ref = '') {
+    const cleanPath = path.replace(/^\/+/, '');
+    const q = ref ? `?ref=${encodeURIComponent(ref)}` : '';
+    return this.get(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${cleanPath}${q}`);
+  },
+  updateFile(repo, message, path, content, sha, branch = 'main', owner = S.selectedOwner) {
+    const payload = { message, content: toBase64Utf8(content), branch };
+    if (sha) payload.sha = sha;
+    return this.put(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path.replace(/^\/+/, '')}`, payload);
+  },
+  branch(branch, repo = S.selectedRepo, owner = S.selectedOwner) {
+    return this.get(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/branches/${encodeURIComponent(branch)}`);
+  },
+  branches(repo = S.selectedRepo, owner = S.selectedOwner) {
+    return this.get(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/branches?per_page=100`);
+  },
+  createBranch(repo, newBranch, sha, owner = S.selectedOwner) {
+    return this.post(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/git/refs`, {
+      ref: `refs/heads/${newBranch}`,
+      sha
+    });
+  },
+  commits(repo = S.selectedRepo, owner = S.selectedOwner) {
+    return this.get(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/commits?per_page=30`);
+  },
+  pulls(repo = S.selectedRepo, state = 'open', owner = S.selectedOwner) {
+    return this.get(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/pulls?state=${state}&per_page=30`);
+  },
+  pr(repo, title, head, base = 'main', body = '', owner = S.selectedOwner) {
+    return this.post(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/pulls`, { title, head, base, body });
+  },
+  merge(repo, num, method = 'merge', owner = S.selectedOwner) {
+    return this.put(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/pulls/${num}/merge`, { merge_method: method });
+  },
+  mergeBranches(repo, base, head, commitMessage = '', owner = S.selectedOwner) {
+    return this.post(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/merges`, {
+      base,
+      head,
+      commit_message: commitMessage || `Merge ${head} into ${base} via Mulky AI`
+    });
+  },
+  mergeUpstream(repo, branch = 'main', owner = S.selectedOwner) {
+    return this.post(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/merge-upstream`, { branch });
+  },
+  workflows(repo = S.selectedRepo, owner = S.selectedOwner) {
+    return this.get(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/actions/workflows`);
+  },
+  runs(repo = S.selectedRepo, owner = S.selectedOwner) {
+    return this.get(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/actions/runs?per_page=15`);
+  },
+  rerunWorkflow(repo, runId, owner = S.selectedOwner) {
+    return this.post(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/actions/runs/${runId}/rerun`, {});
+  },
+  dispatchWorkflow(repo, workflowId, ref = 'main', owner = S.selectedOwner) {
+    return this.post(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/actions/workflows/${workflowId}/dispatches`, { ref });
+  },
+  issues(repo = S.selectedRepo, state = 'open', owner = S.selectedOwner) {
+    return this.get(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/issues?state=${state}&per_page=30`);
+  },
+  issue(repo, num, owner = S.selectedOwner) {
+    return this.get(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/issues/${num}`);
+  },
+  commentIssue(repo, num, body, owner = S.selectedOwner) {
+    return this.post(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/issues/${num}/comments`, { body });
+  },
+  userRepos(username) {
+    return this.get(`/users/${encodeURIComponent(username)}/repos?per_page=100&sort=updated`);
+  },
+  authUserRepos() {
+    return this.get('/user/repos?per_page=100&sort=updated&affiliation=owner,collaborator,organization_member');
+  },
+  fork(repo = S.selectedRepo, owner = S.selectedOwner) {
+    return this.post(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/forks`, {});
+  },
+  languages(repo = S.selectedRepo, owner = S.selectedOwner) {
+    return this.get(`/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/languages`);
+  }
 };
 
-// ── AUTH ──
+// ── AUTH (Stateless Device Flow + PAT, Zero Token Storage) ──
 async function startOAuth() {
   $('oauthBtn').style.display = 'none';
   $('oauthPolling').style.display = 'block';
   const statusEl = $('oauthStatus');
+  statusEl.className = 'oauth-status polling';
+  statusEl.textContent = 'Requesting device verification code...';
 
   try {
-    // Step 1: Get device code — try direct first, then CORS proxy
-    let codeData;
-    try {
-      const r = await fetch('https://github.com/login/device/code', {
-        method: 'POST',
-        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ client_id: CFG.OAUTH_CLIENT_ID, scope: CFG.OAUTH_SCOPE })
-      });
-      if (!r.ok) throw new Error('Direct fetch failed');
-      codeData = await r.json();
-    } catch (directErr) {
-      // Fallback: CORS proxy
-      termLog('Direct OAuth blocked (CORS), trying proxy...', 'warn');
-      const proxyUrl = 'https://corsproxy.io/?' + encodeURIComponent('https://github.com/login/device/code');
-      const r = await fetch(proxyUrl, {
-        method: 'POST',
-        headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-        body: JSON.stringify({ client_id: CFG.OAUTH_CLIENT_ID, scope: CFG.OAUTH_SCOPE })
-      });
-      if (!r.ok) throw new Error(`Proxy returned ${r.status}`);
-      codeData = await r.json();
+    const r = await fetch('/api/github/device/code', {
+      method: 'POST',
+      headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+      body: JSON.stringify({ client_id: CFG.OAUTH_CLIENT_ID, scope: CFG.OAUTH_SCOPE })
+    });
+    const codeData = await r.json();
+    if (!r.ok || codeData.error) {
+      throw new Error(codeData.error_description || codeData.error || `HTTP ${r.status}`);
     }
 
-    if (codeData.error) throw new Error(codeData.error_description || codeData.error);
-
-    // Show user code
     $('oauthUserCode').textContent = codeData.user_code;
+    statusEl.textContent = 'Waiting for authorization on GitHub...';
     termLog(`OAuth: Enter code ${codeData.user_code} at github.com/login/device`, 'info');
 
-    // Step 2: Poll for token
     let interval = (codeData.interval || 5) * 1000;
     const deviceCode = codeData.device_code;
 
     S.oauthPollTimer = setInterval(async () => {
       try {
-        let tokenData;
-        try {
-          const r = await fetch('https://github.com/login/oauth/access_token', {
-            method: 'POST',
-            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-            body: JSON.stringify({ client_id: CFG.OAUTH_CLIENT_ID, device_code: deviceCode, grant_type: 'urn:ietf:params:oauth:grant-type:device_code' })
-          });
-          tokenData = await r.json();
-        } catch (e) {
-          // Try proxy
-          const proxyUrl = 'https://corsproxy.io/?' + encodeURIComponent('https://github.com/login/oauth/access_token');
-          const r = await fetch(proxyUrl, {
-            method: 'POST',
-            headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
-            body: JSON.stringify({ client_id: CFG.OAUTH_CLIENT_ID, device_code: deviceCode, grant_type: 'urn:ietf:params:oauth:grant-type:device_code' })
-          });
-          tokenData = await r.json();
-        }
+        const pr = await fetch('/api/github/oauth/token', {
+          method: 'POST',
+          headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            client_id: CFG.OAUTH_CLIENT_ID,
+            device_code: deviceCode,
+            grant_type: 'urn:ietf:params:oauth:grant-type:device_code'
+          })
+        });
+        const tokenData = await pr.json();
 
         if (tokenData.access_token) {
           clearInterval(S.oauthPollTimer);
           S.oauthPollTimer = null;
           statusEl.className = 'oauth-status success';
-          statusEl.innerHTML = '<i class="fa-solid fa-check"></i> Authorized!';
+          statusEl.textContent = 'Authorized! Loading session into memory...';
           await onAuth(tokenData.access_token);
-        } else if (tokenData.error === 'authorization_pending') {
-          // Still waiting
         } else if (tokenData.error === 'slow_down') {
           interval = Math.min(interval + 5000, 30000);
-        } else if (tokenData.error === 'expired_token') {
+        } else if (tokenData.error === 'expired_token' || tokenData.error === 'access_denied') {
           clearInterval(S.oauthPollTimer);
           S.oauthPollTimer = null;
           statusEl.className = 'oauth-status error';
-          statusEl.innerHTML = '<i class="fa-solid fa-xmark"></i> Code expired. Try again.';
+          statusEl.textContent = tokenData.error === 'access_denied' ? 'Authorization denied.' : 'Code expired. Please try again.';
           resetOAuthUI();
         }
       } catch (pollErr) {
-        // Network hiccup, keep polling
         termLog(`OAuth poll error: ${pollErr.message}`, 'warn');
       }
     }, interval);
-
   } catch (e) {
     statusEl.className = 'oauth-status error';
-    statusEl.innerHTML = `<i class="fa-solid fa-xmark"></i> OAuth error: ${e.message}`;
+    statusEl.textContent = `OAuth error: ${e.message}`;
     termLog(`OAuth failed: ${e.message}`, 'err');
-    toast('OAuth failed. Use PAT fallback below.', 'error');
+    toast('OAuth failed. You can also connect with a Personal Access Token.', 'error');
     resetOAuthUI();
   }
 }
@@ -614,16 +2621,19 @@ function resetOAuthUI() {
 function copyOAuthCode() {
   const code = $('oauthUserCode').textContent;
   if (code && code !== '---') {
-    navigator.clipboard.writeText(code).then(() => toast('Code copied!', 'success'));
+    navigator.clipboard.writeText(code).then(() => toast('Verification code copied', 'success'));
   }
 }
 
 async function loginPAT() {
   const pat = $('patInput').value.trim();
-  if (!pat) return toast('Enter a PAT first', 'error');
-  if (!pat.startsWith('ghp_') && !pat.startsWith('github_pat_')) return toast('Invalid PAT format', 'error');
+  if (!pat) return toast('Enter a Personal Access Token first', 'error');
+  if (!/^(ghp_|github_pat_|gho_|ghu_)/.test(pat)) {
+    return toast('Token should start with ghp_, github_pat_, gho_, or ghu_', 'error');
+  }
   try {
     await onAuth(pat);
+    $('patInput').value = '';
   } catch (e) {
     toast(`Login failed: ${e.message}`, 'error');
   }
@@ -631,81 +2641,344 @@ async function loginPAT() {
 
 async function onAuth(token) {
   S.token = token;
-  localStorage.setItem('mk_token', token);
   try {
     const user = await Gh.get('/user');
     S.user = user;
     S.authed = true;
     S.isOwner = user.login === CFG.REPO_OWNER;
-    $('loginLabel').textContent = user.login;
-    $('loginBtn').classList.remove('btn-ghost');
-    $('loginBtn').classList.add('btn-primary');
+    updateAuthUI();
     closeLogin();
-    toast(`Connected as ${user.login}!`, 'success');
-    termLog(`Auth: ${user.login} (${S.isOwner ? 'owner' : 'contributor'})`, 'ok');
+    toast(`Connected as ${user.login} (session memory only)`, 'success');
+    termLog(`Auth: ${user.login} (${S.isOwner ? 'owner' : 'contributor'}) — token held in memory only`, 'ok');
 
-    // Auto-fork if not owner
-    if (!S.isOwner) {
-      termLog('Not repo owner — auto-forking...', 'info');
-      try {
-        const fk = await Gh.fork();
-        S.forked = fk.full_name;
-        termLog(`Forked to: ${fk.full_name}`, 'ok');
-        toast(`Forked to ${fk.full_name}`, 'success');
-      } catch (e) {
-        termLog(`Fork: ${e.message}`, 'warn');
-      }
+    await loadRepositories(true);
+    if (S.repos.length && S.repos[0]?.owner?.login) {
+      selectRepository(S.repos[0].owner.login, S.repos[0].name, false);
     }
-
-    // Save state
-    await saveState();
-    // Start autonomous if enabled
+    if (S.activeView === 'cicd') loadCicdAndPrs(true);
     if (S.autonomousRunning) startAutonomousLoop();
   } catch (e) {
     S.token = '';
     S.authed = false;
-    localStorage.removeItem('mk_token');
     throw e;
   }
 }
 
+function updateAuthUI() {
+  if (S.authed && S.user) {
+    $('loginLabel').textContent = S.user.login;
+    $('loginBtn').classList.remove('btn-primary');
+    $('loginBtn').classList.add('btn-secondary');
+    $('reposOwnerLabel').textContent = `Owner: ${S.user.login}`;
+  } else {
+    $('loginLabel').textContent = 'Connect GitHub';
+    $('loginBtn').classList.remove('btn-secondary');
+    $('loginBtn').classList.add('btn-primary');
+    $('reposOwnerLabel').textContent = `Owner: ${CFG.REPO_OWNER}`;
+  }
+  updateRepoDisplay();
+}
+
 function openLogin() {
-  if (S.authed) {
-    // Show user info / logout
-    if (confirm(`Logged in as ${S.user?.login}. Logout?`)) {
-      S.token = ''; S.authed = false; S.user = null; S.isOwner = false; S.forked = null;
-      localStorage.removeItem('mk_token');
-      $('loginLabel').textContent = 'Login';
-      $('loginBtn').classList.add('btn-ghost');
-      $('loginBtn').classList.remove('btn-primary');
-      toast('Logged out', 'info');
-    }
-    return;
+  if (S.authed && S.user) {
+    $('loginConnectView').style.display = 'none';
+    $('loginAccountView').style.display = 'block';
+    $('modalUserLogin').textContent = S.user.login;
+    $('modalUserRole').textContent = S.isOwner ? 'Owner' : 'Authenticated';
+    $('modalUserRepos').textContent = String(S.user.public_repos ?? 0);
+  } else {
+    $('loginConnectView').style.display = 'block';
+    $('loginAccountView').style.display = 'none';
   }
   $('loginModal').classList.add('show');
 }
 
 function closeLogin() {
   $('loginModal').classList.remove('show');
-  if (S.oauthPollTimer) { clearInterval(S.oauthPollTimer); S.oauthPollTimer = null; }
+  if (S.oauthPollTimer) {
+    clearInterval(S.oauthPollTimer);
+    S.oauthPollTimer = null;
+  }
   resetOAuthUI();
+}
+
+function openTerms() { $('termsModal').classList.add('show'); }
+function closeTerms() { $('termsModal').classList.remove('show'); }
+
+function logoutGitHub() {
+  S.token = '';
+  S.authed = false;
+  S.user = null;
+  S.isOwner = false;
+  S.forked = null;
+  S.reposLoaded = false;
+  localStorage.removeItem('mk_token');
+  selectRepository(CFG.REPO_OWNER, CFG.REPO_NAME, false);
+  updateAuthUI();
+  closeLogin();
+  loadRepositories(true);
+  toast('Signed out and memory token wiped', 'info');
+  termLog('Signed out — token cleared from memory', 'info');
+}
+
+// ── REPOSITORY SELECTION & COMMIT HISTORY ──
+function updateRepoDisplay() {
+  const full = `${S.selectedOwner}/${S.selectedRepo}`;
+  $('ctxRepo').textContent = S.selectedRepo;
+  $('commitRepoTitle').textContent = full;
+  $('cicdRepoSubtext').textContent = `Target: ${full}`;
+
+  const picker = $('repoSelect');
+  if (!Array.from(picker.options).some(o => o.value === full)) {
+    const opt = document.createElement('option');
+    opt.value = full;
+    opt.textContent = full;
+    picker.appendChild(opt);
+  }
+  picker.value = full;
+}
+
+function populateRepoPicker(repos) {
+  const picker = $('repoSelect');
+  const current = `${S.selectedOwner}/${S.selectedRepo}`;
+  const seen = new Set();
+  const options = [];
+
+  if (repos && repos.length) {
+    repos.forEach(r => {
+      if (r.full_name && !seen.has(r.full_name)) {
+        seen.add(r.full_name);
+        options.push(r.full_name);
+      }
+    });
+  }
+  if (!seen.has(current)) options.unshift(current);
+
+  picker.innerHTML = options.map(full =>
+    `<option value="${escHtml(full)}">${escHtml(full)}</option>`
+  ).join('');
+  picker.value = current;
+}
+
+function onRepoSelectChange(fullName) {
+  const [owner, repo] = String(fullName).split('/');
+  if (!owner || !repo) return;
+  selectRepository(owner, repo, S.terminalTab === 'commits');
+}
+
+function selectRepository(owner, repo, openCommitsTab = false) {
+  const changed = S.selectedOwner !== owner || S.selectedRepo !== repo;
+  S.selectedOwner = owner;
+  S.selectedRepo = repo;
+  if (changed) {
+    S.commits = [];
+    S.commitsError = null;
+    S.commitsLoadedFor = null;
+    S.cicdRuns = [];
+    S.cicdWorkflows = [];
+    S.openPrs = [];
+    S.cicdError = null;
+    S.cicdLoadedFor = null;
+  }
+  updateRepoDisplay();
+  if (S.activeView === 'repos') renderReposTable();
+  if (S.activeView === 'cicd') loadCicdAndPrs(true);
+
+  if (openCommitsTab) {
+    if (window.innerWidth < 1024) {
+      switchMobileTab('terminal');
+    } else if (!S.terminalVisible) {
+      toggleTerminal();
+    }
+    switchTerminalTab('commits', true);
+  } else if (S.terminalTab === 'commits') {
+    loadCommitHistory(true);
+  }
+}
+
+function switchTerminalTab(tab, forceFetch = false) {
+  S.terminalTab = tab;
+  $('tabBtnTerminal').classList.toggle('active', tab === 'terminal');
+  $('tabBtnCommits').classList.toggle('active', tab === 'commits');
+  $('tabBtnTerminal').setAttribute('aria-selected', String(tab === 'terminal'));
+  $('tabBtnCommits').setAttribute('aria-selected', String(tab === 'commits'));
+
+  $('subviewTerminal').classList.toggle('active', tab === 'terminal');
+  $('subviewCommits').classList.toggle('active', tab === 'commits');
+
+  $('termHelpBtn').style.display = tab === 'terminal' ? '' : 'none';
+  $('termClearBtn').style.display = tab === 'terminal' ? '' : 'none';
+
+  if (tab === 'commits') {
+    const key = `${S.selectedOwner}/${S.selectedRepo}`;
+    if (forceFetch || S.commitsLoadedFor !== key) {
+      loadCommitHistory(forceFetch);
+    }
+  }
+}
+
+async function loadCommitHistory(force = false) {
+  const key = `${S.selectedOwner}/${S.selectedRepo}`;
+  if (S.commitsLoading) return;
+  if (!force && S.commitsLoadedFor === key) return;
+
+  S.commitsLoading = true;
+  S.commitsError = null;
+  renderCommitHistory();
+
+  try {
+    const data = await Gh.commits(S.selectedRepo, S.selectedOwner);
+    S.commits = Array.isArray(data) ? data : [];
+    S.commitsLoadedFor = key;
+  } catch (e) {
+    S.commitsError = e.message;
+  } finally {
+    S.commitsLoading = false;
+    renderCommitHistory();
+  }
+}
+
+function renderCommitHistory() {
+  const feedEl = $('commitFeed');
+  const barsEl = $('commitBars');
+  const rangeEl = $('commitRangeLabel');
+
+  if (S.commitsLoading) {
+    rangeEl.textContent = 'Syncing...';
+    barsEl.innerHTML = Array.from({ length: 14 }, () =>
+      '<div class="commit-bar-col"><div class="commit-bar-slot"><div class="commit-bar-fill zero" style="height: 20%;"></div></div></div>'
+    ).join('');
+    feedEl.innerHTML = Array.from({ length: 4 }, () =>
+      `<div class="commit-item"><div class="skeleton-bar" style="width: 82%; margin-bottom: 6px;"></div><div class="skeleton-bar" style="width: 48%;"></div></div>`
+    ).join('');
+    return;
+  }
+
+  if (S.commitsError) {
+    rangeEl.textContent = 'Sync error';
+    barsEl.innerHTML = Array.from({ length: 14 }, () =>
+      '<div class="commit-bar-col"><div class="commit-bar-slot"><div class="commit-bar-fill zero" style="height: 2px;"></div></div></div>'
+    ).join('');
+    $('statCommitsTotal').textContent = '0';
+    $('statAuthorsTotal').textContent = '0';
+    $('statLatestCommit').textContent = '—';
+    feedEl.innerHTML = `
+      <div class="empty-state" style="padding: 28px 16px;">
+        <h3>Unable to load commits</h3>
+        <p>${escHtml(S.commitsError)}</p>
+        <button type="button" class="btn btn-primary btn-sm" onclick="loadCommitHistory(true)">Retry</button>
+      </div>
+    `;
+    return;
+  }
+
+  if (!S.commits.length) {
+    rangeEl.textContent = '0 commits';
+    barsEl.innerHTML = Array.from({ length: 14 }, () =>
+      '<div class="commit-bar-col"><div class="commit-bar-slot"><div class="commit-bar-fill zero" style="height: 2px;"></div></div></div>'
+    ).join('');
+    $('statCommitsTotal').textContent = '0';
+    $('statAuthorsTotal').textContent = '0';
+    $('statLatestCommit').textContent = '—';
+    feedEl.innerHTML = `
+      <div class="empty-state" style="padding: 28px 16px;">
+        <h3>No commits found</h3>
+        <p>This repository has no visible commits on the default branch.</p>
+        <button type="button" class="btn btn-secondary btn-sm" onclick="loadCommitHistory(true)">Refresh</button>
+      </div>
+    `;
+    return;
+  }
+
+  const latestDate = new Date(S.commits[0]?.commit?.author?.date || Date.now());
+  const endDay = new Date(Date.UTC(latestDate.getUTCFullYear(), latestDate.getUTCMonth(), latestDate.getUTCDate()));
+  const buckets = [];
+  const countsByKey = {};
+
+  for (let i = 13; i >= 0; i--) {
+    const d = new Date(endDay.getTime() - i * 86400000);
+    const key = d.toISOString().slice(0, 10);
+    buckets.push({ key, count: 0 });
+    countsByKey[key] = 0;
+  }
+
+  const authors = new Set();
+  S.commits.forEach(c => {
+    const iso = c.commit?.author?.date || c.commit?.committer?.date;
+    const authorName = c.author?.login || c.commit?.author?.name || 'unknown';
+    authors.add(authorName);
+    if (iso) {
+      const dayKey = iso.slice(0, 10);
+      if (dayKey in countsByKey) countsByKey[dayKey]++;
+    }
+  });
+
+  buckets.forEach(b => { b.count = countsByKey[b.key]; });
+  const maxCount = Math.max(1, ...buckets.map(b => b.count));
+
+  rangeEl.textContent = `Last ${S.commits.length} commits`;
+  $('axisStart').textContent = buckets[0].key.slice(5);
+  $('axisMid').textContent = buckets[7].key.slice(5);
+  $('axisEnd').textContent = buckets[13].key.slice(5);
+
+  barsEl.innerHTML = buckets.map(b => {
+    const pct = b.count === 0 ? 4 : Math.max(14, Math.round((b.count / maxCount) * 100));
+    const title = `${b.key}: ${b.count} ${b.count === 1 ? 'commit' : 'commits'}`;
+    return `
+      <div class="commit-bar-col" title="${escHtml(title)}">
+        <div class="commit-bar-slot">
+          <div class="commit-bar-fill ${b.count === 0 ? 'zero' : ''}" style="height: ${pct}%;"></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+
+  $('statCommitsTotal').textContent = String(S.commits.length);
+  $('statAuthorsTotal').textContent = String(authors.size);
+  $('statLatestCommit').textContent = formatRelTime(S.commits[0]?.commit?.author?.date);
+
+  feedEl.innerHTML = S.commits.map(c => {
+    const sha = (c.sha || '').slice(0, 7);
+    const fullMsg = c.commit?.message || 'No commit message';
+    const subject = fullMsg.split('\n')[0];
+    const author = c.author?.login || c.commit?.author?.name || 'Unknown';
+    const dateIso = c.commit?.author?.date || c.commit?.committer?.date;
+    const url = safeUrl(c.html_url || `https://github.com/${S.selectedOwner}/${S.selectedRepo}/commit/${c.sha}`);
+
+    return `
+      <div class="commit-item">
+        <div class="commit-top">
+          <span class="commit-msg">${escHtml(subject)}</span>
+          <a href="${escHtml(url)}" target="_blank" rel="noopener noreferrer" class="commit-sha" title="Open commit on GitHub">${escHtml(sha)}</a>
+        </div>
+        <div class="commit-meta">
+          <span>${escHtml(author)}</span>
+          <span aria-hidden="true">·</span>
+          <span class="mono-ts">${escHtml(formatRelTime(dateIso))}</span>
+        </div>
+      </div>
+    `;
+  }).join('');
 }
 
 // ── AI ENGINE ──
 const AI = {
-  async think(sys, usr, opts={}) {
-    if (typeof puter === 'undefined') throw new Error('AI engine not loaded. Please refresh the page.');
-    for (const model of CFG.AI_MODELS) {
+  async think(sys, usr, opts = {}) {
+    if (typeof puter === 'undefined') {
+      throw new Error('AI engine not loaded yet. Please refresh the page.');
+    }
+    const orderedModels = [S.currentModel, ...CFG.AI_MODELS.filter(m => m !== S.currentModel)];
+    for (const model of orderedModels) {
       try {
         const r = await puter.ai.chat([
           { role: 'system', content: sys },
           { role: 'user', content: usr }
         ], { model, ...opts });
         S.currentModel = model;
+        updateContextMeta();
         return typeof r === 'string' ? r : (r?.message?.content || r?.text || JSON.stringify(r));
       } catch (e) {
         termLog(`AI ${model} error: ${e.message}, trying fallback...`, 'warn');
-        continue;
       }
     }
     throw new Error('All AI models failed. Please try again.');
@@ -716,45 +2989,225 @@ const AI = {
   }
 };
 
-// ── SWARM AGENTS ──
-function setAgent(name, status) {
-  S.agentStatus[name] = status;
-  renderSwarmDots();
+function changeModel(model) {
+  S.currentModel = model;
+  updateContextMeta();
+  saveStateLocal();
+  toast(`Model switched to ${model}`, 'info');
 }
 
-function renderSwarmDots() {
-  const el = $('swarmDots');
-  el.innerHTML = CFG.AGENTS.map(a => {
-    const st = S.agentStatus[a];
-    const color = st === 'active' ? 'var(--cyan)' : st === 'error' ? 'var(--red)' : st === 'done' ? 'var(--green)' : 'var(--dim)';
-    return `<div class="swarm-dot ${st === 'active' ? 'active' : ''}" style="color:${color}">
-      <span class="dot" style="background:${color}"></span>
-      <i class="fa-solid ${CFG.AGENT_ICONS[a]}" style="font-size:9px"></i>
-      ${a}
-    </div>`;
+function updateContextMeta() {
+  $('ctxModel').textContent = S.currentModel;
+  $('modelSelect').value = S.currentModel;
+  $('ctxAuto').textContent = S.autonomousRunning ? 'Running' : 'Off';
+  $('autoToggleLabel').textContent = S.autonomousRunning ? 'Stop Autonomous Loop' : 'Start Autonomous Loop';
+}
+
+// ── COLLABORATIVE MULTI-AGENT SWARM ──
+function setAgent(name, status) {
+  S.agentStatus[name] = status;
+  renderAgentList();
+}
+
+function renderAgentList() {
+  const container = $('agentList');
+  let activeCount = 0;
+
+  container.innerHTML = CFG.AGENTS.map(agent => {
+    const st = S.agentStatus[agent.id] || 'idle';
+    if (st === 'active') activeCount++;
+    const label = st === 'active' ? 'ACTIVE' : st === 'done' ? 'DONE' : st === 'error' ? 'ERROR' : 'IDLE';
+    return `
+      <button type="button" class="agent-row" onclick="triggerAgent('${agent.id}')" title="${escHtml(agent.role)}">
+        <span class="agent-row-left">
+          <i class="fa-solid ${agent.icon} agent-row-icon" aria-hidden="true"></i>
+          <span class="agent-row-name">${escHtml(agent.id)}</span>
+        </span>
+        <span class="agent-state ${st}">
+          <span class="led-lamp" aria-hidden="true"></span>
+          <span>${label}</span>
+        </span>
+      </button>
+    `;
   }).join('');
+
+  $('activeAgentCount').textContent = `${activeCount} / ${CFG.AGENTS.length} active`;
+}
+
+async function triggerAgent(agentId) {
+  const agent = CFG.AGENTS.find(a => a.id === agentId);
+  if (!agent) return;
+  if (window.innerWidth < 1024) switchMobileTab('terminal');
+  else if (!S.terminalVisible) toggleTerminal();
+  switchTerminalTab('terminal');
+  toast(`Running ${agent.id}: ${agent.role}`, 'info');
+  await agent.action();
+}
+
+function runFullSwarmFromUI() {
+  if (window.innerWidth < 1024) switchMobileTab('terminal');
+  else if (!S.terminalVisible) toggleTerminal();
+  switchTerminalTab('terminal');
+  Swarm.runFullSwarm('Full DevSecOps audit, CI/CD inspection & RepoPilot repair');
+}
+
+function runSidebarAction(kind) {
+  if (kind === 'commits') {
+    if (window.innerWidth < 1024) switchMobileTab('terminal');
+    else if (!S.terminalVisible) toggleTerminal();
+    switchTerminalTab('commits', true);
+    return;
+  }
+
+  if (kind !== 'autonomous') {
+    if (window.innerWidth < 1024) switchMobileTab('terminal');
+    else if (!S.terminalVisible) toggleTerminal();
+    switchTerminalTab('terminal');
+  }
+
+  if (kind === 'pilot') Swarm.repoPilotAudit();
+  else if (kind === 'autonomous') toggleAutonomous();
 }
 
 const Swarm = {
-  // Scanner: Scan repos for issues
+  // Real collaborative 6-agent pipeline passing structured findings between agents
+  async runFullSwarm(goal = 'Full DevSecOps inspection & repair') {
+    const owner = S.selectedOwner;
+    const repo = S.selectedRepo;
+    const bus = { owner, repo, goal, branches: [], issues: [], prs: [], runs: [], workflows: [], files: [], alerts: [], plan: '' };
+
+    termLog(`═══ SWARM ORCHESTRATION STARTED: ${owner}/${repo} ═══`, 'cmd');
+    termLog(`Goal: ${goal}`, 'info');
+
+    try {
+      // 1. SCANNER
+      setAgent('Scanner', 'active');
+      termLog('[Scanner] Collecting branches, issues, PRs, and CI/CD runs...', 'agent');
+      const [repoInfo, branches, issues, prs, runsData, wfData, rootFiles] = await Promise.all([
+        Gh.repo(repo, owner).catch(() => null),
+        Gh.branches(repo, owner).catch(() => []),
+        Gh.issues(repo, 'open', owner).catch(() => []),
+        Gh.pulls(repo, 'open', owner).catch(() => []),
+        Gh.runs(repo, owner).catch(() => ({ workflow_runs: [] })),
+        Gh.workflows(repo, owner).catch(() => ({ workflows: [] })),
+        Gh.contents('', repo, owner).catch(() => [])
+      ]);
+
+      bus.repoInfo = repoInfo;
+      bus.branches = Array.isArray(branches) ? branches : [];
+      bus.issues = (Array.isArray(issues) ? issues : []).filter(i => !i.pull_request);
+      bus.prs = Array.isArray(prs) ? prs : [];
+      bus.runs = runsData?.workflow_runs || [];
+      bus.workflows = wfData?.workflows || [];
+      bus.files = Array.isArray(rootFiles) ? rootFiles.map(f => f.name) : [];
+
+      termLog(`[Scanner -> Sentinel] ${bus.branches.length} branches, ${bus.issues.length} issues, ${bus.prs.length} PRs, ${bus.runs.length} CI runs`, 'ok');
+      setAgent('Scanner', 'done');
+
+      // 2. SENTINEL
+      setAgent('Sentinel', 'active');
+      termLog('[Sentinel] Auditing CI/CD failures, security workflows, and stale branches...', 'agent');
+      const failedRuns = bus.runs.filter(r => r.conclusion === 'failure' || r.conclusion === 'timed_out');
+      const staleBranches = bus.branches.filter(b =>
+        b.name !== 'main' && b.name !== 'master' && (/-\d+$/.test(b.name) || /wip|tmp|test|dependabot/i.test(b.name))
+      );
+      if (failedRuns.length) bus.alerts.push(`${failedRuns.length} failing CI/CD workflow run(s)`);
+      if (!bus.workflows.length) bus.alerts.push('No GitHub Actions CI/CD workflows detected');
+      if (staleBranches.length) bus.alerts.push(`${staleBranches.length} stale/dependabot branch(es): ${staleBranches.map(b => b.name).join(', ')}`);
+      const bugIssues = bus.issues.filter(i => /bug|error|fix|fail|vuln|security/i.test(i.title));
+      if (bugIssues.length) bus.alerts.push(`${bugIssues.length} open bug/security issue(s)`);
+
+      termLog(`[Sentinel -> Architect] ${bus.alerts.length} finding(s): ${bus.alerts.join(' | ') || 'Clean'}`, bus.alerts.length ? 'warn' : 'ok');
+      setAgent('Sentinel', 'done');
+
+      // 3. ARCHITECT
+      setAgent('Architect', 'active');
+      termLog('[Architect] Synthesizing codebase structure and remediation plan...', 'agent');
+      const summaryPayload = {
+        repo: `${owner}/${repo}`,
+        language: repoInfo?.language,
+        default_branch: repoInfo?.default_branch || 'main',
+        files: bus.files.slice(0, 25),
+        alerts: bus.alerts,
+        top_issues: bus.issues.slice(0, 5).map(i => `#${i.number}: ${i.title}`),
+        open_prs: bus.prs.slice(0, 5).map(p => `#${p.number}: ${p.title}`),
+        recent_ci: bus.runs.slice(0, 5).map(r => `${r.name} (${r.conclusion || r.status})`)
+      };
+      bus.plan = await AI.think(
+        'You are the Architect agent in a 6-agent DevSecOps swarm. Produce a crisp, actionable remediation plan (max 6 bullet points) referencing real files, CI/CD runs, branches, or issues.',
+        `Goal: ${goal}\n\nTelemetry:\n${JSON.stringify(summaryPayload, null, 2)}`
+      );
+      termLog(`[Architect -> Healer/Writer] Plan ready (${bus.plan.length} chars)`, 'ok');
+      setAgent('Architect', 'done');
+
+      // 4. HEALER
+      setAgent('Healer', 'active');
+      termLog('[Healer] Inspecting branch health & CI/CD recovery targets...', 'agent');
+      if (failedRuns.length && S.authed) {
+        termLog(`[Healer] Found failed run #${failedRuns[0].id} (${failedRuns[0].name}) — ready for rerun or workflow patch in CI/CD console`, 'warn');
+      } else {
+        termLog(`[Healer] Branch baseline ${repoInfo?.default_branch || 'main'} verified (${bus.branches.length} total branches)`, 'ok');
+      }
+      setAgent('Healer', 'done');
+
+      // 5. WRITER
+      setAgent('Writer', 'active');
+      termLog('[Writer] Checking open bug issues for patch synthesis...', 'agent');
+      if (bugIssues.length) {
+        const topBug = bugIssues[0];
+        const fixProposal = await AI.think(
+          'You are the Writer agent. Provide a concise code-level fix strategy for this GitHub issue.',
+          `Repo: ${owner}/${repo}\nIssue #${topBug.number}: ${topBug.title}\nBody: ${(topBug.body || '').slice(0, 500)}`
+        );
+        bus.writerNote = `Issue #${topBug.number} (${topBug.title}): ${fixProposal}`;
+        termLog(`[Writer -> Merger] Drafted fix strategy for Issue #${topBug.number}`, 'ok');
+      } else {
+        termLog('[Writer -> Merger] No open bug-labeled issues requiring patch', 'ok');
+      }
+      setAgent('Writer', 'done');
+
+      // 6. MERGER
+      setAgent('Merger', 'active');
+      termLog('[Merger] Evaluating open Pull Requests for merge readiness...', 'agent');
+      const mergeableCount = bus.prs.filter(p => p.mergeable !== false).length;
+      termLog(`[Merger] ${bus.prs.length} open PR(s) inspected (${mergeableCount} candidate(s) ready in CI/CD & PRs tab)`, 'ok');
+      setAgent('Merger', 'done');
+
+      termLog(`═══ SWARM ORCHESTRATION COMPLETE: ${owner}/${repo} ═══`, 'ok');
+      return bus;
+    } catch (e) {
+      termLog(`Swarm error: ${e.message}`, 'err');
+      CFG.AGENTS.forEach(a => {
+        if (S.agentStatus[a.id] === 'active') setAgent(a.id, 'error');
+      });
+      throw e;
+    }
+  },
+
   async scanAll() {
     setAgent('Scanner', 'active');
     termLog('Scanner: Starting repository scan...', 'agent');
     try {
-      const username = S.authed ? S.user.login : CFG.REPO_OWNER;
-      const repos = await Gh.userRepos(username);
+      const repos = S.authed ? await Gh.authUserRepos() : await Gh.userRepos(S.selectedOwner);
       termLog(`Scanner: Found ${repos.length} repositories`, 'ok');
       const results = [];
-      for (const repo of repos.slice(0, 15)) {
+      for (const repo of repos.slice(0, 12)) {
         try {
-          const [issues, branches, langs] = await Promise.all([
-            Gh.issues(repo.name, 'open').catch(() => []),
-            Gh.branches(repo.name).catch(() => []),
-            Gh.languages(repo.name).catch(() => ({}))
+          const rOwner = repo.owner?.login || S.selectedOwner;
+          const [issues, branches, runs] = await Promise.all([
+            Gh.issues(repo.name, 'open', rOwner).catch(() => []),
+            Gh.branches(repo.name, rOwner).catch(() => []),
+            Gh.runs(repo.name, rOwner).catch(() => ({ workflow_runs: [] }))
           ]);
-          const info = { name: repo.name, open_issues: issues.filter(i => !i.pull_request).length, branches: branches.length, languages: Object.keys(langs), updated: repo.updated_at };
+          const ciLatest = runs?.workflow_runs?.[0]?.conclusion || runs?.workflow_runs?.[0]?.status || 'none';
+          const info = {
+            name: repo.full_name,
+            open_issues: issues.filter(i => !i.pull_request).length,
+            branches: branches.length,
+            ci: ciLatest
+          };
           results.push(info);
-          termLog(`  ${repo.name}: ${info.open_issues} issues, ${info.branches} branches, ${info.languages.join('/')}`, 'info');
+          termLog(`  ${info.name}: ${info.open_issues} issues · ${info.branches} branches · CI: ${info.ci}`, 'info');
         } catch (e) {
           termLog(`  ${repo.name}: scan error — ${e.message}`, 'warn');
         }
@@ -768,20 +3221,53 @@ const Swarm = {
     }
   },
 
-  // Scan branches for anomalies
+  async auditSecurityAndCicd() {
+    setAgent('Sentinel', 'active');
+    termLog(`Sentinel: Auditing CI/CD & security posture for ${S.selectedOwner}/${S.selectedRepo}...`, 'agent');
+    try {
+      const [wfData, runsData, files] = await Promise.all([
+        Gh.workflows(S.selectedRepo, S.selectedOwner).catch(() => ({ workflows: [] })),
+        Gh.runs(S.selectedRepo, S.selectedOwner).catch(() => ({ workflow_runs: [] })),
+        Gh.contents('', S.selectedRepo, S.selectedOwner).catch(() => [])
+      ]);
+      const wfCount = wfData?.workflows?.length || 0;
+      const runs = runsData?.workflow_runs || [];
+      const failed = runs.filter(r => r.conclusion === 'failure').length;
+      const hasSecurityMd = Array.isArray(files) && files.some(f => f.name.toLowerCase() === 'security.md');
+      termLog(`  Workflows: ${wfCount} · Recent runs: ${runs.length} (${failed} failed) · SECURITY.md: ${hasSecurityMd ? 'present' : 'missing'}`, failed ? 'warn' : 'ok');
+
+      const audit = await AI.think(
+        'You are the Sentinel DevSecOps agent. Give 3 concise CI/CD and security hardening recommendations based on these metrics.',
+        `Repo: ${S.selectedOwner}/${S.selectedRepo}, Workflows: ${wfCount}, Failed runs: ${failed}, SECURITY.md: ${hasSecurityMd}`
+      );
+      termLog(`Sentinel notes: ${audit.slice(0, 350)}`, 'info');
+      setAgent('Sentinel', 'done');
+      return audit;
+    } catch (e) {
+      setAgent('Sentinel', 'error');
+      termLog(`Sentinel error: ${e.message}`, 'err');
+      return null;
+    }
+  },
+
+  async repoPilotAudit() {
+    termLog(`RepoPilot: Synchronizing & auditing ${S.selectedOwner}/${S.selectedRepo}...`, 'cmd');
+    return this.runFullSwarm('RepoPilot synchronization, branch health & CI/CD check');
+  },
+
   async scanBranches() {
     setAgent('Scanner', 'active');
-    termLog('Scanner: Scanning branches...', 'agent');
+    termLog(`Scanner: Auditing branches for ${S.selectedOwner}/${S.selectedRepo}...`, 'agent');
     try {
-      const repo = S.forked?.split('/')[1] || CFG.REPO_NAME;
-      const owner = S.forked?.split('/')[0] || CFG.REPO_OWNER;
-      const branches = await Gh.branches(repo);
-      termLog(`Found ${branches.length} branches`, 'info');
+      const branches = await Gh.branches(S.selectedRepo, S.selectedOwner);
+      termLog(`Found ${branches.length} branches in ${S.selectedRepo}`, 'info');
       const anomalies = [];
       for (const b of branches) {
         if (b.name === 'main' || b.name === 'master') continue;
-        if (b.name.includes('fix/') || b.name.includes('feat/') || b.name.includes('patch/')) continue;
-        if (b.name.startsWith('dependabot/')) { anomalies.push({ branch: b.name, reason: 'Dependabot branch — consider merging' }); continue; }
+        if (b.name.startsWith('dependabot/')) {
+          anomalies.push({ branch: b.name, reason: 'Dependabot branch — review & merge' });
+          continue;
+        }
         if (/-\d+$/.test(b.name) || /head|tmp|test|wip/i.test(b.name)) {
           anomalies.push({ branch: b.name, reason: 'Potentially stale or WIP branch' });
         }
@@ -797,18 +3283,16 @@ const Swarm = {
     }
   },
 
-  // Healer: Fix issues
   async healBranch(branch) {
     setAgent('Healer', 'active');
-    termLog(`Healer: Analyzing branch ${branch}...`, 'agent');
+    termLog(`Healer: Analyzing branch ${branch} in ${S.selectedOwner}/${S.selectedRepo}...`, 'agent');
     try {
-      const repo = S.forked?.split('/')[1] || CFG.REPO_NAME;
-      const branchData = await Gh.branch(branch || 'main', repo);
-      termLog(`Branch ${branch}: ${branchData.commit.sha.slice(0,7)}`, 'info');
-
-      // Analyze with AI
-      const prompt = `Analyze GitHub branch "${branch}" for potential issues. The latest commit is ${branchData.commit.sha.slice(0,7)}. Suggest specific fixes. Be concise.`;
-      const analysis = await AI.think('You are a DevSecOps healer agent. Analyze repository branches and suggest fixes.', prompt);
+      const branchData = await Gh.branch(branch || 'main', S.selectedRepo, S.selectedOwner);
+      termLog(`Branch ${branch}: ${branchData.commit.sha.slice(0, 7)}`, 'info');
+      const analysis = await AI.think(
+        'You are the Healer DevSecOps agent. Suggest concise branch repair steps.',
+        `Branch "${branch}" in ${S.selectedOwner}/${S.selectedRepo}, commit ${branchData.commit.sha.slice(0, 7)}.`
+      );
       termLog(`Healer analysis: ${analysis.slice(0, 300)}`, 'info');
       setAgent('Healer', 'done');
       return analysis;
@@ -819,7 +3303,6 @@ const Swarm = {
     }
   },
 
-  // Full heal cycle
   async fullHeal() {
     setAgent('Healer', 'active');
     termLog('Healer: Starting full heal cycle...', 'agent');
@@ -827,11 +3310,10 @@ const Swarm = {
       const anomalies = await Swarm.scanBranches();
       let healed = 0;
       for (const a of anomalies) {
-        termLog(`Healer: Processing ${a.branch}...`, 'info');
         const analysis = await Swarm.healBranch(a.branch);
         if (analysis) healed++;
       }
-      termLog(`Healer: Healed ${healed}/${anomalies.length} branches`, healed > 0 ? 'ok' : 'info');
+      termLog(`Healer: Processed ${healed}/${anomalies.length} branches`, healed > 0 ? 'ok' : 'info');
       setAgent('Healer', 'done');
     } catch (e) {
       setAgent('Healer', 'error');
@@ -839,26 +3321,21 @@ const Swarm = {
     }
   },
 
-  // Writer: Fix issues
   async fixIssues() {
     setAgent('Writer', 'active');
-    termLog('Writer: Scanning issues for auto-fix...', 'agent');
+    termLog(`Writer: Scanning issues in ${S.selectedOwner}/${S.selectedRepo}...`, 'agent');
     try {
-      const repo = S.forked?.split('/')[1] || CFG.REPO_NAME;
-      const issues = await Gh.issues(repo);
-      const bugIssues = issues.filter(i => !i.pull_request && /bug|error|fix|broken|fail/i.test(i.title));
-      termLog(`Found ${bugIssues.length} fixable issues`, 'info');
-      let fixed = 0;
-      for (const issue of bugIssues.slice(0, 5)) {
+      const issues = await Gh.issues(S.selectedRepo, 'open', S.selectedOwner);
+      const bugIssues = issues.filter(i => !i.pull_request);
+      termLog(`Found ${bugIssues.length} open issue(s)`, 'info');
+      for (const issue of bugIssues.slice(0, 3)) {
         termLog(`  Issue #${issue.number}: ${issue.title}`, 'info');
         const analysis = await AI.think(
-          'You are an autonomous fix agent. Analyze GitHub issues and provide code fixes.',
-          `Issue #${issue.number}: ${issue.title}\n\nBody: ${(issue.body || '').slice(0, 500)}\n\nProvide a brief fix description.`
+          'You are the Writer fix agent. Provide a concise fix summary for this GitHub issue.',
+          `Issue #${issue.number}: ${issue.title}\n\n${(issue.body || '').slice(0, 500)}`
         );
-        termLog(`  Fix: ${analysis.slice(0, 200)}`, 'info');
-        fixed++;
+        termLog(`  Proposed fix: ${analysis.slice(0, 220)}`, 'info');
       }
-      termLog(`Writer: Analyzed ${fixed} issues`, 'ok');
       setAgent('Writer', 'done');
     } catch (e) {
       setAgent('Writer', 'error');
@@ -866,109 +3343,432 @@ const Swarm = {
     }
   },
 
-  // Merger: Merge clean branches
   async mergeAllClean() {
     setAgent('Merger', 'active');
-    termLog('Merger: Checking for mergeable PRs...', 'agent');
+    termLog(`Merger: Checking open PRs in ${S.selectedOwner}/${S.selectedRepo}...`, 'agent');
     try {
-      const repo = S.forked?.split('/')[1] || CFG.REPO_NAME;
-      const prs = await Gh.get(`/repos/${CFG.REPO_OWNER}/${repo}/pulls?state=open`);
-      termLog(`Found ${prs.length} open PRs`, 'info');
+      const prs = await Gh.pulls(S.selectedRepo, 'open', S.selectedOwner);
+      termLog(`Found ${prs.length} open PR(s)`, 'info');
       for (const pr of prs) {
-        if (pr.mergeable === true) {
-          termLog(`  PR #${pr.number}: ${pr.title} — mergeable`, 'ok');
-          if (S.isOwner) {
-            try {
-              await Gh.merge(repo, pr.number);
-              termLog(`  PR #${pr.number}: MERGED`, 'ok');
-            } catch (e) {
-              termLog(`  PR #${pr.number}: merge failed — ${e.message}`, 'warn');
-            }
-          } else {
-            termLog(`  Not owner — cannot auto-merge`, 'warn');
-          }
-        } else {
-          termLog(`  PR #${pr.number}: ${pr.title} — not mergeable`, 'warn');
-        }
+        termLog(`  PR #${pr.number}: ${pr.title} (${pr.head?.ref} -> ${pr.base?.ref})`, 'info');
       }
       setAgent('Merger', 'done');
+      return prs;
     } catch (e) {
       setAgent('Merger', 'error');
       termLog(`Merger error: ${e.message}`, 'err');
+      return [];
     }
   },
 
-  // Architect: Learn from repos
   async learnFromRepo() {
     setAgent('Architect', 'active');
-    termLog('Architect: Learning from repository patterns...', 'agent');
+    termLog(`Architect: Inspecting ${S.selectedOwner}/${S.selectedRepo} architecture...`, 'agent');
     try {
-      const repos = S.authed ? await Gh.userRepos(S.user.login) : await Gh.userRepos(CFG.REPO_OWNER);
-      const summaries = [];
-      for (const repo of repos.slice(0, 10)) {
-        try {
-          const langs = await Gh.languages(repo.name);
-          summaries.push({ name: repo.name, languages: Object.keys(langs), description: repo.description });
-        } catch (e) {}
-      }
+      const [langs, files] = await Promise.all([
+        Gh.languages(S.selectedRepo, S.selectedOwner).catch(() => ({})),
+        Gh.contents('', S.selectedRepo, S.selectedOwner).catch(() => [])
+      ]);
+      const fileNames = Array.isArray(files) ? files.map(f => f.name) : [];
       const analysis = await AI.think(
-        'You are a repository architect. Analyze repo patterns and suggest improvements.',
-        `Repositories: ${JSON.stringify(summaries)}\n\nAnalyze the tech stack patterns and suggest improvements.`
+        'You are the Architect agent. Analyze this repository tech stack and suggest concise architectural improvements.',
+        `Repo: ${S.selectedOwner}/${S.selectedRepo}\nLanguages: ${Object.keys(langs).join(', ')}\nRoot files: ${fileNames.join(', ')}`
       );
-      termLog(`Architect: ${analysis.slice(0, 400)}`, 'info');
+      termLog(`Architect: ${analysis.slice(0, 380)}`, 'info');
       setAgent('Architect', 'done');
       return analysis;
     } catch (e) {
       setAgent('Architect', 'error');
       termLog(`Architect error: ${e.message}`, 'err');
-    }
-  },
-
-  // Sentinel: Self-upgrade
-  async selfUpgrade() {
-    setAgent('Sentinel', 'active');
-    termLog('Sentinel: Checking for self-upgrade opportunities...', 'agent');
-    try {
-      const analysis = await AI.think(
-        'You are a self-upgrading AI agent. Analyze your capabilities and suggest improvements.',
-        `Current capabilities: Chat (puter.js AI), GitHub API (repos, issues, branches, PRs), Swarm agents (Scanner, Healer, Writer, Merger, Architect, Sentinel), TTS, Voice Input, Autonomous mode.\n\nSuggest 3 concrete new features or improvements.`
-      );
-      termLog(`Sentinel upgrade suggestions: ${analysis.slice(0, 400)}`, 'info');
-      setAgent('Sentinel', 'done');
-      return analysis;
-    } catch (e) {
-      setAgent('Sentinel', 'error');
-      termLog(`Sentinel error: ${e.message}`, 'err');
+      return null;
     }
   }
 };
+
+// ── REAL GITHUB WRITE OPERATIONS (CI/CD, BUG FIX, PR, MERGE) ──
+function requireAuthForWrite(actionLabel) {
+  if (S.authed && S.token) return true;
+  toast(`Connect GitHub first to ${actionLabel}`, 'error');
+  termLog(`Auth required: Please connect GitHub to ${actionLabel}.`, 'warn');
+  openLogin();
+  return false;
+}
+
+async function performAiBugFixPr({ filePath, description, baseBranch = 'main', title = '' }) {
+  if (!requireAuthForWrite('commit fixes and open a Pull Request')) return null;
+
+  const owner = S.selectedOwner;
+  const repo = S.selectedRepo;
+  setAgent('Architect', 'active');
+  setAgent('Writer', 'active');
+
+  try {
+    const repoInfo = await Gh.repo(repo, owner);
+    const base = baseBranch || repoInfo.default_branch || 'main';
+    const baseRef = await Gh.branch(base, repo, owner);
+    const baseSha = baseRef.commit.sha;
+
+    let existingContent = '';
+    let existingSha = null;
+    if (filePath) {
+      try {
+        const fileData = await Gh.contents(filePath, repo, owner, base);
+        if (fileData && fileData.content) {
+          existingContent = fromBase64Utf8(fileData.content);
+          existingSha = fileData.sha;
+        }
+      } catch {
+        termLog(`File ${filePath} not found on ${base} — Writer will create a new file.`, 'info');
+      }
+    }
+
+    const targetPath = filePath || `mulky-ai-fix-${Date.now()}.md`;
+    termLog(`Writer: Generating patch for ${targetPath}...`, 'agent');
+    const patchedContent = await AI.code(
+      'You are an expert DevSecOps bug-fix agent. Return ONLY the complete updated file content with the requested fix applied. Do not wrap in markdown fences or add commentary.',
+      `Repository: ${owner}/${repo}\nFile path: ${targetPath}\nFix request: ${description}\n\nExisting content:\n${existingContent || '(new file)'}`
+    );
+
+    const fixBranch = `mulky-ai/fix-${Date.now().toString(36)}`;
+    termLog(`Healer: Creating branch ${fixBranch} from ${base}...`, 'agent');
+    await Gh.createBranch(repo, fixBranch, baseSha, owner);
+
+    const commitMsg = title || `fix: ${description.slice(0, 60)}`;
+    await Gh.updateFile(repo, commitMsg, targetPath, patchedContent, existingSha, fixBranch, owner);
+    termLog(`Writer: Committed ${targetPath} to ${fixBranch}`, 'ok');
+
+    const prTitle = title || `fix: ${description.slice(0, 65)}`;
+    const prBody = `Automated DevSecOps Swarm fix via Mulky AI.\n\n**Target file:** \`${targetPath}\`\n**Request:** ${description}`;
+    const pr = await Gh.pr(repo, prTitle, fixBranch, base, prBody, owner);
+    termLog(`Merger: Opened PR #${pr.number} (${pr.html_url})`, 'ok');
+
+    setAgent('Architect', 'done');
+    setAgent('Writer', 'done');
+    toast(`Opened PR #${pr.number}`, 'success');
+    if (S.activeView === 'cicd') loadCicdAndPrs(true);
+    return pr;
+  } catch (e) {
+    setAgent('Architect', 'error');
+    setAgent('Writer', 'error');
+    termLog(`AI Fix & PR failed: ${e.message}`, 'err');
+    toast(`Error: ${e.message}`, 'error');
+    throw e;
+  }
+}
+
+async function executeAiBugFixPr() {
+  const filePath = $('prFileInput').value.trim();
+  const baseBranch = $('prBaseInput').value.trim() || 'main';
+  const title = $('prTitleInput').value.trim();
+  const description = $('prBodyInput').value.trim();
+  if (!description) return toast('Enter bug description or fix instructions first', 'error');
+  await performAiBugFixPr({ filePath, description, baseBranch, title });
+}
+
+async function executeCreatePr() {
+  if (!requireAuthForWrite('open a Pull Request')) return;
+  const head = $('prHeadInput').value.trim();
+  const base = $('prBaseInput').value.trim() || 'main';
+  const title = $('prTitleInput').value.trim() || `Merge ${head} into ${base}`;
+  const body = $('prBodyInput').value.trim() || 'Opened via Mulky AI RepoPilot.';
+  if (!head) return toast('Enter a Head Branch name first', 'error');
+
+  try {
+    const pr = await Gh.pr(S.selectedRepo, title, head, base, body, S.selectedOwner);
+    termLog(`Opened PR #${pr.number}: ${pr.html_url}`, 'ok');
+    toast(`Opened PR #${pr.number}`, 'success');
+    loadCicdAndPrs(true);
+  } catch (e) {
+    termLog(`PR error: ${e.message}`, 'err');
+    toast(e.message, 'error');
+  }
+}
+
+async function executeBranchMerge() {
+  if (!requireAuthForWrite('merge branches')) return;
+  const head = $('prHeadInput').value.trim();
+  const base = $('prBaseInput').value.trim() || 'main';
+  if (!head) return toast('Enter a Head Branch to merge into Base', 'error');
+
+  try {
+    setAgent('Merger', 'active');
+    const res = await Gh.mergeBranches(S.selectedRepo, base, head, `Merge ${head} into ${base}`, S.selectedOwner);
+    setAgent('Merger', 'done');
+    termLog(`Merged ${head} -> ${base} (${(res?.sha || '').slice(0, 7)})`, 'ok');
+    toast(`Merged ${head} into ${base}`, 'success');
+    loadCommitHistory(true);
+  } catch (e) {
+    setAgent('Merger', 'error');
+    termLog(`Branch merge failed: ${e.message}`, 'err');
+    toast(e.message, 'error');
+  }
+}
+
+async function executeSyncUpstream() {
+  if (!requireAuthForWrite('sync fork upstream')) return;
+  const branch = $('prBaseInput').value.trim() || 'main';
+  try {
+    const res = await Gh.mergeUpstream(S.selectedRepo, branch, S.selectedOwner);
+    termLog(`Upstream sync: ${res?.message || 'Synchronized'}`, 'ok');
+    toast('Fork synchronized with upstream', 'success');
+    loadCommitHistory(true);
+  } catch (e) {
+    termLog(`Upstream sync: ${e.message}`, 'warn');
+    toast(e.message, 'error');
+  }
+}
+
+async function mergePullRequest(num) {
+  if (!requireAuthForWrite(`merge PR #${num}`)) return;
+  const method = $('mergeMethodSelect')?.value || 'merge';
+  setAgent('Merger', 'active');
+  try {
+    const res = await Gh.merge(S.selectedRepo, num, method, S.selectedOwner);
+    setAgent('Merger', 'done');
+    termLog(`PR #${num} merged (${method}): ${res?.message || 'success'}`, 'ok');
+    toast(`PR #${num} merged`, 'success');
+    loadCicdAndPrs(true);
+    loadCommitHistory(true);
+  } catch (e) {
+    setAgent('Merger', 'error');
+    termLog(`Merge PR #${num} error: ${e.message}`, 'err');
+    toast(e.message, 'error');
+  }
+}
+
+async function reviewPrWithAi(num, title, head, base) {
+  switchView('chat');
+  if (window.innerWidth < 1024) switchMobileTab('chat');
+  sendQuick(`Review Pull Request #${num} ("${title}", ${head} -> ${base}) in ${S.selectedOwner}/${S.selectedRepo} for code quality, security risks, and merge readiness.`);
+}
+
+async function rerunCicdJob(runId) {
+  if (!requireAuthForWrite('re-run a CI/CD workflow')) return;
+  try {
+    await Gh.rerunWorkflow(S.selectedRepo, runId, S.selectedOwner);
+    termLog(`CI/CD: Re-run requested for run #${runId}`, 'ok');
+    toast(`Triggered re-run for #${runId}`, 'success');
+    setTimeout(() => loadCicdAndPrs(true), 1500);
+  } catch (e) {
+    termLog(`CI/CD re-run error: ${e.message}`, 'err');
+    toast(e.message, 'error');
+  }
+}
+
+async function diagnoseCicdRun(name, conclusion, branch, sha) {
+  switchView('chat');
+  if (window.innerWidth < 1024) switchMobileTab('chat');
+  sendQuick(`Diagnose the GitHub Actions CI/CD workflow "${name}" on branch "${branch}" (commit ${sha}, result: ${conclusion}) in ${S.selectedOwner}/${S.selectedRepo} and explain how to fix it.`);
+}
+
+// ── CI/CD & PR WORKSPACE VIEW ──
+async function loadCicdAndPrs(force = false) {
+  const key = `${S.selectedOwner}/${S.selectedRepo}`;
+  if (S.cicdLoading || (!force && S.cicdLoadedFor === key)) return;
+  S.cicdLoading = true;
+  S.cicdError = null;
+  renderCicdAndPrs();
+
+  try {
+    const [runsData, wfData, prsData] = await Promise.all([
+      Gh.runs(S.selectedRepo, S.selectedOwner).catch(() => ({ workflow_runs: [] })),
+      Gh.workflows(S.selectedRepo, S.selectedOwner).catch(() => ({ workflows: [] })),
+      Gh.pulls(S.selectedRepo, 'open', S.selectedOwner).catch(() => [])
+    ]);
+    S.cicdRuns = runsData?.workflow_runs || [];
+    S.cicdWorkflows = wfData?.workflows || [];
+    S.openPrs = Array.isArray(prsData) ? prsData : [];
+    S.cicdLoadedFor = key;
+  } catch (e) {
+    S.cicdError = e.message;
+  } finally {
+    S.cicdLoading = false;
+    renderCicdAndPrs();
+  }
+}
+
+function renderCicdAndPrs() {
+  const runsWrap = $('cicdRunsWrap');
+  const prsWrap = $('openPrsWrap');
+
+  if (S.cicdLoading) {
+    $('cicdRunCount').textContent = 'Syncing...';
+    runsWrap.innerHTML = `<div class="empty-state"><h3>Syncing CI/CD pipelines...</h3></div>`;
+    prsWrap.innerHTML = `<div class="empty-state"><h3>Syncing open pull requests...</h3></div>`;
+    return;
+  }
+
+  $('cicdRunCount').textContent = `${S.cicdRuns.length} run(s) · ${S.cicdWorkflows.length} workflow(s)`;
+  $('prCountLabel').textContent = `${S.openPrs.length} open`;
+
+  if (!S.cicdRuns.length) {
+    runsWrap.innerHTML = `
+      <div class="empty-state">
+        <h3>No CI/CD runs found</h3>
+        <p>${escHtml(S.selectedOwner)}/${escHtml(S.selectedRepo)} has no recent GitHub Actions runs.</p>
+      </div>
+    `;
+  } else {
+    runsWrap.innerHTML = `
+      <table class="repos-table">
+        <thead>
+          <tr><th>Workflow</th><th>Branch</th><th>Status</th><th class="num">Commit</th><th class="num">Actions</th></tr>
+        </thead>
+        <tbody>
+          ${S.cicdRuns.slice(0, 10).map(r => {
+            const state = r.conclusion || r.status || 'unknown';
+            const cls = state === 'success' ? 'status-text-ok' : (state === 'failure' || state === 'cancelled') ? 'status-text-err' : 'status-text-warn';
+            const sha = (r.head_sha || '').slice(0, 7);
+            return `
+              <tr>
+                <td>
+                  <a href="${escHtml(safeUrl(r.html_url))}" target="_blank" rel="noopener noreferrer" class="repo-name-link">${escHtml(r.name || 'Workflow')}</a>
+                  <span class="repo-desc">${escHtml(r.event || 'push')} · ${escHtml(formatRelTime(r.created_at))}</span>
+                </td>
+                <td style="font-family: var(--font-mono); font-size: 12px;">${escHtml(r.head_branch || '—')}</td>
+                <td><span class="${cls}">${escHtml(state)}</span></td>
+                <td class="num">${escHtml(sha)}</td>
+                <td class="num">
+                  <div class="row-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" onclick="rerunCicdJob(${Number(r.id)})">Re-run</button>
+                    <button type="button" class="btn btn-ghost btn-sm" onclick="diagnoseCicdRun('${escHtml(r.name || 'Workflow')}', '${escHtml(state)}', '${escHtml(r.head_branch || 'main')}', '${escHtml(sha)}')">Diagnose</button>
+                  </div>
+                </td>
+              </tr>
+            `;
+          }).join('')}
+        </tbody>
+      </table>
+    `;
+  }
+
+  if (!S.openPrs.length) {
+    prsWrap.innerHTML = `
+      <div class="empty-state">
+        <h3>No open pull requests</h3>
+        <p>Use RepoPilot below to open a pull request or generate an AI bug-fix PR.</p>
+      </div>
+    `;
+  } else {
+    prsWrap.innerHTML = `
+      <table class="repos-table">
+        <thead>
+          <tr><th>Pull Request</th><th>Branches</th><th>Author</th><th class="num">Actions</th></tr>
+        </thead>
+        <tbody>
+          ${S.openPrs.map(pr => `
+            <tr>
+              <td>
+                <a href="${escHtml(safeUrl(pr.html_url))}" target="_blank" rel="noopener noreferrer" class="repo-name-link">#${Number(pr.number)} ${escHtml(pr.title)}</a>
+                <span class="repo-desc">Updated ${escHtml(formatRelTime(pr.updated_at))}</span>
+              </td>
+              <td style="font-family: var(--font-mono); font-size: 12px;">${escHtml(pr.head?.ref || '')} → ${escHtml(pr.base?.ref || '')}</td>
+              <td>${escHtml(pr.user?.login || '—')}</td>
+              <td class="num">
+                <div class="row-actions">
+                  <button type="button" class="btn btn-primary btn-sm" onclick="mergePullRequest(${Number(pr.number)})">Merge</button>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="reviewPrWithAi(${Number(pr.number)}, '${escHtml(pr.title)}', '${escHtml(pr.head?.ref || '')}', '${escHtml(pr.base?.ref || '')}')">AI Review</button>
+                </div>
+              </td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+  }
+}
+
+// ── TERMINAL ACTION HANDLERS ──
+async function cmdSwarmStatus() {
+  termLog('Swarm Agent Status:', 'info');
+  CFG.AGENTS.forEach(a => {
+    const st = S.agentStatus[a.id];
+    const icon = st === 'active' ? '●' : st === 'done' ? '✓' : st === 'error' ? '✗' : '○';
+    termLog(`  ${icon} ${a.id}: ${st}`, st === 'active' ? 'ok' : st === 'error' ? 'err' : 'dim');
+  });
+  termLog(`Selected Repo: ${S.selectedOwner}/${S.selectedRepo}`, 'dim');
+  termLog(`Autonomous: ${S.autonomousRunning ? 'ACTIVE' : 'OFF'} · Model: ${S.currentModel}`, 'dim');
+}
+async function cmdHeal(branch) {
+  if (!branch) { termLog('Usage: heal <branch-name>', 'warn'); return; }
+  await Swarm.healBranch(branch);
+}
+async function cmdIssues() {
+  try {
+    const issues = await Gh.issues(S.selectedRepo, 'open', S.selectedOwner);
+    const bugs = issues.filter(i => !i.pull_request);
+    termLog(`Open issues in ${S.selectedOwner}/${S.selectedRepo} (${bugs.length}):`, 'info');
+    bugs.slice(0, 15).forEach(i => termLog(`  #${i.number} ${i.title}`, 'dim'));
+  } catch (e) { termLog(`Error: ${e.message}`, 'err'); }
+}
+async function cmdRepos() {
+  try {
+    const repos = S.authed ? await Gh.authUserRepos() : await Gh.userRepos(CFG.REPO_OWNER);
+    termLog(`Repositories (${repos.length}):`, 'info');
+    repos.slice(0, 20).forEach(r => termLog(`  ${r.full_name} ★${r.stargazers_count} (${r.language || 'none'})`, 'dim'));
+  } catch (e) { termLog(`Error: ${e.message}`, 'err'); }
+}
+async function cmdCicd() {
+  try {
+    const runs = await Gh.runs(S.selectedRepo, S.selectedOwner);
+    const list = runs?.workflow_runs || [];
+    termLog(`CI/CD Runs for ${S.selectedOwner}/${S.selectedRepo} (${list.length}):`, 'info');
+    list.slice(0, 10).forEach(r => termLog(`  #${r.id} ${r.name} [${r.head_branch}] — ${r.conclusion || r.status}`, r.conclusion === 'failure' ? 'err' : 'ok'));
+  } catch (e) { termLog(`Error: ${e.message}`, 'err'); }
+}
+async function cmdPrs() {
+  try {
+    const prs = await Gh.pulls(S.selectedRepo, 'open', S.selectedOwner);
+    termLog(`Open Pull Requests (${prs.length}):`, 'info');
+    prs.forEach(p => termLog(`  #${p.number} ${p.title} (${p.head?.ref} -> ${p.base?.ref})`, 'dim'));
+  } catch (e) { termLog(`Error: ${e.message}`, 'err'); }
+}
+async function cmdOpenPr(head, base = 'main', title = '') {
+  if (!head) { termLog('Usage: pr <head-branch> [base-branch] [title]', 'warn'); return; }
+  if (!requireAuthForWrite('open a Pull Request')) return;
+  try {
+    const pr = await Gh.pr(S.selectedRepo, title || `Merge ${head} into ${base}`, head, base, 'Created via Mulky AI Terminal', S.selectedOwner);
+    termLog(`Opened PR #${pr.number}: ${pr.html_url}`, 'ok');
+  } catch (e) { termLog(`PR error: ${e.message}`, 'err'); }
+}
+async function cmdMergeTarget(target, base = 'main') {
+  if (!target) { termLog('Usage: merge <pr-number | head-branch> [base-branch]', 'warn'); return; }
+  if (!requireAuthForWrite('merge')) return;
+  if (/^#?\d+$/.test(target)) {
+    const num = Number(target.replace('#', ''));
+    await mergePullRequest(num);
+  } else {
+    try {
+      const res = await Gh.mergeBranches(S.selectedRepo, base, target, `Merge ${target} into ${base}`, S.selectedOwner);
+      termLog(`Merged ${target} -> ${base} (${(res?.sha || '').slice(0, 7)})`, 'ok');
+    } catch (e) { termLog(`Merge error: ${e.message}`, 'err'); }
+  }
+}
 
 // ── AUTONOMOUS LOOP ──
 let autonomousInterval = null;
 
 function toggleAutonomous() {
-  if (S.autonomousRunning) {
-    stopAutonomousLoop();
-  } else {
-    startAutonomousLoop();
-  }
+  if (S.autonomousRunning) stopAutonomousLoop();
+  else startAutonomousLoop();
 }
 
 function startAutonomousLoop() {
   S.autonomousRunning = true;
+  updateContextMeta();
   termLog('Autonomous mode: ENABLED', 'ok');
   toast('Autonomous mode activated', 'success');
-
-  // Run initial scan
   runAutonomousCycle();
-
-  // Schedule periodic cycles (every 5 minutes)
   autonomousInterval = setInterval(runAutonomousCycle, 5 * 60 * 1000);
 }
 
 function stopAutonomousLoop() {
   S.autonomousRunning = false;
-  if (autonomousInterval) { clearInterval(autonomousInterval); autonomousInterval = null; }
+  updateContextMeta();
+  if (autonomousInterval) {
+    clearInterval(autonomousInterval);
+    autonomousInterval = null;
+  }
   termLog('Autonomous mode: DISABLED', 'warn');
   toast('Autonomous mode stopped', 'info');
 }
@@ -976,115 +3776,274 @@ function stopAutonomousLoop() {
 async function runAutonomousCycle() {
   termLog('--- Autonomous cycle started ---', 'info');
   try {
-    // 1. Scan
-    await Swarm.scanAll();
-    // 2. Check branches
-    await Swarm.scanBranches();
-    // 3. Fix issues (if authed)
-    if (S.authed) await Swarm.fixIssues();
-    // 4. Merge clean PRs (if owner)
-    if (S.authed) await Swarm.mergeAllClean();
-    // 5. Learn
-    await Swarm.learnFromRepo();
+    await Swarm.runFullSwarm('Autonomous DevSecOps monitoring cycle');
   } catch (e) {
     termLog(`Autonomous cycle error: ${e.message}`, 'err');
   }
-  termLog('--- Autonomous cycle complete ---', 'ok');
-  // Save state
   saveStateLocal();
 }
 
-// ── TERMINAL COMMAND HANDLERS ──
-async function cmdSwarmStatus() {
-  termLog('Swarm Agent Status:', 'info');
-  CFG.AGENTS.forEach(a => {
-    const st = S.agentStatus[a];
-    const icon = st === 'active' ? '●' : st === 'done' ? '✓' : st === 'error' ? '✗' : '○';
-    termLog(`  ${icon} ${a}: ${st}`, st === 'active' ? 'ok' : st === 'error' ? 'err' : 'dim');
+// ── REPOSITORIES VIEW ──
+async function loadRepositories(force = false) {
+  if (S.reposLoading || (S.reposLoaded && !force)) return;
+  S.reposLoading = true;
+  S.reposError = null;
+  if (S.activeView === 'repos') renderReposTable();
+
+  try {
+    const repos = S.authed ? await Gh.authUserRepos() : await Gh.userRepos(CFG.REPO_OWNER);
+    S.repos = Array.isArray(repos) ? repos : [];
+    S.reposLoaded = true;
+    populateRepoPicker(S.repos);
+  } catch (e) {
+    S.reposError = e.message;
+  } finally {
+    S.reposLoading = false;
+    if (S.activeView === 'repos') renderReposTable();
+  }
+}
+
+function renderReposTable() {
+  const wrap = $('reposTableWrap');
+  const countEl = $('reposCountLabel');
+
+  if (S.reposLoading) {
+    countEl.textContent = 'Loading...';
+    wrap.innerHTML = `
+      <table class="repos-table">
+        <thead><tr><th>Repository</th><th>Language</th><th class="num">Stars</th><th class="num">Issues</th><th class="num">Actions</th></tr></thead>
+        <tbody>
+          ${[1, 2, 3, 4].map(() => `
+            <tr class="skeleton-row">
+              <td><div class="skeleton-bar" style="width: 180px;"></div></td>
+              <td><div class="skeleton-bar" style="width: 72px;"></div></td>
+              <td class="num"><div class="skeleton-bar" style="width: 36px; margin-left: auto;"></div></td>
+              <td class="num"><div class="skeleton-bar" style="width: 36px; margin-left: auto;"></div></td>
+              <td class="num"><div class="skeleton-bar" style="width: 160px; margin-left: auto;"></div></td>
+            </tr>
+          `).join('')}
+        </tbody>
+      </table>
+    `;
+    return;
+  }
+
+  if (S.reposError) {
+    countEl.textContent = 'Error';
+    wrap.innerHTML = `
+      <div class="empty-state">
+        <h3>Unable to load repositories</h3>
+        <p>${escHtml(S.reposError)}</p>
+        <button type="button" class="btn btn-primary" onclick="loadRepositories(true)">Retry</button>
+      </div>
+    `;
+    return;
+  }
+
+  const query = ($('repoSearchInput').value || '').trim().toLowerCase();
+  const filtered = S.repos.filter(r => {
+    if (!query) return true;
+    return (r.name || '').toLowerCase().includes(query) ||
+      (r.language || '').toLowerCase().includes(query) ||
+      (r.description || '').toLowerCase().includes(query);
   });
-  termLog(`Autonomous: ${S.autonomousRunning ? 'ACTIVE' : 'OFF'}`, S.autonomousRunning ? 'ok' : 'dim');
-  termLog(`Model: ${S.currentModel}`, 'dim');
+
+  countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'repository' : 'repositories'}`;
+
+  if (!filtered.length) {
+    wrap.innerHTML = `
+      <div class="empty-state">
+        <h3>${S.repos.length ? 'No matching repositories' : 'No repositories found'}</h3>
+        <p>${S.repos.length ? 'Try adjusting your search query.' : 'Connect a GitHub account or refresh to load repositories.'}</p>
+      </div>
+    `;
+    return;
+  }
+
+  const activeFull = `${S.selectedOwner}/${S.selectedRepo}`;
+
+  wrap.innerHTML = `
+    <table class="repos-table">
+      <thead>
+        <tr>
+          <th>Repository</th>
+          <th>Language</th>
+          <th class="num">Stars</th>
+          <th class="num">Issues</th>
+          <th class="num">Actions</th>
+        </tr>
+      </thead>
+      <tbody>
+        ${filtered.slice(0, 40).map(r => {
+          const owner = r.owner?.login || CFG.REPO_OWNER;
+          const isSel = r.full_name === activeFull;
+          return `
+            <tr class="${isSel ? 'repo-row-selected' : ''}">
+              <td>
+                <a href="${escHtml(safeUrl(r.html_url))}" target="_blank" rel="noopener noreferrer" class="repo-name-link">${escHtml(r.name)}</a>
+                ${r.description ? `<span class="repo-desc">${escHtml(r.description)}</span>` : ''}
+              </td>
+              <td>${escHtml(r.language || '—')}</td>
+              <td class="num">${Number(r.stargazers_count || 0)}</td>
+              <td class="num">${Number(r.open_issues_count || 0)}</td>
+              <td class="num">
+                <div class="row-actions">
+                  <button type="button" class="btn btn-secondary btn-sm" onclick="selectRepository('${escHtml(owner)}', '${escHtml(r.name)}', true)">Commits</button>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="openRepoCicd('${escHtml(owner)}', '${escHtml(r.name)}')">CI/CD</button>
+                  <button type="button" class="btn btn-ghost btn-sm" onclick="askAboutRepo('${escHtml(r.full_name)}')">Ask AI</button>
+                </div>
+              </td>
+            </tr>
+          `;
+        }).join('')}
+      </tbody>
+    </table>
+  `;
 }
 
-async function cmdScan() { await Swarm.scanAll(); }
-async function cmdHeal(branch) {
-  if (!branch) { termLog('Usage: heal <branch-name>', 'warn'); return; }
-  await Swarm.healBranch(branch);
+function openRepoCicd(owner, repo) {
+  selectRepository(owner, repo, false);
+  switchView('cicd');
+  if (window.innerWidth < 1024) switchMobileTab('cicd');
 }
-async function cmdScanBranches() { await Swarm.scanBranches(); }
-async function cmdIssues() {
-  try {
-    const repo = S.forked?.split('/')[1] || CFG.REPO_NAME;
-    const issues = await Gh.issues(repo);
-    const bugs = issues.filter(i => !i.pull_request);
-    termLog(`Open issues (${bugs.length}):`, 'info');
-    bugs.slice(0, 15).forEach(i => termLog(`  #${i.number} ${i.title}`, 'dim'));
-  } catch (e) { termLog(`Error: ${e.message}`, 'err'); }
+
+function askAboutRepo(fullName) {
+  const [owner, repo] = fullName.split('/');
+  if (owner && repo) selectRepository(owner, repo, false);
+  switchView('chat');
+  if (window.innerWidth < 1024) switchMobileTab('chat');
+  sendQuick(`Run swarm analysis on ${fullName} and suggest CI/CD, security, or bug fixes.`);
 }
-async function cmdRepos() {
-  try {
-    const username = S.authed ? S.user.login : CFG.REPO_OWNER;
-    const repos = await Gh.userRepos(username);
-    termLog(`Repositories (${repos.length}):`, 'info');
-    repos.slice(0, 20).forEach(r => termLog(`  ${r.name} ★${r.stargazers_count} (${r.language || 'none'})`, 'dim'));
-  } catch (e) { termLog(`Error: ${e.message}`, 'err'); }
-}
-async function cmdFullHeal() { await Swarm.fullHeal(); }
-async function cmdMerge() { await Swarm.mergeAllClean(); }
-async function cmdLearn() { await Swarm.learnFromRepo(); }
-async function cmdUpgrade() { await Swarm.selfUpgrade(); }
 
-// ── CHAT ──
-const CHAT_SYSTEM = `You are Mulky AI v9.0, an elite autonomous DevSecOps swarm agent. You help users manage GitHub repositories, fix issues, scan for vulnerabilities, merge branches, and maintain code quality.
-
-Your capabilities:
-- AI Chat (no login needed) — powered by Puter.js
-- GitHub OAuth login — full repo operations
-- Swarm Agents: Scanner, Healer, Writer, Merger, Architect, Sentinel
-- Terminal for direct commands
-- TTS & Voice input
-- Autonomous mode — continuous repo monitoring
-- Auto-fork for non-owners with PR-based contributions
-- Persistent state and changelog
-
-When users ask about repos, issues, or operations, provide actionable guidance. If they want you to DO something (scan, fix, merge), explain what you'll do and suggest they login for write access, or use terminal commands.
-
-Be concise but thorough. Use markdown formatting for code and structure.`;
+// ── CHAT & INTENT-AWARE SWARM EXECUTION ──
+const CHAT_SYSTEM = `You are Mulky AI v9.0, an autonomous DevSecOps Swarm, RepoPilot, and CI/CD engineering assistant.
+Your 6 collaborative agents are: Scanner, Sentinel, Architect, Healer, Writer, and Merger.
+Privacy policy: User GitHub tokens are held strictly in volatile browser memory and never stored or collected.
+Be concise, practical, and technically accurate. Use markdown code blocks for code or commands.`;
 
 let chatProcessing = false;
 
-function addMsg(role, text) {
-  // Remove welcome screen
+function renderWelcome() {
+  const container = $('chatMessages');
+  container.innerHTML = `
+    <div class="welcome" id="welcomeScreen">
+      <div class="welcome-kicker">Autonomous DevSecOps Swarm · RepoPilot · CI/CD</div>
+      <h2>Collaborate with a 6-agent swarm to scan, repair, open PRs, and merge repositories.</h2>
+      <p>Chat immediately with no login required, or connect your GitHub account/token (zero-storage memory-only session) to automate CI/CD pipelines, bug-fix pull requests, and merges.</p>
+      <div class="quick-grid">
+        <button type="button" class="quick-card" onclick="sendQuick('Run full swarm audit on the active repository')">
+          <span class="quick-card-title">Run Collaborative Swarm</span>
+          <span class="quick-card-desc">Scanner, Sentinel, Architect, Healer, Writer &amp; Merger collaborate live.</span>
+        </button>
+        <button type="button" class="quick-card" onclick="sendQuick('Check CI/CD pipeline runs and open pull requests')">
+          <span class="quick-card-title">Inspect CI/CD &amp; PRs</span>
+          <span class="quick-card-desc">Fetch GitHub Actions status, failing runs, and merge readiness.</span>
+        </button>
+        <button type="button" class="quick-card" onclick="runSidebarAction('commits')">
+          <span class="quick-card-title">Commit History Activity</span>
+          <span class="quick-card-desc">View the 14-day commit bar chart and feed in Agent Terminal.</span>
+        </button>
+        <button type="button" class="quick-card" onclick="switchView('cicd')">
+          <span class="quick-card-title">RepoPilot PR &amp; Bug Fix</span>
+          <span class="quick-card-desc">Generate AI bug fixes, open pull requests, or merge branches.</span>
+        </button>
+      </div>
+      <div class="welcome-links">
+        <a
+          href="https://dhaher-labs.codeberg.page"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-secondary btn-sm"
+        >
+          <span>dhaher-labs.codeberg.page</span>
+          <i class="fa-solid fa-arrow-up-right-from-square" style="font-size: 11px;"></i>
+        </a>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="openTerms()">Zero Token Storage Terms</button>
+      </div>
+    </div>
+  `;
+  $('clearChatBtn').style.display = 'none';
+}
+
+function renderMd(text) {
+  const blocks = [];
+  const withPlaceholders = String(text).replace(/```(\w*)\n?([\s\S]*?)```/g, (_m, lang, code) => {
+    const idx = blocks.length;
+    blocks.push({ lang: lang || 'code', code: code.replace(/\n$/, '') });
+    return `@@CODEBLOCK_${idx}@@`;
+  });
+
+  let safe = escHtml(withPlaceholders)
+    .replace(/`([^`]+)`/g, '<code>$1</code>')
+    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.+?)\*/g, '<em>$1</em>')
+    .replace(/\n/g, '<br>');
+
+  blocks.forEach((b, idx) => {
+    const blockId = `cb_${Date.now()}_${idx}_${Math.random().toString(36).slice(2, 6)}`;
+    const html = `
+      <div class="code-block-wrap">
+        <div class="code-block-head">
+          <span>${escHtml(b.lang)}</span>
+          <button type="button" class="copy-code-btn" onclick="copyCodeBlock('${blockId}', this)">Copy</button>
+        </div>
+        <pre><code id="${blockId}">${escHtml(b.code)}</code></pre>
+      </div>
+    `;
+    safe = safe.replace(`@@CODEBLOCK_${idx}@@`, html);
+  });
+
+  return safe;
+}
+
+function copyCodeBlock(id, btn) {
+  const el = $(id);
+  if (!el) return;
+  navigator.clipboard.writeText(el.textContent).then(() => {
+    const prev = btn.textContent;
+    btn.textContent = 'Copied';
+    setTimeout(() => { btn.textContent = prev; }, 1400);
+  });
+}
+
+function appendMessageDOM(role, text, ts) {
   const welcome = $('welcomeScreen');
   if (welcome) welcome.remove();
+  $('clearChatBtn').style.display = '';
 
   const container = $('chatMessages');
   const div = document.createElement('div');
   div.className = `msg ${role}`;
   const avatar = role === 'bot' ? '<i class="fa-solid fa-bolt"></i>' : '<i class="fa-solid fa-user"></i>';
+  const author = role === 'bot' ? 'Mulky AI' : (S.user?.login || 'You');
   div.innerHTML = `
-    <div class="msg-avatar">${avatar}</div>
-    <div class="msg-bubble">${renderMd(text)}</div>
+    <div class="msg-avatar" aria-hidden="true">${avatar}</div>
+    <div class="msg-content">
+      <div class="msg-meta">
+        <span class="msg-author">${escHtml(author)}</span>
+        <span class="msg-time">${formatTime(ts)}</span>
+      </div>
+      <div class="msg-bubble">${renderMd(text)}</div>
+    </div>
   `;
   container.appendChild(div);
   container.scrollTop = container.scrollHeight;
+}
 
-  // TTS
+function addMsg(role, text) {
+  const ts = Date.now();
+  appendMessageDOM(role, text, ts);
   if (role === 'bot' && S.ttsOn) speak(text);
-
-  // Save
-  S.chatHistory.push({ role, text, ts: Date.now() });
+  S.chatHistory.push({ role, text, ts });
   if (S.chatHistory.length > 100) S.chatHistory = S.chatHistory.slice(-80);
   localStorage.setItem('mk_chat', JSON.stringify(S.chatHistory));
 }
 
-function renderMd(text) {
-  return text
-    .replace(/```(\w*)\n([\s\S]*?)```/g, '<pre><code>$2</code></pre>')
-    .replace(/`([^`]+)`/g, '<code>$1</code>')
-    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
-    .replace(/\*(.+?)\*/g, '<i>$1</i>')
-    .replace(/\n/g, '<br>');
+function clearChatHistory() {
+  S.chatHistory = [];
+  localStorage.removeItem('mk_chat');
+  renderWelcome();
+  toast('Conversation cleared', 'info');
 }
 
 function showTyping() {
@@ -1093,8 +4052,10 @@ function showTyping() {
   div.className = 'msg bot';
   div.id = 'typingMsg';
   div.innerHTML = `
-    <div class="msg-avatar"><i class="fa-solid fa-bolt"></i></div>
-    <div class="msg-bubble"><div class="typing"><span></span><span></span><span></span></div></div>
+    <div class="msg-avatar" aria-hidden="true"><i class="fa-solid fa-bolt"></i></div>
+    <div class="msg-content">
+      <div class="msg-bubble"><div class="typing" aria-label="Thinking"><span></span><span></span><span></span></div></div>
+    </div>
   `;
   container.appendChild(div);
   container.scrollTop = container.scrollHeight;
@@ -1105,11 +4066,86 @@ function hideTyping() {
   if (t) t.remove();
 }
 
+async function handleChatIntent(text) {
+  const lower = text.toLowerCase();
+  const repoFull = `${S.selectedOwner}/${S.selectedRepo}`;
+
+  // 1. Explicit Merge PR #N or branch merge
+  const mergePrMatch = text.match(/merge\s+(?:pr|pull\s*request)\s*#?(\d+)/i);
+  if (mergePrMatch) {
+    const prNum = Number(mergePrMatch[1]);
+    if (!requireAuthForWrite(`merge PR #${prNum}`)) {
+      return `Please connect your GitHub account or token first to merge **PR #${prNum}** in \`${repoFull}\`.`;
+    }
+    await mergePullRequest(prNum);
+    return `Merged **PR #${prNum}** in \`${repoFull}\` via the Merger agent. Check the Agent Terminal for the merge commit details.`;
+  }
+
+  const mergeBranchMatch = text.match(/merge\s+(?:branch\s+)?([a-zA-Z0-9._\/-]+)\s+(?:into|to)\s+([a-zA-Z0-9._\/-]+)/i);
+  if (mergeBranchMatch) {
+    const [, head, base] = mergeBranchMatch;
+    if (!requireAuthForWrite(`merge ${head} into ${base}`)) {
+      return `Please connect GitHub first to merge \`${head}\` into \`${base}\` in \`${repoFull}\`.`;
+    }
+    const res = await Gh.mergeBranches(S.selectedRepo, base, head, `Merge ${head} into ${base} via Mulky AI`, S.selectedOwner);
+    return `Merged branch \`${head}\` into \`${base}\` in \`${repoFull}\` (commit \`${(res?.sha || '').slice(0, 7)}\`).`;
+  }
+
+  // 2. Explicit Open PR from X to Y
+  const openPrMatch = text.match(/(?:open|create)\s+(?:a\s+)?(?:pr|pull\s*request)\s+(?:from\s+)?([a-zA-Z0-9._\/-]+)\s+(?:to|into)\s+([a-zA-Z0-9._\/-]+)/i);
+  if (openPrMatch) {
+    const [, head, base] = openPrMatch;
+    if (!requireAuthForWrite('open a Pull Request')) {
+      return `Please connect GitHub first to open a pull request from \`${head}\` to \`${base}\`.`;
+    }
+    const pr = await Gh.pr(S.selectedRepo, `Merge ${head} into ${base}`, head, base, 'Opened via Mulky AI Chat', S.selectedOwner);
+    return `Opened **Pull Request #${pr.number}** (\`${head}\` → \`${base}\`) in \`${repoFull}\`.\nURL: ${pr.html_url}`;
+  }
+
+  // 3. AI Bug Fix & PR when user specifies a file path
+  const fixFileMatch = text.match(/fix\s+(?:bug\s+in\s+|file\s+)?([a-zA-Z0-9._\/-]+\.[a-zA-Z0-9]+)(?:\s*:\s*|\s+)(.+)/i);
+  if (fixFileMatch && /(bug|fix|patch|error|issue|pr)/i.test(lower)) {
+    const [, filePath, desc] = fixFileMatch;
+    if (S.authed) {
+      const pr = await performAiBugFixPr({ filePath, description: desc, baseBranch: 'main' });
+      if (pr) {
+        return `**Writer & Healer Swarm Complete** for \`${repoFull}\`:\n- Patched \`${filePath}\`\n- Created branch & opened **PR #${pr.number}**: ${pr.html_url}`;
+      }
+    }
+  }
+
+  // 4. Full Swarm / RepoPilot orchestration
+  if (/\b(run\s+(?:full\s+)?swarm|repopilot|repo\s*pilot|swarm\s+audit)\b/i.test(lower)) {
+    const bus = await Swarm.runFullSwarm(text);
+    return `**Collaborative Swarm Report — \`${bus.owner}/${bus.repo}\`**\n\n` +
+      `- **Scanner:** ${bus.branches.length} branches · ${bus.issues.length} open issues · ${bus.prs.length} open PRs · ${bus.runs.length} CI/CD runs\n` +
+      `- **Sentinel:** ${bus.alerts.length ? bus.alerts.join('; ') : 'No critical CI/CD or branch alerts'}\n` +
+      (bus.writerNote ? `- **Writer:** ${bus.writerNote}\n` : '') +
+      `\n**Architect Plan:**\n${bus.plan}`;
+  }
+
+  // 5. CI/CD & PR status query
+  if (/\b(ci\/cd|cicd|workflow|pipeline|actions|pull\s*request|open\s*pr)\b/i.test(lower)) {
+    const [runsData, prsData] = await Promise.all([
+      Gh.runs(S.selectedRepo, S.selectedOwner).catch(() => ({ workflow_runs: [] })),
+      Gh.pulls(S.selectedRepo, 'open', S.selectedOwner).catch(() => [])
+    ]);
+    const runs = runsData?.workflow_runs || [];
+    const prs = Array.isArray(prsData) ? prsData : [];
+    const runLines = runs.slice(0, 5).map(r => `- \`${r.name}\` (${r.head_branch}): **${r.conclusion || r.status}**`).join('\n') || '- No recent GitHub Actions runs found.';
+    const prLines = prs.slice(0, 5).map(p => `- **#${p.number}** ${p.title} (\`${p.head?.ref}\` → \`${p.base?.ref}\`)`).join('\n') || '- No open pull requests.';
+    return `**CI/CD & Pull Request Status for \`${repoFull}\`**\n\n**Recent CI/CD Runs:**\n${runLines}\n\n**Open Pull Requests:**\n${prLines}\n\nYou can manage merges, re-runs, and AI bug-fix PRs in the **CI/CD & PRs** tab or ask me directly (e.g., \`merge PR #1\`).`;
+  }
+
+  return null;
+}
+
 async function sendChat() {
   if (chatProcessing) return;
   const input = $('chatInput');
   const text = input.value.trim();
   if (!text) return;
+
   input.value = '';
   autoResize(input);
   addMsg('user', text);
@@ -1118,16 +4154,23 @@ async function sendChat() {
   showTyping();
 
   try {
-    // Build context with recent chat
-    const recent = S.chatHistory.slice(-16).map(m => `${m.role}: ${m.text}`).join('\n');
-    const response = await AI.think(CHAT_SYSTEM, `Recent chat:\n${recent}\n\nUser: ${text}`);
-    hideTyping();
-    addMsg('bot', response);
+    const intentReply = await handleChatIntent(text);
+    if (intentReply) {
+      hideTyping();
+      addMsg('bot', intentReply);
+    } else {
+      const recent = S.chatHistory.slice(-14).map(m => `${m.role}: ${m.text}`).join('\n');
+      const ctxInfo = `Active repository: ${S.selectedOwner}/${S.selectedRepo}. GitHub connected: ${S.authed ? S.user?.login : 'No (read-only)'}.`;
+      const response = await AI.think(CHAT_SYSTEM, `${ctxInfo}\n\nRecent chat:\n${recent}\n\nUser: ${text}`);
+      hideTyping();
+      addMsg('bot', response);
+    }
   } catch (e) {
     hideTyping();
-    addMsg('bot', `Sorry, I encountered an error: ${e.message}. Please try again.`);
+    addMsg('bot', `Error: ${e.message}`);
+  } finally {
+    chatProcessing = false;
   }
-  chatProcessing = false;
 }
 
 function sendQuick(text) {
@@ -1144,44 +4187,40 @@ function handleChatKey(e) {
 
 function autoResize(el) {
   el.style.height = 'auto';
-  el.style.height = Math.min(el.scrollHeight, 120) + 'px';
+  el.style.height = Math.min(el.scrollHeight, 140) + 'px';
 }
 
-// ── TTS ──
+// ── TTS & VOICE INPUT ──
 function toggleTTS() {
   S.ttsOn = !S.ttsOn;
   const btn = $('ttsBtn');
   if (S.ttsOn) {
     btn.classList.add('tool-active');
     btn.innerHTML = '<i class="fa-solid fa-volume-high"></i>';
-    toast('TTS enabled', 'success');
+    toast('Text-to-speech enabled', 'success');
   } else {
     btn.classList.remove('tool-active');
     btn.innerHTML = '<i class="fa-solid fa-volume-xmark"></i>';
-    speechSynthesis.cancel();
-    toast('TTS disabled', 'info');
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+    toast('Text-to-speech disabled', 'info');
   }
 }
 
 function speak(text) {
-  if (!S.ttsOn || !speechSynthesis) return;
+  if (!S.ttsOn || !('speechSynthesis' in window)) return;
   speechSynthesis.cancel();
-  // Strip markdown/HTML for speech
-  const clean = text.replace(/<[^>]+>/g, '').replace(/```[\s\S]*?```/g, 'code block').replace(/`[^`]+`/g, 'code').replace(/\*\*/g, '').replace(/\*/g, '');
+  const clean = text.replace(/```[\s\S]*?```/g, 'code block').replace(/`[^`]+`/g, 'code').replace(/\*\*/g, '').replace(/\*/g, '');
   const utter = new SpeechSynthesisUtterance(clean.slice(0, 500));
-  utter.rate = 1.1;
-  utter.pitch = 1;
-  // Try to find a good English voice
+  utter.rate = 1.05;
   const voices = speechSynthesis.getVoices();
   const preferred = voices.find(v => v.name.includes('Google') && v.lang.startsWith('en')) || voices.find(v => v.lang.startsWith('en'));
   if (preferred) utter.voice = preferred;
   speechSynthesis.speak(utter);
 }
 
-// ── VOICE INPUT ──
 function toggleVoice() {
   if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
-    toast('Voice input not supported in this browser', 'error');
+    toast('Voice input is not supported in this browser', 'error');
     return;
   }
   S.voiceOn = !S.voiceOn;
@@ -1198,7 +4237,6 @@ function toggleVoice() {
       btn.classList.add('voice-recording');
       toast('Listening...', 'info');
     };
-
     S.recognition.onresult = (e) => {
       const text = e.results[0][0].transcript;
       $('chatInput').value = text;
@@ -1206,18 +4244,15 @@ function toggleVoice() {
       S.voiceOn = false;
       btn.classList.remove('voice-recording');
     };
-
     S.recognition.onerror = (e) => {
       toast(`Voice error: ${e.error}`, 'error');
       S.voiceOn = false;
       btn.classList.remove('voice-recording');
     };
-
     S.recognition.onend = () => {
       S.voiceOn = false;
       btn.classList.remove('voice-recording');
     };
-
     S.recognition.start();
   } else {
     if (S.recognition) S.recognition.stop();
@@ -1225,152 +4260,149 @@ function toggleVoice() {
   }
 }
 
-// ── TERMINAL TOGGLE ──
+// ── VIEW & PANEL NAVIGATION ──
+function switchView(view) {
+  S.activeView = view;
+  document.querySelectorAll('.topbar-nav .nav-link[data-view]').forEach(el => {
+    el.classList.toggle('active', el.dataset.view === view);
+  });
+  $('chatView').classList.toggle('active', view === 'chat');
+  $('reposView').classList.toggle('active', view === 'repos');
+  $('cicdView').classList.toggle('active', view === 'cicd');
+
+  if (view === 'repos' && !S.reposLoaded) loadRepositories(false);
+  if (view === 'cicd') loadCicdAndPrs(false);
+}
+
 function toggleTerminal() {
-  S.terminalVisible = !S.terminalVisible;
-  const panel = $('terminalPanel');
-  if (S.terminalVisible) {
-    panel.classList.remove('panel-hidden');
-  } else {
-    panel.classList.add('panel-hidden');
-  }
-  // Update mobile tabs
-  updateMobileTabs();
-}
-
-// ── MOBILE TABS ──
-function switchTab(tab) {
-  S.activeTab = tab;
-  const termPanel = $('terminalPanel');
-  const chatPanel = $('chatPanel');
-  const tabs = $('mobileTabs').querySelectorAll('button');
-
-  tabs.forEach(t => t.classList.remove('active'));
-  if (tab === 'chat') {
-    tabs[0].classList.add('active');
-    chatPanel.style.display = '';
-    termPanel.classList.add('panel-hidden');
-  } else {
-    tabs[1].classList.add('active');
-    chatPanel.style.display = 'none';
-    termPanel.classList.remove('panel-hidden');
-  }
-}
-
-function updateMobileTabs() {
   if (window.innerWidth < 1024) {
-    switchTab(S.activeTab);
-  } else {
-    $('chatPanel').style.display = '';
-    if (S.terminalVisible) {
-      $('terminalPanel').classList.remove('panel-hidden');
-    }
+    switchMobileTab(S.activeMobileTab === 'terminal' ? 'chat' : 'terminal');
+    return;
+  }
+  S.terminalVisible = !S.terminalVisible;
+  $('terminalPanel').classList.toggle('collapsed', !S.terminalVisible);
+  $('navTermToggle').classList.toggle('active', S.terminalVisible);
+}
+
+function switchMobileTab(tab) {
+  S.activeMobileTab = tab;
+  document.querySelectorAll('#mobileTabs button').forEach(b => {
+    b.classList.toggle('active', b.dataset.mtab === tab);
+  });
+
+  const sidebar = $('sidebarPanel');
+  const center = $('centerStage');
+  const terminal = $('terminalPanel');
+
+  sidebar.classList.add('panel-mobile-hidden');
+  center.classList.add('panel-mobile-hidden');
+  terminal.classList.add('panel-mobile-hidden');
+
+  if (tab === 'chat') {
+    center.classList.remove('panel-mobile-hidden');
+    switchView('chat');
+  } else if (tab === 'repos') {
+    center.classList.remove('panel-mobile-hidden');
+    switchView('repos');
+  } else if (tab === 'cicd') {
+    center.classList.remove('panel-mobile-hidden');
+    switchView('cicd');
+  } else if (tab === 'swarm') {
+    sidebar.classList.remove('panel-mobile-hidden');
+  } else if (tab === 'terminal') {
+    terminal.classList.remove('panel-mobile-hidden');
   }
 }
 
-// ── STATE PERSISTENCE ──
+function handleResize() {
+  if (window.innerWidth >= 1024) {
+    $('sidebarPanel').classList.remove('panel-mobile-hidden');
+    $('centerStage').classList.remove('panel-mobile-hidden');
+    $('terminalPanel').classList.remove('panel-mobile-hidden');
+    $('terminalPanel').classList.toggle('collapsed', !S.terminalVisible);
+    $('navTermToggle').classList.toggle('active', S.terminalVisible);
+  } else {
+    switchMobileTab(S.activeMobileTab);
+  }
+}
+
+// ── STATE PERSISTENCE (Non-sensitive preferences only; tokens NEVER stored) ──
 function saveStateLocal() {
   const state = {
-    authed: S.authed,
-    user: S.user ? { login: S.user.login, name: S.user.name, public_repos: S.user.public_repos } : null,
-    isOwner: S.isOwner,
-    forked: S.forked,
     agentStatus: S.agentStatus,
-    autonomousRunning: S.autonomousRunning,
     currentModel: S.currentModel,
     lastUpdate: new Date().toISOString()
   };
   localStorage.setItem('mk_state', JSON.stringify(state));
 }
 
-async function saveState() {
-  saveStateLocal();
-  // Push to repo if authed and owner
-  if (S.authed && S.isOwner) {
-    try {
-      const state = localStorage.getItem('mk_state');
-      await Gh.commit(CFG.REPO_NAME, 'mulky-ai: update state', CFG.STATE_PATH, state);
-      termLog('State pushed to repo', 'ok');
-    } catch (e) {
-      termLog(`State push: ${e.message}`, 'warn');
-    }
-  }
-}
-
 function loadState() {
+  // Ensure any legacy token storage is purged immediately
+  localStorage.removeItem('mk_token');
   try {
     const saved = JSON.parse(localStorage.getItem('mk_state'));
     if (saved) {
       S.agentStatus = { ...S.agentStatus, ...saved.agentStatus };
-      S.currentModel = saved.currentModel || S.currentModel;
+      if (saved.currentModel && CFG.AI_MODELS.includes(saved.currentModel)) {
+        S.currentModel = saved.currentModel;
+      }
     }
-  } catch (e) {}
-}
-
-// ── UTILITY ──
-function escHtml(s) {
-  const d = document.createElement('div');
-  d.textContent = s;
-  return d.innerHTML;
+  } catch {}
 }
 
 // ── INIT ──
 function init() {
   loadState();
-  renderSwarmDots();
+  renderAgentList();
+  updateContextMeta();
+  updateAuthUI();
 
-  // Restore token if saved
-  if (S.token) {
-    Gh.get('/user').then(user => {
-      S.user = user;
-      S.authed = true;
-      S.isOwner = user.login === CFG.REPO_OWNER;
-      $('loginLabel').textContent = user.login;
-      $('loginBtn').classList.remove('btn-ghost');
-      $('loginBtn').classList.add('btn-primary');
-      termLog(`Restored session: ${user.login}`, 'ok');
-    }).catch(() => {
-      S.token = '';
-      S.authed = false;
-      localStorage.removeItem('mk_token');
-      termLog('Saved token expired', 'warn');
-    });
+  if (S.chatHistory.length > 0) {
+    S.chatHistory.forEach(m => appendMessageDOM(m.role, m.text, m.ts));
+  } else {
+    renderWelcome();
   }
 
-  // Load puter.js voice list for TTS
-  if (speechSynthesis) {
+  loadRepositories(false);
+
+  if ('speechSynthesis' in window) {
     speechSynthesis.onvoiceschanged = () => speechSynthesis.getVoices();
   }
 
-  // Responsive handler
-  window.addEventListener('resize', updateMobileTabs);
-  updateMobileTabs();
+  $('loginModal').addEventListener('click', (e) => {
+    if (e.target === $('loginModal')) closeLogin();
+  });
+  $('termsModal').addEventListener('click', (e) => {
+    if (e.target === $('termsModal')) closeTerms();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      if ($('loginModal').classList.contains('show')) closeLogin();
+      if ($('termsModal').classList.contains('show')) closeTerms();
+    }
+  });
 
-  // Terminal welcome
-  termLog('Mulky AI v9.0 — Swarm Terminal', 'ok');
-  termLog('Type "help" for commands', 'dim');
-  termLog('Chat works without login. Login for full repo operations.', 'dim');
-  termLog('─'.repeat(40), 'dim');
+  window.addEventListener('resize', handleResize);
+  handleResize();
 
-  // Check puter.js
+  termLog('Mulky AI v9.0 — Collaborative DevSecOps Swarm', 'ok');
+  termLog('Zero-Storage Policy: GitHub tokens stay in volatile memory only.', 'dim');
+  termLog('Type "help", "swarm", "cicd", "prs", or switch to Commit History.', 'dim');
+
   setTimeout(() => {
     if (typeof puter !== 'undefined') {
-      termLog('AI engine: ONLINE (Puter.js)', 'ok');
+      termLog('AI engine: ready (Puter.js)', 'ok');
     } else {
-      termLog('AI engine: Loading... (may need refresh)', 'warn');
+      termLog('AI engine: still loading...', 'warn');
     }
-  }, 3000);
-
-  // Auto-start autonomous if was running
-  if (S.autonomousRunning && S.authed) {
-    setTimeout(() => startAutonomousLoop(), 5000);
-  }
+  }, 2500);
 }
 
-// Start
-document.addEventListener('DOMContentLoaded', init);
-// Fallback if DOM already loaded
-if (document.readyState !== 'loading') init();
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
 </script>
 </body>
 </html>
