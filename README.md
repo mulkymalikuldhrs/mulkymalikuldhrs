@@ -54,6 +54,6 @@
   <img src="https://www.gitskins.com/api/section/social?username=mulkymalikuldhrs&theme=neon&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F208386471%3Fu%3D84d05d2cbf1f26b2b379a55fd82b01d067948573%26v%3D4" alt="mulkymalikuldhrs social visual" />
 </p>
 
-<a href="https://github.com/mulkymalikuldhrs">GitHub</a> · <a href="https://dhaher-labs.codeberg.page/labs">Website</a>
+<a href="https://github.com/mulkymalikuldhrs">GitHub</a> · <a href="https://dhaher-labs.codeberg.page/">Website</a>
 
 <p align="center"><sub>Mulky Malikul Dhaher · Learning profile generated with <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=footer&amp;utm_content=mulkymalikuldhrs">GitSkins</a></sub></p>
