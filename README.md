@@ -1,71 +1,91 @@
-<div align="center">
+## Learning log
 
-# Mulky Malikul Dhaher
+<p align="center">
+  <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=header_image&amp;utm_content=mulkymalikuldhrs"><img src="https://www.gitskins.com/api/section/hero?username=mulkymalikuldhrs&theme=neon&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F208386471%3Fu%3D84d05d2cbf1f26b2b379a55fd82b01d067948573%26v%3D4" alt="mulkymalikuldhrs hero visual" /></a>
+</p>
 
-**Web systems · AI agents · quantitative decisions**
+**Mulky Malikul Dhaher** · Frontend or full-stack engineer
 
-North Aceh, Indonesia
+## Currently learning
 
-[![Codeberg](https://img.shields.io/badge/Codeberg-mulkymalikuldhr-2185D0?style=flat-square&logo=codeberg&logoColor=white)](https://codeberg.org/mulkymalikuldhr)
-[![GitHub](https://img.shields.io/badge/GitHub-mulkymalikuldhrs-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/mulkymalikuldhrs)
-[![GitLab](https://img.shields.io/badge/GitLab-mulkymalikuldhr-FC6D26?style=flat-square&logo=gitlab&logoColor=white)](https://gitlab.com/mulkymalikuldhr)
-[![Email](https://img.shields.io/badge/email-mulkymalikudhr@mail.com-EA4335?style=flat-square&logo=gmail&logoColor=white)](mailto:mulkymalikudhr@mail.com)
+> Industrial Maintenance Technician • Self-Taught Developer • Building AI • Quantitative Systems •  Dhaher Labs 
 
-</div>
+**Learning next**
 
----
+- HTML
+- Python
+- TypeScript
 
-## What I do
+📍 Based in **North Aceh Regency, Aceh, Indonesia, Earth ** · 🏢 Working at **@dhaher-labs** · 🌐 [Website](https://dhaher-labs.codeberg.page/labs) · 👥 **8** followers · **49** following
 
-I build small systems I can rerun and check. Most of it is web platforms, agent tooling, and market research that stays on paper.
+## Tools I’m practicing
 
-Rust goes into anything that has to be small and fast — a decision engine under 40M parameters, on a CPU, with no network. TypeScript and Next.js for the web layer. Python for training and evaluation. Kotlin and Dart when it has to run on a phone.
+- **HTML** · 42%
+- **Python** · 41%
+- **TypeScript** · 12%
+- **JavaScript** · 3%
+- **Shell** · 1%
 
-## How I work
+## Projects in progress
 
-- **Repeatable over impressive.** A result I cannot reproduce is not a result.
-- **Numbers or nothing.** A performance claim carries the file where it was measured.
-- **Honest labels.** *Released*, *in development* and *research* are three different things. I do not blur them.
-- **Paper only.** Trading projects simulate. Nothing moves real money on its own.
-- **No secrets in repositories.** Keys live in the host's secret store, never in commits, logs or chats.
+<details>
+<summary><b>oke-mekanik-mobile-service</b> · TypeScript</summary>
 
-## Building now
+Mobile service management app for automotive repair businesses | 🤝 Looking for contributors!<br/>
+⭐ 0 · 🍴 0
 
-**jeumpa** — a decision engine: ≤ 40M parameters, CPU only, offline, no server, no account, and allowed to answer "I don't know". Targets are under 500 ms on an 8 GB CPU, ECE under 0.15, peak RAM under 1.5 GB. Rust core; Python only in `train/`; ONNX between them. Phase 0 passed its gate on a measured XOR baseline. The repository is private while the foundation is being laid.
+[View repository](https://github.com/mulkymalikuldhrs/oke-mekanik-mobile-service)
+</details>
 
-## Selected work
+<details>
+<summary><b>KALEN</b> · TypeScript</summary>
 
-| Project | What it is | Stage |
-|---|---|---|
-| [kuta-ecosystem](https://github.com/mulkymalikuldhrs/kuta-ecosystem) | 11-microservice commerce platform where agents run the storefront, the supplier pipeline and personalisation. FastAPI + Next.js/Medusa. | Released, v20.0.1 |
-| [RepoPilot](https://github.com/mulkymalikuldhrs/RepoPilot) | Git repository synchronisation and automated repair platform. | In development |
-| [MitaStock](https://github.com/mulkymalikuldhrs/MitaStock) | Stock assistant for small grocery shops, Android. | In development |
-| [Quant-Nanggroe-AI](https://github.com/mulkymalikuldhrs/Quant-Nanggroe-AI) | Quantitative analysis of Nanggroe market data. Simulated only. | Research |
-| [KALEN](https://github.com/mulkymalikuldhrs/KALEN) · [mnemosyne](https://github.com/mulkymalikuldhrs/mnemosyne) | Scheduling and knowledge-management experiments, kept as reference. | Archived |
+📋 Smart scheduling &amp; AI-powered task management | 🔥 PRIORITY: Seeking contributors!<br/>
+⭐ 0 · 🍴 0
 
-Older work — `pase-fx`, `BioWallet`, `GlowPilot`, `oke-mekanik-mobile-service`, `SolSniperX`, `AI-MultiColony-Ecosystem` — is archived. It stays public so the record is complete, not because it is maintained.
+[View repository](https://github.com/mulkymalikuldhrs/KALEN)
+</details>
 
-## Stack
+<details>
+<summary><b>mnemosyne</b> · TypeScript</summary>
 
-| Layer | Tools |
-|---|---|
-| Languages | Rust · TypeScript · Python · Kotlin · Dart |
-| Web | Next.js · React · FastAPI · Express · Tailwind |
-| Data | PostgreSQL · Redis · Supabase |
-| Ops | Docker · Nginx · GitHub Actions · Vercel · Cloudflare Workers |
+🧩 Intelligent knowledge management &amp; note-taking with AI organization | 🔥 PRIORITY: Seeking contributors!<br/>
+⭐ 0 · 🍴 0
 
-## Working in the open
+[View repository](https://github.com/mulkymalikuldhrs/mnemosyne)
+</details>
 
-Most repositories live on Codeberg; GitHub and GitLab carry mirrors. Issues and pull requests are welcome on any of them, but Codeberg is where changes land first.
+<details>
+<summary><b>Quant-Nanggroe-AI</b> · Python</summary>
 
-If you want to help: pick a repository, open an issue saying what you intend to change, and keep the change small enough to review in one sitting.
+📈 AI-powered quantitative analysis for Nanggroe market data | 🔥 PRIORITY: Seeking contributors!<br/>
+⭐ 3 · 🍴 1
 
-## Elsewhere
+[View repository](https://github.com/mulkymalikuldhrs/Quant-Nanggroe-AI)
+</details>
 
-- Codeberg — [codeberg.org/mulkymalikuldhr](https://codeberg.org/mulkymalikuldhr)
-- GitHub — [github.com/mulkymalikuldhrs](https://github.com/mulkymalikuldhrs)
-- GitLab — [gitlab.com/mulkymalikuldhr](https://gitlab.com/mulkymalikuldhr)
+## Progress so far
 
----
+- **Current streak:** 5 days
+- **Longest streak:** 148 days
+- **Active days:** 207 days
 
-<sub>Checked by hand on 2026-11-29. Stage labels follow the state files of each project.</sub>
+<p align="center">
+  <img src="https://www.gitskins.com/api/section/stats?username=mulkymalikuldhrs&theme=neon&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F208386471%3Fu%3D84d05d2cbf1f26b2b379a55fd82b01d067948573%26v%3D4" alt="mulkymalikuldhrs stats visual" />
+</p>
+
+## Learning streak
+
+<p align="center">
+  <img src="https://www.gitskins.com/api/section/heatmap?username=mulkymalikuldhrs&theme=neon" alt="mulkymalikuldhrs contribution activity" />
+</p>
+
+## Say hello
+
+<p align="center">
+  <img src="https://www.gitskins.com/api/section/social?username=mulkymalikuldhrs&theme=neon&avatar=https%3A%2F%2Favatars.githubusercontent.com%2Fu%2F208386471%3Fu%3D84d05d2cbf1f26b2b379a55fd82b01d067948573%26v%3D4" alt="mulkymalikuldhrs social visual" />
+</p>
+
+<a href="https://github.com/mulkymalikuldhrs">GitHub</a> · <a href="https://dhaher-labs.codeberg.page/labs">Website</a>
+
+<p align="center"><sub>Mulky Malikul Dhaher · Learning profile generated with <a href="https://www.gitskins.com/github-profile-readme-generator?utm_source=github_readme&amp;utm_medium=readme&amp;utm_campaign=footer&amp;utm_content=mulkymalikuldhrs">GitSkins</a></sub></p>
