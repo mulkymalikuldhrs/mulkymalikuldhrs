@@ -17,7 +17,7 @@
 - Rust
 - TypeScript
 
-📍 Based in **North Aceh Regency, Aceh, Indonesia, Earth ** · 🏢 Working at **@dhaher-labs** · 🌐 [Website](https://dhaher-labs.codeberg.page/labs) · 👥 **8** followers · **49** following
+📍 Based in **North Aceh Regency, Aceh, Indonesia, Earth ** · 🏢 Experiment at **@dhaher-labs** · 🌐 [Website](https://dhaher-labs.codeberg.page/labs) · 👥 **8** followers · **49** following
 
 ## Tools I’m practicing
 
