@@ -14,6 +14,7 @@
 
 - HTML
 - Python
+- Rust
 - TypeScript
 
 📍 Based in **North Aceh Regency, Aceh, Indonesia, Earth ** · 🏢 Working at **@dhaher-labs** · 🌐 [Website](https://dhaher-labs.codeberg.page/labs) · 👥 **8** followers · **49** following
@@ -23,46 +24,13 @@
 - **HTML** · 42%
 - **Python** · 41%
 - **TypeScript** · 12%
-- **JavaScript** · 3%
+- **JavaScript** · 2%
 - **Shell** · 1%
+- - **Rust** · 1%
 
 ## Projects in progress
 
-<details>
-<summary><b>oke-mekanik-mobile-service</b> · TypeScript</summary>
 
-Mobile service management app for automotive repair businesses | 🤝 Looking for contributors!<br/>
-⭐ 0 · 🍴 0
-
-[View repository](https://github.com/mulkymalikuldhrs/oke-mekanik-mobile-service)
-</details>
-
-<details>
-<summary><b>KALEN</b> · TypeScript</summary>
-
-📋 Smart scheduling &amp; AI-powered task management | 🔥 PRIORITY: Seeking contributors!<br/>
-⭐ 0 · 🍴 0
-
-[View repository](https://github.com/mulkymalikuldhrs/KALEN)
-</details>
-
-<details>
-<summary><b>mnemosyne</b> · TypeScript</summary>
-
-🧩 Intelligent knowledge management &amp; note-taking with AI organization | 🔥 PRIORITY: Seeking contributors!<br/>
-⭐ 0 · 🍴 0
-
-[View repository](https://github.com/mulkymalikuldhrs/mnemosyne)
-</details>
-
-<details>
-<summary><b>Quant-Nanggroe-AI</b> · Python</summary>
-
-📈 AI-powered quantitative analysis for Nanggroe market data | 🔥 PRIORITY: Seeking contributors!<br/>
-⭐ 3 · 🍴 1
-
-[View repository](https://github.com/mulkymalikuldhrs/Quant-Nanggroe-AI)
-</details>
 
 ## Progress so far
 
