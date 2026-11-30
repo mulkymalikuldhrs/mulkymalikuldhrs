@@ -6,9 +6,9 @@
 
 **Mulky Malikul Dhaher** · Frontend or full-stack engineer
 
-## Currently learning
+## Currently Learning
 
-> Industrial Maintenance Technician • Self-Taught Developer • Building AI • Quantitative Systems •  Dhaher Labs 
+> Software Enthusiast • 9 to 5 as Technical Maintenance in Cement Packing Plant and Panel Operator • Trying to Learn Agnetic AI • Quantitative Systems • Internet of Things
 
 **Learning next**
 
@@ -26,7 +26,7 @@
 - **TypeScript** · 12%
 - **JavaScript** · 2%
 - **Shell** · 1%
-- - **Rust** · 1%
+- **Rust** · 1%
 
 ## Projects in progress
 
